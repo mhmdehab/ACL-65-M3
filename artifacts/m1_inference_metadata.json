@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/export_m1_metadata.py",
+  "feature_builder_version": "m1-features-1",
+  "sources": {
+    "data_dir": "Milestone 1/data",
+    "sha256": {
+      "circuits.csv": "4307c9a4dbd4c44a2e251940cd10b814c2ff38cdc1743f8735d0ed668470111e",
+      "constructor_standings.csv": "a6d37cb4b21fe802ee106692daf03e950a6b67fa2dd31b6bb607d54d2e8b0885",
+      "constructors.csv": "956f3609997df22f57d50a80f74acbba5f1b2d1c259e735999f461880eea2a71",
+      "driver_standings.csv": "f5232ec5aaa696520913389c9c8dc5b99f45ee289c876bc7deb12923338ca2ab",
+      "drivers.csv": "eec9c24854cbe22e81f73da42b8c2e1e5cae1ad0275df854297045d57932c2c4",
+      "qualifying.csv": "75d7e9a9e2e7f61ba69d34f7674463f3f48f46fc1b82f6616025352874712419",
+      "races.csv": "792f48622e0c4ee28a231d40ee19a5d1a50a92bddb49ddc62d3b26c2e8792295",
+      "results.csv": "5d2d0b13b0c7c9dd451025bb762356b74550fa3d900b486c829a45112cbdceaf",
+      "status.csv": "b16431ac9f56a0bdc3f6f4f875d9a28f275ce35ab632e11df959cb096c2435c4"
+    }
+  },
+  "model_bundle": {
+    "path": "Milestone 1/models/final_inference_models.joblib",
+    "sha256": "d6cd6d32c62c51400e2a657f81c0f409da1ad9df91399202a3812fe8bbb57bd9"
+  },
+  "population": {
+    "rows": 7893,
+    "races": 375,
+    "podium_rows": 1125,
+    "partitions": {
+      "train": {
+        "first_season": 2006,
+        "last_season": 2019,
+        "races": 268,
+        "rows": 5760,
+        "podium_rows": 804
+      },
+      "validation": {
+        "first_season": 2020,
+        "last_season": 2021,
+        "races": 39,
+        "rows": 779,
+        "podium_rows": 117
+      },
+      "test": {
+        "first_season": 2022,
+        "last_season": 2024,
+        "races": 68,
+        "rows": 1354,
+        "podium_rows": 204
+      }
+    },
+    "grid_zero_rows": 77,
+    "no_qualifying_record_rows": 23,
+    "home_rows": 298,
+    "excluded_known_nonstarters": 21
+  },
+  "feature_ranges": {
+    "scope": "Observed non-missing values over all reconstructed 2006-2024 modeling rows",
+    "features": [
+      {
+        "name": "grid_position",
+        "group": "grid",
+        "kind": "integer",
+        "min": 1,
+        "max": 24,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "pit_lane_start",
+        "group": "grid",
+        "kind": "binary",
+        "min": 0,
+        "max": 1,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "has_quali_record",
+        "group": "qualifying",
+        "kind": "binary",
+        "min": 0,
+        "max": 1,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "grid_penalty",
+        "group": "qualifying",
+        "kind": "integer",
+        "min": -8,
+        "max": 23,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "q1_gap_to_fastest_pct",
+        "group": "qualifying",
+        "kind": "decimal",
+        "min": 0.0,
+        "max": 44.78205518189296,
+        "observed_rows": 7795,
+        "missing_rows": 98
+      },
+      {
+        "name": "q1_time_missing",
+        "group": "qualifying",
+        "kind": "binary",
+        "min": 0,
+        "max": 1,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "driver_prev_points",
+        "group": "standings",
+        "kind": "decimal",
+        "min": 0.0,
+        "max": 549.0,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "driver_prev_standing",
+        "group": "standings",
+        "kind": "integer",
+        "min": 1,
+        "max": 27,
+        "observed_rows": 7400,
+        "missing_rows": 493
+      },
+      {
+        "name": "driver_prev_wins",
+        "group": "standings",
+        "kind": "integer",
+        "min": 0,
+        "max": 18,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "driver_standing_available",
+        "group": "standings",
+        "kind": "binary",
+        "min": 0,
+        "max": 1,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "constructor_prev_points",
+        "group": "standings",
+        "kind": "decimal",
+        "min": 0.0,
+        "max": 822.0,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "constructor_prev_standing",
+        "group": "standings",
+        "kind": "integer",
+        "min": 1,
+        "max": 12,
+        "observed_rows": 7476,
+        "missing_rows": 417
+      },
+      {
+        "name": "constructor_prev_wins",
+        "group": "standings",
+        "kind": "integer",
+        "min": 0,
+        "max": 20,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "constructor_standing_available",
+        "group": "standings",
+        "kind": "binary",
+        "min": 0,
+        "max": 1,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "driver_form_races",
+        "group": "form",
+        "kind": "form_count",
+        "min": 0,
+        "max": 3,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "driver_form_podium_rate",
+        "group": "form",
+        "kind": "rate",
+        "min": 0.0,
+        "max": 1.0,
+        "observed_rows": 7820,
+        "missing_rows": 73
+      },
+      {
+        "name": "driver_form_mean_finish",
+        "group": "form",
+        "kind": "decimal",
+        "min": 1.0,
+        "max": 24.0,
+        "observed_rows": 7820,
+        "missing_rows": 73
+      },
+      {
+        "name": "driver_form_mech_dnf_rate",
+        "group": "form",
+        "kind": "rate",
+        "min": 0.0,
+        "max": 1.0,
+        "observed_rows": 7820,
+        "missing_rows": 73
+      },
+      {
+        "name": "constructor_form_races",
+        "group": "form",
+        "kind": "form_count",
+        "min": 0,
+        "max": 3,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      },
+      {
+        "name": "constructor_form_podium_rate",
+        "group": "form",
+        "kind": "rate",
+        "min": 0.0,
+        "max": 1.0,
+        "observed_rows": 7853,
+        "missing_rows": 40
+      },
+      {
+        "name": "constructor_form_mean_finish",
+        "group": "form",
+        "kind": "decimal",
+        "min": 1.5,
+        "max": 22.166666666666668,
+        "observed_rows": 7853,
+        "missing_rows": 40
+      },
+      {
+        "name": "constructor_form_mech_dnf_rate",
+        "group": "form",
+        "kind": "rate",
+        "min": 0.0,
+        "max": 1.0,
+        "observed_rows": 7853,
+        "missing_rows": 40
+      },
+      {
+        "name": "is_home",
+        "group": "geography",
+        "kind": "binary",
+        "min": 0,
+        "max": 1,
+        "observed_rows": 7893,
+        "missing_rows": 0
+      }
+    ]
+  },
+  "binary_defaults": {
+    "reference": "Most frequent value over the 2006-2019 training rows; shared by all models",
+    "rows": 5760,
+    "values": {
+      "pit_lane_start": 0,
+      "has_quali_record": 1,
+      "q1_time_missing": 0,
+      "driver_standing_available": 1,
+      "constructor_standing_available": 1,
+      "is_home": 0
+    },
+    "value_counts": {
+      "pit_lane_start": {
+        "0": 5738,
+        "1": 22
+      },
+      "has_quali_record": {
+        "0": 22,
+        "1": 5738
+      },
+      "q1_time_missing": {
+        "0": 5684,
+        "1": 76
+      },
+      "driver_standing_available": {
+        "0": 381,
+        "1": 5379
+      },
+      "constructor_standing_available": {
+        "0": 317,
+        "1": 5443
+      },
+      "is_home": {
+        "0": 5530,
+        "1": 230
+      }
+    }
+  },
+  "shap_setup": {
+    "random_state": 0,
+    "nn_background_rows": 100,
+    "nn_max_evals": 470,
+    "additivity_tolerance": 0.0001
+  },
+  "global_shap_scope": "Original M1 validation rows, seasons 2020-2021",
+  "models": {
+    "Logistic regression": {
+      "threshold": 0.235,
+      "pipeline_joblib_hash": "208b9cef85f7189a07914afa4f5d2be5",
+      "fit_seasons": [
+        2006,
+        2019
+      ],
+      "stopping_seasons": null,
+      "validation_average_precision": 0.7259439101194816,
+      "transformed_feature_order": [
+        "grid_position",
+        "grid_penalty",
+        "q1_gap_to_fastest_pct",
+        "driver_prev_points",
+        "driver_prev_standing",
+        "driver_prev_wins",
+        "constructor_prev_points",
+        "constructor_prev_standing",
+        "constructor_prev_wins",
+        "driver_form_races",
+        "driver_form_podium_rate",
+        "driver_form_mean_finish",
+        "driver_form_mech_dnf_rate",
+        "constructor_form_races",
+        "constructor_form_podium_rate",
+        "constructor_form_mean_finish",
+        "constructor_form_mech_dnf_rate",
+        "pit_lane_start",
+        "has_quali_record",
+        "q1_time_missing",
+        "driver_standing_available",
+        "constructor_standing_available",
+        "is_home"
+      ],
+      "imputation_values": {
+        "grid_position": 11.0,
+        "grid_penalty": 0.0,
+        "q1_gap_to_fastest_pct": 1.2887878469706737,
+        "driver_prev_points": 11.0,
+        "driver_prev_standing": 11.0,
+        "driver_prev_wins": 0.0,
+        "constructor_prev_points": 26.0,
+        "constructor_prev_standing": 6.0,
+        "constructor_prev_wins": 0.0,
+        "driver_form_races": 3.0,
+        "driver_form_podium_rate": 0.0,
+        "driver_form_mean_finish": 11.666666666666666,
+        "driver_form_mech_dnf_rate": 0.0,
+        "constructor_form_races": 3.0,
+        "constructor_form_podium_rate": 0.0,
+        "constructor_form_mean_finish": 11.666666666666666,
+        "constructor_form_mech_dnf_rate": 0.0
+      },
+      "shap": {
+        "method": "linear",
+        "units": "log_odds",
+        "background_id": "Logistic regression|fit 2006-2019|5760 rows|sha256:ee19d3e6e22f1ddf",
+        "background_rows": 5760
+      },
+      "global_shap": {
+        "rows": 779,
+        "max_additivity_error": 4.218847493575595e-15,
+        "mean_base_value": -3.9962136664902075,
+        "mean_abs_by_feature": {
+          "grid_position": 1.699225864916798,
+          "pit_lane_start": 0.04069703726266355,
+          "has_quali_record": 0.007873214816048047,
+          "grid_penalty": 0.1204830859805508,
+          "q1_gap_to_fastest_pct": 0.10098889106708193,
+          "q1_time_missing": 0.10260121014877743,
+          "driver_prev_points": 0.23436464484658237,
+          "driver_prev_standing": 0.36160930782569933,
+          "driver_prev_wins": 0.03202620428982591,
+          "driver_standing_available": 0.01948579813552864,
+          "constructor_prev_points": 0.2483625605834061,
+          "constructor_prev_standing": 0.11444399816057822,
+          "constructor_prev_wins": 0.04383397623950847,
+          "constructor_standing_available": 0.04912789978650485,
+          "driver_form_races": 0.017204205933722627,
+          "driver_form_podium_rate": 0.14092299742351772,
+          "driver_form_mean_finish": 0.06841129752219818,
+          "driver_form_mech_dnf_rate": 0.10092858182591438,
+          "constructor_form_races": 0.0033627520290339897,
+          "constructor_form_podium_rate": 0.016924977066234442,
+          "constructor_form_mean_finish": 0.25353791373496987,
+          "constructor_form_mech_dnf_rate": 0.00547383146143033,
+          "is_home": 0.011672125716491545
+        },
+        "mean_signed_by_feature": {
+          "grid_position": 0.25681494177162983,
+          "pit_lane_start": -0.028760284000984047,
+          "has_quali_record": 0.0039197268826899195,
+          "grid_penalty": 0.010087323829782512,
+          "q1_gap_to_fastest_pct": 0.028006466881606237,
+          "q1_time_missing": -0.0068889758154527326,
+          "driver_prev_points": 0.055150976511662037,
+          "driver_prev_standing": 0.05145780383302942,
+          "driver_prev_wins": 0.0014471515421350491,
+          "driver_standing_available": -0.0016351204471327034,
+          "constructor_prev_points": -0.06177965318978337,
+          "constructor_prev_standing": 0.018608993082304827,
+          "constructor_prev_wins": 0.0030090921557106407,
+          "constructor_standing_available": -0.0017981270228485686,
+          "driver_form_races": -0.0033549152694573588,
+          "driver_form_podium_rate": 0.006966605162595776,
+          "driver_form_mean_finish": -0.013864631499154813,
+          "driver_form_mech_dnf_rate": -0.030628648514014596,
+          "constructor_form_races": -0.00023789865514373086,
+          "constructor_form_podium_rate": 0.0006311442722394947,
+          "constructor_form_mean_finish": 0.05527503230607058,
+          "constructor_form_mech_dnf_rate": -0.002036788027196572,
+          "is_home": 0.0010829959217655185
+        },
+        "mean_abs_net_by_group": {
+          "grid": 1.7346751169528702,
+          "qualifying": 0.23464487540653042,
+          "standings": 0.5432105563550533,
+          "form": 0.305788764826371,
+          "geography": 0.011672125716491545
+        },
+        "grid_position_mean_shap": {
+          "grid_1_to_3": 3.116148050082756,
+          "grid_11_or_worse": -1.4299577632802696
+        }
+      }
+    },
+    "Histogram gradient boosting": {
+      "threshold": 0.41,
+      "pipeline_joblib_hash": "5ecf5ae15b95b32309c69733e97a474c",
+      "fit_seasons": [
+        2006,
+        2019
+      ],
+      "stopping_seasons": null,
+      "validation_average_precision": 0.7114640786873584,
+      "transformed_feature_order": [
+        "grid_position",
+        "grid_penalty",
+        "q1_gap_to_fastest_pct",
+        "driver_prev_points",
+        "driver_prev_standing",
+        "driver_prev_wins",
+        "constructor_prev_points",
+        "constructor_prev_standing",
+        "constructor_prev_wins",
+        "driver_form_races",
+        "driver_form_podium_rate",
+        "driver_form_mean_finish",
+        "driver_form_mech_dnf_rate",
+        "constructor_form_races",
+        "constructor_form_podium_rate",
+        "constructor_form_mean_finish",
+        "constructor_form_mech_dnf_rate",
+        "pit_lane_start",
+        "has_quali_record",
+        "q1_time_missing",
+        "driver_standing_available",
+        "constructor_standing_available",
+        "is_home"
+      ],
+      "imputation_values": {
+        "grid_position": 11.0,
+        "grid_penalty": 0.0,
+        "q1_gap_to_fastest_pct": 1.2887878469706737,
+        "driver_prev_points": 11.0,
+        "driver_prev_standing": 11.0,
+        "driver_prev_wins": 0.0,
+        "constructor_prev_points": 26.0,
+        "constructor_prev_standing": 6.0,
+        "constructor_prev_wins": 0.0,
+        "driver_form_races": 3.0,
+        "driver_form_podium_rate": 0.0,
+        "driver_form_mean_finish": 11.666666666666666,
+        "driver_form_mech_dnf_rate": 0.0,
+        "constructor_form_races": 3.0,
+        "constructor_form_podium_rate": 0.0,
+        "constructor_form_mean_finish": 11.666666666666666,
+        "constructor_form_mech_dnf_rate": 0.0
+      },
+      "shap": {
+        "method": "tree",
+        "units": "log_odds",
+        "background_id": "Histogram gradient boosting|fit 2006-2019|5760 rows|sha256:fd4d8688bee9e589",
+        "background_rows": 5760
+      },
+      "global_shap": {
+        "rows": 779,
+        "max_additivity_error": 7.105427357601002e-15,
+        "mean_base_value": -3.428640114696705,
+        "mean_abs_by_feature": {
+          "grid_position": 1.132814069209795,
+          "pit_lane_start": 0.0,
+          "has_quali_record": 0.0,
+          "grid_penalty": 0.010499590440522828,
+          "q1_gap_to_fastest_pct": 0.16017841800880217,
+          "q1_time_missing": 0.004121775746655845,
+          "driver_prev_points": 0.0861830564036367,
+          "driver_prev_standing": 0.3930984684876156,
+          "driver_prev_wins": 0.033043089565536726,
+          "driver_standing_available": 0.0,
+          "constructor_prev_points": 0.019236704377797596,
+          "constructor_prev_standing": 0.03384851303897662,
+          "constructor_prev_wins": 0.08435766524877199,
+          "constructor_standing_available": 0.004568659931205808,
+          "driver_form_races": 0.0038068860683244743,
+          "driver_form_podium_rate": 0.05089246242011285,
+          "driver_form_mean_finish": 0.10125558892947825,
+          "driver_form_mech_dnf_rate": 0.03058853195613212,
+          "constructor_form_races": 0.0,
+          "constructor_form_podium_rate": 0.09032080905442165,
+          "constructor_form_mean_finish": 0.4182291808480727,
+          "constructor_form_mech_dnf_rate": 0.005321680497251461,
+          "is_home": 0.0012884354316989473
+        },
+        "mean_signed_by_feature": {
+          "grid_position": -0.0032724318231702747,
+          "pit_lane_start": 0.0,
+          "has_quali_record": 0.0,
+          "grid_penalty": 0.00310315922327952,
+          "q1_gap_to_fastest_pct": 0.05670794951284465,
+          "q1_time_missing": 0.00011983011915838932,
+          "driver_prev_points": 0.0038699863135008067,
+          "driver_prev_standing": 0.06730106561742978,
+          "driver_prev_wins": -0.011182115103440318,
+          "driver_standing_available": 0.0,
+          "constructor_prev_points": 0.013891976426951868,
+          "constructor_prev_standing": -0.005243306211247102,
+          "constructor_prev_wins": 0.003652988888494512,
+          "constructor_standing_available": -0.0002521174033455556,
+          "driver_form_races": -0.0008837220548108316,
+          "driver_form_podium_rate": 0.001297144276389774,
+          "driver_form_mean_finish": 0.05229718906552569,
+          "driver_form_mech_dnf_rate": -0.0043853909336006225,
+          "constructor_form_races": 0.0,
+          "constructor_form_podium_rate": -0.00046212092591804645,
+          "constructor_form_mean_finish": 0.07024064435679965,
+          "constructor_form_mech_dnf_rate": 0.0005946625862450325,
+          "is_home": 0.0004086567379594759
+        },
+        "mean_abs_net_by_group": {
+          "grid": 1.132814069209795,
+          "qualifying": 0.16410776851657666,
+          "standings": 0.4629007069341804,
+          "form": 0.526460012386263,
+          "geography": 0.0012884354316989473
+        },
+        "grid_position_mean_shap": {
+          "grid_1_to_3": 2.565611406791523,
+          "grid_11_or_worse": -0.9956245129596144
+        }
+      }
+    },
+    "Shallow neural network (early stopping)": {
+      "threshold": 0.28,
+      "pipeline_joblib_hash": "c7e7f62f959bb90d23eb939d42ed27bb",
+      "fit_seasons": [
+        2006,
+        2017
+      ],
+      "stopping_seasons": [
+        2018,
+        2019
+      ],
+      "validation_average_precision": 0.7379005250873668,
+      "transformed_feature_order": [
+        "grid_position",
+        "grid_penalty",
+        "q1_gap_to_fastest_pct",
+        "driver_prev_points",
+        "driver_prev_standing",
+        "driver_prev_wins",
+        "constructor_prev_points",
+        "constructor_prev_standing",
+        "constructor_prev_wins",
+        "driver_form_races",
+        "driver_form_podium_rate",
+        "driver_form_mean_finish",
+        "driver_form_mech_dnf_rate",
+        "constructor_form_races",
+        "constructor_form_podium_rate",
+        "constructor_form_mean_finish",
+        "constructor_form_mech_dnf_rate",
+        "pit_lane_start",
+        "has_quali_record",
+        "q1_time_missing",
+        "driver_standing_available",
+        "constructor_standing_available",
+        "is_home"
+      ],
+      "imputation_values": {
+        "grid_position": 11.0,
+        "grid_penalty": 0.0,
+        "q1_gap_to_fastest_pct": 1.3010726093546032,
+        "driver_prev_points": 9.0,
+        "driver_prev_standing": 11.0,
+        "driver_prev_wins": 0.0,
+        "constructor_prev_points": 22.0,
+        "constructor_prev_standing": 6.0,
+        "constructor_prev_wins": 0.0,
+        "driver_form_races": 3.0,
+        "driver_form_podium_rate": 0.0,
+        "driver_form_mean_finish": 11.666666666666666,
+        "driver_form_mech_dnf_rate": 0.0,
+        "constructor_form_races": 3.0,
+        "constructor_form_podium_rate": 0.0,
+        "constructor_form_mean_finish": 11.666666666666666,
+        "constructor_form_mech_dnf_rate": 0.0
+      },
+      "shap": {
+        "method": "permutation",
+        "units": "log_odds",
+        "background_id": "Shallow neural network (early stopping)|fit 2006-2017|100 rows|sha256:87772e798906e6d6",
+        "background_rows": 100
+      },
+      "global_shap": {
+        "rows": 779,
+        "max_additivity_error": 3.807219373097581e-09,
+        "mean_base_value": -3.7587661877329026,
+        "mean_abs_by_feature": {
+          "grid_position": 1.365043335004839,
+          "pit_lane_start": 0.03394991611379644,
+          "has_quali_record": 0.0007453489514413751,
+          "grid_penalty": 0.13898042939925245,
+          "q1_gap_to_fastest_pct": 0.13102044235623794,
+          "q1_time_missing": 0.002761304394030024,
+          "driver_prev_points": 0.09762179107079898,
+          "driver_prev_standing": 0.18328487916053746,
+          "driver_prev_wins": 0.19905080722445748,
+          "driver_standing_available": 0.10091143503567938,
+          "constructor_prev_points": 0.08697076455456826,
+          "constructor_prev_standing": 0.3071203884826591,
+          "constructor_prev_wins": 0.1353270128009073,
+          "constructor_standing_available": 0.035543543971452776,
+          "driver_form_races": 0.018292978646847428,
+          "driver_form_podium_rate": 0.3866377412404886,
+          "driver_form_mean_finish": 0.1885823520221388,
+          "driver_form_mech_dnf_rate": 0.22490056951408205,
+          "constructor_form_races": 0.024996837089723632,
+          "constructor_form_podium_rate": 0.06553981658416591,
+          "constructor_form_mean_finish": 0.07133077531620385,
+          "constructor_form_mech_dnf_rate": 0.14115854693921315,
+          "is_home": 0.024376285704259964
+        },
+        "mean_signed_by_feature": {
+          "grid_position": -0.02804829176631576,
+          "pit_lane_start": -0.012946399708064809,
+          "has_quali_record": 0.0007453489514413751,
+          "grid_penalty": 0.0185934606068636,
+          "q1_gap_to_fastest_pct": 0.033741803997113774,
+          "q1_time_missing": -0.0010070364655869076,
+          "driver_prev_points": -0.028314274953718372,
+          "driver_prev_standing": 0.005091749582225958,
+          "driver_prev_wins": -0.04425138525479343,
+          "driver_standing_available": -0.03865904116149053,
+          "constructor_prev_points": 0.026442522377266853,
+          "constructor_prev_standing": 0.0011062910605128457,
+          "constructor_prev_wins": -0.003832857649669562,
+          "constructor_standing_available": -0.014235761657387613,
+          "driver_form_races": 0.004854210845103951,
+          "driver_form_podium_rate": -0.011910173539995047,
+          "driver_form_mean_finish": 0.02308062966108938,
+          "driver_form_mech_dnf_rate": -0.07854346932719203,
+          "constructor_form_races": 0.0068601697352558616,
+          "constructor_form_podium_rate": -0.004235163546556581,
+          "constructor_form_mean_finish": -0.005691676365758408,
+          "constructor_form_mech_dnf_rate": 0.08257430634849455,
+          "is_home": -0.009008872571422567
+        },
+        "mean_abs_net_by_group": {
+          "grid": 1.3874164599143002,
+          "qualifying": 0.24070589601996042,
+          "standings": 0.675794700559361,
+          "form": 0.5807053643920018,
+          "geography": 0.024376285704259964
+        },
+        "grid_position_mean_shap": {
+          "grid_1_to_3": 2.406693793015384,
+          "grid_11_or_worse": -1.3863706838474616
+        }
+      }
+    }
+  }
+}

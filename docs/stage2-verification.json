@@ -1,0 +1,85 @@
+{
+  "stage": 2,
+  "passed": true,
+  "recorded_at": "2026-12-05T23:06:26+00:00",
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  },
+  "feature_builder_version": "m1-features-1",
+  "probability_tolerance": 1e-09,
+  "parity": {
+    "passed": true,
+    "rows": 7893,
+    "races": 375,
+    "podium_rows": 1125,
+    "partitions": {
+      "train": 5760,
+      "test": 1354,
+      "validation": 779
+    },
+    "models": {
+      "Logistic regression": {
+        "threshold": 0.235,
+        "test_rows_compared": 1354,
+        "test_max_abs_probability_difference": 0.0,
+        "test_class_mismatches": 0,
+        "validation_average_precision_difference": 0.0,
+        "fitting_rows": 5760,
+        "fit_seasons": [
+          2006,
+          2019
+        ],
+        "imputation_median_max_abs_difference": 0.0
+      },
+      "Histogram gradient boosting": {
+        "threshold": 0.41,
+        "test_rows_compared": 1354,
+        "test_max_abs_probability_difference": 0.0,
+        "test_class_mismatches": 0,
+        "validation_average_precision_difference": 0.0,
+        "fitting_rows": 5760,
+        "fit_seasons": [
+          2006,
+          2019
+        ],
+        "imputation_median_max_abs_difference": 0.0
+      },
+      "Shallow neural network (early stopping)": {
+        "threshold": 0.28,
+        "test_rows_compared": 1354,
+        "test_max_abs_probability_difference": 0.0,
+        "test_class_mismatches": 0,
+        "validation_average_precision_difference": 0.0,
+        "fitting_rows": 4921,
+        "fit_seasons": [
+          2006,
+          2017
+        ],
+        "imputation_median_max_abs_difference": 0.0
+      }
+    }
+  },
+  "tests": {
+    "command": "-m pytest -q tests/unit/test_m1_preprocessing.py tests/integration/test_m1_parity.py",
+    "returncode": 0,
+    "summary": [
+      "................................                             [100%]",
+      "32 passed, 12 subtests passed in 181.00s (0:03:01)"
+    ]
+  },
+  "metadata_check": {
+    "command": "scripts/export_m1_metadata.py --check",
+    "returncode": 0,
+    "summary": [
+      "PASS: committed metadata reproduced"
+    ]
+  },
+  "sources_and_artifacts_unchanged": true,
+  "scope_note": "Measured parity of M1 feature reconstruction, saved-pipeline inference and SHAP setups. Not graph retrieval, UI validation, LLM behaviour or human review."
+}

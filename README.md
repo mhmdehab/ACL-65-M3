@@ -6,7 +6,9 @@ Milestone 3 combines grounded graph question answering with podium prediction an
 
 **Stage 1 (contracts and setup) is complete** on the `Milestone3` branch. Structure, shared contracts, serialization, configuration, a hashed dependency lock, and verification commands are implemented. All 46 tests pass in both the development environment and a clean offline installation. See the [Stage 1 checklist and evidence](docs/stage1.md).
 
-Component business logic and the Streamlit application remain later-stage work; there is no runnable application yet. Next is Stage 2: reusable M1 feature construction and inference validation.
+**Stage 2 (reusable M1 inference) is complete.** M1 feature construction is extracted into `preprocessing/`, and the three saved pipelines plus their M1 SHAP setups are in `prediction/`. Reconstructed test probabilities match the saved M1 predictions exactly, with no fitting. See [Stage 2 documentation and evidence](docs/stage2.md).
+
+Graph retrieval, classification, LLM generation, and the Streamlit application remain later-stage work; there is no runnable application yet. Next is Stage 3: graph retrieval templates and prediction supporting-fact helpers.
 
 ## Repository structure
 
@@ -39,7 +41,11 @@ ACL-65-M3/
 |   |-- contracts.md           Contract formats, boundaries, and test commands
 |   |-- configuration.md       Configuration sources, settings, and setup
 |   |-- stage1.md              Setup instructions and completion checklist
-|   `-- stage1-verification.json  Recorded versions, checks, and source hashes
+|   |-- stage1-verification.json  Recorded versions, checks, and source hashes
+|   |-- stage2.md              M1 inference extraction, parity results, commands
+|   `-- stage2-verification.json  Measured Stage 2 parity evidence
+|-- artifacts/
+|   `-- m1_inference_metadata.json  Versioned feature ranges, defaults, imputation values, global SHAP
 |-- config/
 |   |-- neo4j.example.txt       Credential-free legacy configuration example
 |   `-- embedding-model.json   Pinned MiniLM revision and CPU configuration
@@ -59,7 +65,7 @@ Python modules under `src/f1_assistant/evaluation/` implement evaluation logic; 
 
 - `contracts.py` defines records exchanged between modules. Clarification is a processing status; the plan has exactly ten intent labels. [Contract documentation](docs/contracts.md) explains the formats and validation boundaries.
 - `config.py` loads settings explicitly with environment > root `.env` > M2 config precedence. Importing modules must not read credentials, connect to services, load models, or rebuild the graph.
-- `preprocessing` will reproduce M1 feature construction without training. `prediction` will consume those features and the saved pipelines.
+- `preprocessing` reproduces M1 feature construction without training. `prediction` loads the saved pipelines read-only, explains rows with the M1 SHAP setups, and exports metadata.
 - `classification` and `entities` will interpret requests. `retrieval` will execute allowlisted, parameterised, read-only queries and return serializable evidence.
 - `llm` will consume supplied evidence and generate grounded text. It must not generate Cypher or retrieve facts itself.
 - `session` will coordinate conversation state and components without depending on Streamlit. `ui` will render results and bind per-user state to Streamlit.
@@ -85,4 +91,10 @@ For just the tests, run `.\.venv\Scripts\python.exe -m pytest -q`. The scripts a
 
 Configuration automatically reuses the ignored `Milestone 2/config.txt`. For API credentials or overrides, use the root `.env` based on [.env.example](.env.example); follow the [configuration guide](docs/configuration.md). No local secrets file is created or overwritten by the loader. An absent Groq key is allowed for the eventual deterministic fallback.
 
-Next, extract the M1 notebook's pure feature construction and verify historical feature/probability parity against the saved artifacts, without fitting or retraining models.
+Verify Stage 2 (parity tests, metadata regeneration, evidence JSON; about 10 minutes on CPU):
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_stage2.py
+```
+
+Regenerate `artifacts/m1_inference_metadata.json` only when sources, models, or the feature builder change: `scripts/export_m1_metadata.py`.

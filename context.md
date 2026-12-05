@@ -1,18 +1,18 @@
 # Project context for a new chat
 
-Last updated: **5 December 2026**, Africa/Cairo.
+Last updated: **6 December 2026**, Africa/Cairo.
 
 ## Start here
 
-**Stage 1 (contracts and setup) is complete. Stage 2 (reusable M1 inference) is next.**
+**Stages 1 (contracts and setup) and 2 (reusable M1 inference) are complete. Stage 3 (graph retrieval) is next.**
 
 This repository implements a Formula 1 Graph-RAG assistant with Streamlit views for grounded question answering and podium prediction with live SHAP explanations. The application itself is not implemented yet.
 
-Read [plan.md](plan.md), [README.md](README.md), [docs/contracts.md](docs/contracts.md), [docs/configuration.md](docs/configuration.md), and [docs/stage1.md](docs/stage1.md). The plan is the requirements source; this file is a handoff snapshot. [docs/stage1-verification.json](docs/stage1-verification.json) contains measured completion evidence. Recheck actual files and Git status when resuming.
+Read [plan.md](plan.md), [README.md](README.md), [docs/contracts.md](docs/contracts.md), [docs/configuration.md](docs/configuration.md), [docs/stage1.md](docs/stage1.md), and [docs/stage2.md](docs/stage2.md). The plan is the requirements source; this file is a handoff snapshot. [docs/stage1-verification.json](docs/stage1-verification.json) and [docs/stage2-verification.json](docs/stage2-verification.json) contain measured completion evidence. Recheck actual files and Git status when resuming.
 
 Suggested message for a new chat:
 
-> Read context.md and the linked documentation, inspect the repository, and start Stage 2: extract M1 feature construction and validate saved-model inference without training or modifying the original artifacts. Do not guess unresolved requirements; ask me if clarification is needed.
+> Read context.md and the linked documentation, inspect the repository, and start Stage 3: the eight allowlisted graph retrieval templates and prediction supporting-fact helpers. Do not guess unresolved requirements; ask me if clarification is needed.
 
 ## User preferences and confirmed choices
 
@@ -20,17 +20,17 @@ Suggested message for a new chat:
 - The user explicitly requested no assumptions and clarification when needed. Read existing evidence first; ask about genuinely unresolved requirements rather than inventing decisions or values.
 - The user confirmed **Windows + Python 3.12 + CPU** for the dependency lock. Do not ask again.
 - The user confirmed **process environment > root .env > Milestone 2/config.txt**, with per-field overrides. Do not ask again.
-- The earlier conversational "step 2" meant creating the package structure in the setup checklist, not full-plan Stage 2. Setup is now finalized; full-plan Stage 2 has not started.
+- The earlier conversational "step 2" meant creating the package structure in the setup checklist, not full-plan Stage 2. Setup is finalized; full-plan Stage 2 is now complete.
 - Preserve original milestone files, data, graph schema, and saved models.
 - No commits or pushes were performed by the assistant. Preserve all existing uncommitted work.
 - Keep the repository private. Submission and the later visibility change remain user/team actions unless explicitly requested.
 
 ## Workspace
 
-- Repository: `C:\Users\moheh\Documents\GitHub\ACL-65-M3`.
+- Repository: `C:\Users\admin\Desktop\ACL-65-M3` (Stage 1 was set up at `C:\Users\moheh\Documents\GitHub\ACL-65-M3`).
 - Shell: PowerShell. Use `.venv\Scripts\python.exe`.
 - Branch: `Milestone3`.
-- Verified runtime: Windows x64 / **Python 3.12.6 / CPU**. The package requires Python >=3.12,<3.13.
+- Verified runtime: Windows x64 / CPU. Stage 1 recorded Python 3.12.6; the current machine runs **3.12.7**, accepted by the user (all tests pass). The package requires Python >=3.12,<3.13.
 - The machine's PowerShell script execution policy is Restricted. The setup/verification entrypoints are Python scripts; no policy change is needed.
 - No applicable `AGENTS.md` was found during setup; recheck if instructions have since been added.
 - Most implementation files remain untracked; `.gitignore` and `plan.md` are modified. Use `git status --short` for the current details.
@@ -42,8 +42,8 @@ src/f1_assistant/
     contracts.py          Shared typed records and structural validation
     serialization.py      Strict JSON normalization
     config.py             Explicit configuration loading
-    preprocessing/        Placeholder for Stage 2 feature construction
-    prediction/           Placeholder for inference/validation/SHAP
+    preprocessing/        Stage 2: M1 typing, population, features, cache
+    prediction/           Stage 2: model loading, SHAP, metadata (validation: Stage 6)
     classification/       Placeholder for rules and embeddings
     entities/             Placeholder for catalogs and resolution
     retrieval/            Placeholder for allowlisted Neo4j queries
@@ -156,7 +156,7 @@ Read the full plan before implementing a component.
 - Human ratings, measured thresholds, and evaluation results must never be invented.
 - The plan's deadline is **10 December 2026, 23:59**; reassess scheduling if resuming after it.
 
-## Existing assets and Stage 2 starting point
+## Existing assets
 
 - Notebook: `Milestone 1/acl-65-m1.ipynb`.
 - Feature source: `Milestone 1/data/`; preserve the duplicate M2 data directory.
@@ -173,17 +173,21 @@ Read the full plan before implementing a component.
 
 All models share the ordered 23 predictors in `FEATURE_NAMES`. Load thresholds from the final bundle; individual baseline bundles retain 0.5 and are not the threshold source. The plan specifies each model's fitting period and original validation/global SHAP setup.
 
-The plan previously reported a 2006–2024 M1 population with 7,893 rows, graph coverage through 8 December 2024, and a reachable local graph. Those historical findings were not remeasured by Stage 1 tests. Reproduce relevant counts and features during Stage 2 instead of treating the synthetic setup fixture as historical gold.
+The plan previously reported a 2006–2024 M1 population with 7,893 rows, graph coverage through 8 December 2024, and a reachable local graph. Stage 2 remeasured the M1 population (7,893 rows) and feature/probability parity. The graph counts and coverage have not been remeasured on this machine.
+
+## Stage 2 implementation (complete)
+
+Modules: `preprocessing/sources.py` (exact M1 typing, source hashes), `mappings.py` (home country, mechanical status), `population.py` (Indy 1950-1960 exclusion, duplicate resolution, calendar, 2006-2024 window, known non-starters), `features.py` (23 features in `FEATURE_NAMES` order; outcomes separate), `cache.py` (parquet cache under `.cache/`); `prediction/artifacts.py` (read-only loader; final vs baseline pipeline hash check), `explain.py` (LR linear, HGB tree, NN permutation SHAP; original order; 1e-4 additivity), `metadata.py`. Scripts: `export_m1_metadata.py [--check]`, `check_stage2.py`. Tests: `tests/unit/test_m1_preprocessing.py`, `tests/integration/test_m1_parity.py`.
+
+User decisions (5 December 2026): versioned metadata at `artifacts/m1_inference_metadata.json`; binary defaults = one shared reference, the 2006-2019 training mode; ranges = observed min/max over all 7,893 modeling rows; input validation waits for Stage 6; probability parity tolerance 1e-9; current environment accepted. Still open for Stage 6: whether all 17 numeric fields prefill from the selected model's medians or only unavailable measurements (medians for all 17 are exported).
+
+Measured: test probabilities max difference 0.0 for all three models (4,062 rows), classes identical; validation AP difference 0.0; training-row imputer/scaler statistics reproduced; all M1 counts; notebook example and case rows; brute-force edge cases; leakage test; global SHAP equals the M1 output (NN additivity error 3.807e-09, identical to M1). Details: docs/stage2.md and docs/stage2-verification.json.
+
+Notes: pandas 3 `Series.map(dict)` converts tuples to lists (handled in the home mapping). A single live NN SHAP row restarts the seeded permutation sequence, so values can differ slightly from batch values; additivity holds.
 
 ## Next implementation task
 
-Implement full-plan **Stage 2: reusable M1 inference**, primarily under `preprocessing/` and `prediction/`.
-
-Extract the notebook's pure cleaning/feature logic without executing its training workflow. Preserve population exclusions, duplicate policy, feature names/order/types, missingness semantics, prior-race standings, three-race driver/constructor form, grid-0 encoding, qualifying fallback, and home-country mapping. Keep current-race outcomes separate.
-
-Load all three final pipelines without fitting. Reconstruct modeling rows and compare held-out probabilities/classes against the saved CSV. Test leakage and the representative edge cases listed in plan sections 6 and 8. Recover the required fitting backgrounds/global XAI metadata and validate the model-specific SHAP setup. Do not claim parity until those measured checks pass.
-
-Later stages cover graph retrieval, input understanding, grounded generation, UI/session integration, evaluations/human ratings, and the report. Technical Stage 1 completion does not claim human sign-offs by the Member 1–4 placeholders.
+Stage 3 (plan sections 4 and 9): implement the eight allowlisted, parameterised, read-only templates plus internal supporting-fact helpers (driver record at circuit, constructor classified-finish reliability, `Race.date < $cutoff_date`), verify scopes and edge cases against the existing graph, and prepare QA cases with query-generated gold facts. Neo4j connectivity has not been rechecked on this machine.
 
 ## Maintaining this handoff
 
