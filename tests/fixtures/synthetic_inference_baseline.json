@@ -1,0 +1,50 @@
+{
+  "synthetic_row": {
+    "grid_position": 5,
+    "pit_lane_start": 0.0,
+    "has_quali_record": 1,
+    "grid_penalty": 0.0,
+    "q1_gap_to_fastest_pct": 0.5,
+    "q1_time_missing": 0.0,
+    "driver_prev_points": 20,
+    "driver_prev_standing": 5,
+    "driver_prev_wins": 1,
+    "driver_standing_available": 1,
+    "constructor_prev_points": 50,
+    "constructor_prev_standing": 3,
+    "constructor_prev_wins": 1,
+    "constructor_standing_available": 1,
+    "driver_form_races": 3,
+    "driver_form_podium_rate": 0.3333333333333333,
+    "driver_form_mean_finish": 6,
+    "driver_form_mech_dnf_rate": 0.0,
+    "constructor_form_races": 3,
+    "constructor_form_podium_rate": 0.16666666666666666,
+    "constructor_form_mean_finish": 7,
+    "constructor_form_mech_dnf_rate": 0.0,
+    "is_home": 0.0
+  },
+  "outputs": {
+    "Logistic regression": {
+      "probability": 0.2766741012740775,
+      "threshold": 0.235
+    },
+    "Histogram gradient boosting": {
+      "probability": 0.29608044688929475,
+      "threshold": 0.41
+    },
+    "Shallow neural network (early stopping)": {
+      "probability": 0.44830549709884604,
+      "threshold": 0.28
+    }
+  },
+  "description": "Synthetic input captured before Stage 1 dependency installation; not historical gold or prediction accuracy evidence.",
+  "artifact_sha256": "d6cd6d32c62c51400e2a657f81c0f409da1ad9df91399202a3812fe8bbb57bd9",
+  "baseline_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

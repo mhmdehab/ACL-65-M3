@@ -1,0 +1,3 @@
+# Exact Windows x64 / CPython 3.12 CPU wheel from the official PyTorch index.
+# The URL and SHA-256 were read from https://download.pytorch.org/whl/cpu/torch/.
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-win_amd64.whl#sha256=5af9fb357790db09e62484b12032304f046c22c4b1895ca88c4cf5987ea369ca

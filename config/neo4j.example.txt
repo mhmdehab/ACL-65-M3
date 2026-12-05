@@ -1,0 +1,9 @@
+# Example of the legacy M2 format. Placeholder values are not credentials.
+# The app automatically reads Milestone 2/config.txt when it exists.
+# Keep actual credentials in that ignored file or the ignored root .env.
+URI=bolt://localhost:7687
+USERNAME=your-username
+PASSWORD=your-password
+
+# Optional; omit to use the connected account's default database.
+# DATABASE=your-database

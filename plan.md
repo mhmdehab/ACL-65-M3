@@ -1,6 +1,8 @@
 # Milestone 3 implementation plan
 
-Status: ready for implementation. Updated 2 December 2026 after reading all three milestone descriptions, inspecting the notebook and saved models, checking the live graph, and confirming the product choices with the user.
+Implementation progress, 5 December 2026: **Stage 1 (contracts and setup) is complete.** See [the Stage 1 checklist](docs/stage1.md) and [verification evidence](docs/stage1-verification.json). Stage 2 (reusable M1 inference) is next; later-stage acceptance tests remain outstanding.
+
+Planning baseline: finalized 2 December 2026 after reading all three milestone descriptions, inspecting the notebook and saved models, checking the live graph, and confirming the product choices with the user.
 
 ## 1. Objective and confirmed decisions
 

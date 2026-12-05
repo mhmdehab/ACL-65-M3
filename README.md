@@ -1,0 +1,88 @@
+# Formula 1 Graph-RAG assistant
+
+Milestone 3 combines grounded graph question answering with podium prediction and live SHAP explanations. [plan.md](plan.md) defines the requirements and implementation sequence.
+
+## Current status
+
+**Stage 1 (contracts and setup) is complete** on the `Milestone3` branch. Structure, shared contracts, serialization, configuration, a hashed dependency lock, and verification commands are implemented. All 46 tests pass in both the development environment and a clean offline installation. See the [Stage 1 checklist and evidence](docs/stage1.md).
+
+Component business logic and the Streamlit application remain later-stage work; there is no runnable application yet. Next is Stage 2: reusable M1 feature construction and inference validation.
+
+## Repository structure
+
+```text
+ACL-65-M3/
+|-- src/
+|   `-- f1_assistant/
+|       |-- contracts.py       Shared typed records and structural validation
+|       |-- serialization.py   Strict JSON normalization for evidence and logs
+|       |-- config.py          Environment, credentials, and artifact configuration
+|       |-- preprocessing/     M1 cleaning, pre-race features, and derived metadata
+|       |-- classification/    Rules, embeddings, and capability checks
+|       |-- entities/          Catalogs, aliases, and canonical entity resolution
+|       |-- retrieval/         Neo4j templates, evidence, and supporting facts
+|       |-- prediction/        Saved-model inference, validation, and SHAP
+|       |-- llm/               Groq adapter, prompts, and deterministic fallbacks
+|       |-- session/           Conversation state, routing, and JSONL turn logging
+|       |-- evaluation/        Benchmark runners, metrics, and comparison logic
+|       `-- ui/                Streamlit rendering and user interactions
+|-- evaluation/
+|   |-- datasets/              Versioned development and held-out inputs
+|   |-- results/               Reproducible evidence, responses, and metrics
+|   `-- human_ratings/         Rating templates and original human scores
+|-- tests/
+|   |-- unit/                  Pure logic checks
+|   |-- integration/           Component, artifact, and Neo4j checks
+|   |-- fixtures/              Measured synthetic inference baseline
+|   `-- ui/                    Streamlit application checks
+|-- docs/
+|   |-- contracts.md           Contract formats, boundaries, and test commands
+|   |-- configuration.md       Configuration sources, settings, and setup
+|   |-- stage1.md              Setup instructions and completion checklist
+|   `-- stage1-verification.json  Recorded versions, checks, and source hashes
+|-- config/
+|   |-- neo4j.example.txt       Credential-free legacy configuration example
+|   `-- embedding-model.json   Pinned MiniLM revision and CPU configuration
+|-- requirements/              Artifact/platform constraints and hashed lock
+|-- scripts/                   Setup, embedding cache, and verification commands
+|-- .env.example               Credential-free environment settings example
+|-- Milestone 1/               Supplied notebook, CSVs, and saved models
+|-- Milestone 2/               Supplied graph creation script and CSVs
+|-- pyproject.toml             Package metadata and test discovery configuration
+|-- plan.md                    Implementation requirements
+`-- .gitignore                Local secrets, environment, caches, and runtime logs
+```
+
+Python modules under `src/f1_assistant/evaluation/` implement evaluation logic; the root `evaluation/` directory holds its versioned inputs and outputs.
+
+## Module boundaries
+
+- `contracts.py` defines records exchanged between modules. Clarification is a processing status; the plan has exactly ten intent labels. [Contract documentation](docs/contracts.md) explains the formats and validation boundaries.
+- `config.py` loads settings explicitly with environment > root `.env` > M2 config precedence. Importing modules must not read credentials, connect to services, load models, or rebuild the graph.
+- `preprocessing` will reproduce M1 feature construction without training. `prediction` will consume those features and the saved pipelines.
+- `classification` and `entities` will interpret requests. `retrieval` will execute allowlisted, parameterised, read-only queries and return serializable evidence.
+- `llm` will consume supplied evidence and generate grounded text. It must not generate Cypher or retrieve facts itself.
+- `session` will coordinate conversation state and components without depending on Streamlit. `ui` will render results and bind per-user state to Streamlit.
+- Core modules must not import `ui`; the UI calls core modules. Evaluation runners reuse the same core logic as the application.
+
+## Existing assets and generated files
+
+Use `Milestone 1/data/` as the feature source and `Milestone 1/models/final_inference_models.joblib` as the inference bundle. Preserve the supplied milestone folders and saved artifacts. Run `Milestone 2/Create_kg.py` only as an explicit database setup operation.
+
+Local credentials remain outside version control, including `Milestone 2/config.txt`. Use the ignored `.cache/` directory for rebuildable derived data and `logs/` for application turn logs. Keep reproducible evaluation outputs in `evaluation/results/`, separate from runtime logs; sanitize them before committing.
+
+## Development setup
+
+The tested target is Windows x64, Python 3.12, and CPU. Follow the [installation instructions](docs/stage1.md#installation) to install the hashed lock and the local package. Runtime and development dependencies are declared in `pyproject.toml`; the complete tested resolution is in `requirements/windows-py312-cpu.lock`.
+
+Run the setup verification with the cached embedding model:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_stage1.py --embedding
+```
+
+For just the tests, run `.\.venv\Scripts\python.exe -m pytest -q`. The scripts also support explicit model download and clean offline installation; see [Stage 1 verification](docs/stage1.md#verification-commands).
+
+Configuration automatically reuses the ignored `Milestone 2/config.txt`. For API credentials or overrides, use the root `.env` based on [.env.example](.env.example); follow the [configuration guide](docs/configuration.md). No local secrets file is created or overwritten by the loader. An absent Groq key is allowed for the eventual deterministic fallback.
+
+Next, extract the M1 notebook's pure feature construction and verify historical feature/probability parity against the saved artifacts, without fitting or retraining models.
