@@ -1,6 +1,8 @@
 # Milestone 3 implementation plan
 
-Implementation progress, 6 December 2026: **Stages 1 (contracts and setup) and 2 (reusable M1 inference) are complete.** See [Stage 1](docs/stage1.md), [Stage 2](docs/stage2.md), and their verification evidence. Stage 3 (graph retrieval) is next; later-stage acceptance tests remain outstanding.
+**Stage 3 (graph retrieval) is complete**, including 44 QA cases and query-generated gold snapshots. Next is Stage 4 (input understanding). See [Stage 3 evidence](docs/stage3.md).
+
+Implementation progress, 6 December 2026: **Stages 1 (contracts and setup), 2 (reusable M1 inference), and 3 (graph retrieval) are complete.** See [Stage 1](docs/stage1.md), [Stage 2](docs/stage2.md), and [Stage 3](docs/stage3.md). Stage 4 (input understanding) is next; later-stage acceptance tests remain outstanding.
 
 Planning baseline: finalized 2 December 2026 after reading all three milestone descriptions, inspecting the notebook and saved models, checking the live graph, and confirming the product choices with the user.
 

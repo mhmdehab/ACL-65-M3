@@ -1,0 +1,314 @@
+{
+  "checks": [
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 9,
+        "cutoff_date": "2019-07-14"
+      },
+      "status": "success",
+      "observations": 12,
+      "coverage_end": "2018-07-08"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 131,
+        "cutoff_date": "2019-07-14"
+      },
+      "status": "success",
+      "observations": 414,
+      "coverage_end": "2019-06-30"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 9,
+        "cutoff_date": "2019-07-15"
+      },
+      "status": "success",
+      "observations": 13,
+      "coverage_end": "2019-07-14"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 131,
+        "cutoff_date": "2019-07-15"
+      },
+      "status": "success",
+      "observations": 416,
+      "coverage_end": "2019-07-14"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 846,
+        "circuit_id": 80,
+        "cutoff_date": "2023-11-19"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 1,
+        "cutoff_date": "2023-11-19"
+      },
+      "status": "success",
+      "observations": 1871,
+      "coverage_end": "2023-11-05"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 846,
+        "circuit_id": 80,
+        "cutoff_date": "2023-11-20"
+      },
+      "status": "success",
+      "observations": 1,
+      "coverage_end": "2023-11-19"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 1,
+        "cutoff_date": "2023-11-20"
+      },
+      "status": "success",
+      "observations": 1873,
+      "coverage_end": "2023-11-19"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 1,
+        "cutoff_date": "2009-03-29"
+      },
+      "status": "success",
+      "observations": 2,
+      "coverage_end": "2008-03-16"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 1,
+        "cutoff_date": "2009-03-29"
+      },
+      "status": "success",
+      "observations": 1279,
+      "coverage_end": "2008-11-02"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 1,
+        "cutoff_date": "2009-03-30"
+      },
+      "status": "success",
+      "observations": 3,
+      "coverage_end": "2009-03-29"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 1,
+        "cutoff_date": "2009-03-30"
+      },
+      "status": "success",
+      "observations": 1281,
+      "coverage_end": "2009-03-29"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 9,
+        "cutoff_date": "1950-05-13"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 1,
+        "cutoff_date": "1950-05-13"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 9,
+        "cutoff_date": "1950-05-14"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 1,
+        "cutoff_date": "1950-05-14"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 1,
+        "cutoff_date": "2013-03-17"
+      },
+      "status": "success",
+      "observations": 6,
+      "coverage_end": "2012-03-18"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 131,
+        "cutoff_date": "2013-03-17"
+      },
+      "status": "success",
+      "observations": 158,
+      "coverage_end": "2012-11-25"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 1,
+        "cutoff_date": "2013-03-18"
+      },
+      "status": "success",
+      "observations": 7,
+      "coverage_end": "2013-03-17"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 131,
+        "cutoff_date": "2013-03-18"
+      },
+      "status": "success",
+      "observations": 160,
+      "coverage_end": "2013-03-17"
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 579,
+        "circuit_id": 9,
+        "cutoff_date": "1900-01-01"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 6,
+        "cutoff_date": "1900-01-01"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 579,
+        "circuit_id": 9,
+        "cutoff_date": "1950-05-13"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 6,
+        "cutoff_date": "1950-05-13"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 579,
+        "circuit_id": 9,
+        "cutoff_date": "1950-05-14"
+      },
+      "status": "success",
+      "observations": 1,
+      "coverage_end": "1950-05-13"
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 6,
+        "cutoff_date": "1950-05-14"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 9999,
+        "circuit_id": 9,
+        "cutoff_date": "2024-01-01"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 9999,
+        "cutoff_date": "2024-01-01"
+      },
+      "status": "no_data",
+      "observations": 0,
+      "coverage_end": null
+    },
+    {
+      "template": "driver_circuit_record",
+      "parameters": {
+        "driver_id": 229,
+        "circuit_id": 14,
+        "cutoff_date": "1978-09-11"
+      },
+      "status": "success",
+      "observations": 3,
+      "coverage_end": "1978-09-10"
+    }
+  ],
+  "graph_counts_before_after": [
+    51113,
+    163510
+  ],
+  "oracle": "Independent source CSV calculations; exclusive date comparison"
+}

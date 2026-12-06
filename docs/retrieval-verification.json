@@ -1,0 +1,511 @@
+{
+  "checks": [
+    {
+      "template": "driver_season_summary",
+      "parameters": {
+        "driver_id": 1,
+        "season": 2021
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "driver_season_summary",
+      "parameters": {
+        "driver_id": 9,
+        "season": 2021
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "driver_season_summary",
+      "parameters": {
+        "driver_id": 1,
+        "season": 1900
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 844
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 1,
+        "start_year": 2020,
+        "end_year": 2021
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 9,
+        "start_year": 2021,
+        "end_year": 2021
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "constructor_season_points",
+      "parameters": {
+        "constructor_id": 6,
+        "season": 2022
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "teammate_head_to_head",
+      "parameters": {
+        "driver_a_id": 846,
+        "driver_b_id": 817,
+        "constructor_id": 1
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "teammate_head_to_head",
+      "parameters": {
+        "driver_a_id": 579,
+        "driver_b_id": 647,
+        "start_year": 1950,
+        "end_year": 1960
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "race_podium",
+      "parameters": {
+        "race_id": 1019
+      },
+      "status": "success",
+      "rows": 3,
+      "total": 3,
+      "truncated": false
+    },
+    {
+      "template": "grid_finish_gains",
+      "parameters": {
+        "race_id": 1069,
+        "extreme_only": true
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "grid_finish_gains",
+      "parameters": {
+        "race_id": 1069
+      },
+      "status": "success",
+      "rows": 20,
+      "total": 20,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 1119,
+        "extreme_only": true
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 1119,
+        "driver_id": 1
+      },
+      "status": "success",
+      "rows": 2,
+      "total": 2,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 833
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "season_drivers",
+      "parameters": {
+        "season": 2021
+      },
+      "status": "success",
+      "rows": 21,
+      "total": 21,
+      "truncated": false
+    },
+    {
+      "template": "season_drivers",
+      "parameters": {
+        "season": 1954
+      },
+      "status": "success",
+      "rows": 97,
+      "total": 97,
+      "truncated": false
+    },
+    {
+      "template": "race_podium",
+      "parameters": {
+        "race_id": 540
+      },
+      "status": "success",
+      "rows": 3,
+      "total": 3,
+      "truncated": false
+    },
+    {
+      "template": "grid_finish_gains",
+      "parameters": {
+        "race_id": 21,
+        "extreme_only": true
+      },
+      "status": "success",
+      "rows": 2,
+      "total": 2,
+      "truncated": false
+    },
+    {
+      "template": "grid_finish_gains",
+      "parameters": {
+        "race_id": 127,
+        "driver_id": 62
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 1111
+      },
+      "status": "success",
+      "rows": 100,
+      "total": 101,
+      "truncated": true
+    },
+    {
+      "template": "teammate_head_to_head",
+      "parameters": {
+        "driver_a_id": 373,
+        "driver_b_id": 374,
+        "constructor_id": 172,
+        "start_year": 1964,
+        "end_year": 1964
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "teammate_head_to_head",
+      "parameters": {
+        "driver_a_id": 374,
+        "driver_b_id": 373,
+        "constructor_id": 172,
+        "start_year": 1964,
+        "end_year": 1964
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "teammate_head_to_head",
+      "parameters": {
+        "driver_a_id": 846,
+        "driver_b_id": 817,
+        "start_year": 2021,
+        "end_year": 2021
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "teammate_head_to_head",
+      "parameters": {
+        "driver_a_id": 846,
+        "driver_b_id": 817,
+        "constructor_id": 6
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 373,
+        "start_year": 1964,
+        "end_year": 1964
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 1,
+        "start_year": 2020,
+        "end_year": 2020
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 1,
+        "start_year": 2021,
+        "end_year": 2021
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 1
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "constructor_season_points",
+      "parameters": {
+        "constructor_id": 210,
+        "season": 2021
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 961,
+        "extreme_only": true
+      },
+      "status": "success",
+      "rows": 2,
+      "total": 2,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 970,
+        "extreme_only": true
+      },
+      "status": "success",
+      "rows": 2,
+      "total": 2,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 1058,
+        "extreme_only": true
+      },
+      "status": "success",
+      "rows": 2,
+      "total": 2,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 961,
+        "driver_id": 9999
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "grid_finish_gains",
+      "parameters": {
+        "race_id": 1069,
+        "driver_id": 20
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "grid_finish_gains",
+      "parameters": {
+        "race_id": 1069,
+        "driver_id": 20,
+        "extreme_only": true
+      },
+      "status": "success",
+      "rows": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "template": "season_drivers",
+      "parameters": {
+        "season": 1950
+      },
+      "status": "success",
+      "rows": 81,
+      "total": 81,
+      "truncated": false
+    },
+    {
+      "template": "driver_season_summary",
+      "parameters": {
+        "driver_id": 1,
+        "season": 9999
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "driver_podiums",
+      "parameters": {
+        "driver_id": 9999
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "constructor_season_points",
+      "parameters": {
+        "constructor_id": 6,
+        "season": 9999
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "teammate_head_to_head",
+      "parameters": {
+        "driver_a_id": 9999,
+        "driver_b_id": 817,
+        "constructor_id": 1
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "race_podium",
+      "parameters": {
+        "race_id": 9999
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "grid_finish_gains",
+      "parameters": {
+        "race_id": 9999,
+        "extreme_only": true
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "fastest_pit_stops",
+      "parameters": {
+        "race_id": 9999,
+        "extreme_only": true
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    },
+    {
+      "template": "season_drivers",
+      "parameters": {
+        "season": 9999
+      },
+      "status": "no_data",
+      "rows": 0,
+      "total": 0,
+      "truncated": false
+    }
+  ],
+  "graph_counts_before_after": [
+    51113,
+    163510
+  ],
+  "oracle": "Independent Milestone 1 CSV calculations; no handwritten totals",
+  "limitations": "Node/edge counts checked unchanged; this is not a full property hash or exhaustive QA benchmark."
+}

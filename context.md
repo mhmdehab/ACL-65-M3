@@ -4,15 +4,15 @@ Last updated: **6 December 2026**, Africa/Cairo.
 
 ## Start here
 
-**Stages 1 (contracts and setup) and 2 (reusable M1 inference) are complete. Stage 3 (graph retrieval) is next.**
+**Stages 1 (contracts and setup), 2 (reusable M1 inference), and 3 (graph retrieval) are complete. Stage 4 (input understanding) is next.**
 
 This repository implements a Formula 1 Graph-RAG assistant with Streamlit views for grounded question answering and podium prediction with live SHAP explanations. The application itself is not implemented yet.
 
-Read [plan.md](plan.md), [README.md](README.md), [docs/contracts.md](docs/contracts.md), [docs/configuration.md](docs/configuration.md), [docs/stage1.md](docs/stage1.md), and [docs/stage2.md](docs/stage2.md). The plan is the requirements source; this file is a handoff snapshot. [docs/stage1-verification.json](docs/stage1-verification.json) and [docs/stage2-verification.json](docs/stage2-verification.json) contain measured completion evidence. Recheck actual files and Git status when resuming.
+Read [plan.md](plan.md), [README.md](README.md), [docs/contracts.md](docs/contracts.md), [docs/configuration.md](docs/configuration.md), [docs/stage1.md](docs/stage1.md), [docs/stage2.md](docs/stage2.md), and [docs/stage3.md](docs/stage3.md). The plan is the requirements source; this file is a handoff snapshot. [docs/stage1-verification.json](docs/stage1-verification.json) and [docs/stage2-verification.json](docs/stage2-verification.json) contain measured completion evidence. Recheck actual files and Git status when resuming.
 
 Suggested message for a new chat:
 
-> Read context.md and the linked documentation, inspect the repository, and start Stage 3: the eight allowlisted graph retrieval templates and prediction supporting-fact helpers. Do not guess unresolved requirements; ask me if clarification is needed.
+> Read context.md and the linked documentation, inspect the repository, and start Stage 4: entity catalogs/aliases, both classifiers and measured development/held-out comparison. Reserve evaluation/datasets/qa-integration-v1.json for QA evaluation; do not reuse its messages as classifier or prompt examples. Do not guess unresolved requirements; ask me if clarification is needed.
 
 ## User preferences and confirmed choices
 
@@ -187,8 +187,102 @@ Notes: pandas 3 `Series.map(dict)` converts tuples to lists (handled in the home
 
 ## Next implementation task
 
-Stage 3 (plan sections 4 and 9): implement the eight allowlisted, parameterised, read-only templates plus internal supporting-fact helpers (driver record at circuit, constructor classified-finish reliability, `Race.date < $cutoff_date`), verify scopes and edge cases against the existing graph, and prepare QA cases with query-generated gold facts. Neo4j connectivity has not been rechecked on this machine.
+Stage 4 (plan sections 5 and 9): build entity catalogs/aliases and both rules and MiniLM classifiers, prepare separate development/held-out questions, measure embedding thresholds, compare accuracy/clarification behavior and document deployment choice. Stage 3 is complete; see docs/stage3.md and the latest entry below.
 
 ## Maintaining this handoff
 
 Refresh this file after meaningful implementation steps. Record what exists, checks actually run, unresolved questions, and the next task. Distinguish historical plan findings from current measurements. Never include credentials, fabricated results, or claims that placeholder packages are implemented.
+
+## Stage 3 progress: eight-template implementation complete
+
+The eight templates and read-only execution adapter are implemented in
+`src/f1_assistant/retrieval/`. See `docs/retrieval.md` for the interface and
+limitations and `docs/retrieval-verification.json` for measured checks.
+
+On 6 December 2026, 29 live cases matched independent source-CSV calculations,
+including all eight templates, no-data cases, observed zero, tied gains,
+historical duplicates, grid 0, absent pit data, and real truncation. Repeated
+results/subgraphs were stable; node/relationship counts were unchanged. Fifty
+focused retrieval/contract tests and 33 subtests passed. Race podium evidence
+normalizes actual graph paths. Database failures are distinct from no data.
+The executed wrapper returns at most 100 rows with exact total/truncation
+metadata. Non-podium coverage dates remain explicitly unavailable.
+
+The prediction supporting-fact helpers are also complete (see below). Stage 3
+is not complete: QA cases and query-generated gold snapshots remain (edge-case verification is
+now complete; see the latest entry below).
+Entity/alias resolution remains Stage 4. No model, source dataset, graph schema,
+or existing graph data was changed.
+
+## Prediction supporting-fact helpers complete
+
+`retrieval/support.py` implements a separate internal allowlist and
+PredictionSupportRetriever.retrieve_support. Driver circuit record uses one best
+classification per driver/race; constructor reliability counts source result
+entries with Finished/+ statuses. Its rate denominator is known-status entries;
+missing statuses are counted separately, with null rate if all are unknown.
+Both helpers use all recorded history strictly before a required Python date,
+return actual coverage dates, and preserve no-data/database-error distinctions.
+They do not retrieve target outcomes or change the ten public intent labels.
+
+Measured on 6 December 2026: 29 live support cases passed CSV parity, including
+same-day exclusion/next-day inclusion, early history, unknown IDs and historical
+duplicates. Repeated results and graph counts were stable. All 29 existing live
+retrieval cases still pass. Focused tests: 63 passed and 33 subtests passed.
+See docs/retrieval.md, docs/prediction-support-verification.json and
+scripts/check_prediction_support.py. UI/LLM integration remains future work.
+
+Next: finish Stage 3 with QA cases whose gold facts are generated by the queries,
+rather than handwritten totals. Broader edge-case verification is now complete.
+
+## Checklist step 4 complete: broader retrieval verification
+
+On 6 December 2026, the public-query CSV parity suite expanded to 45 live cases,
+including meaningful historical duplicate teammate records (1964), reverse
+comparison slots, real fastest-pit ties, scope/filter cases, observed zero
+points, and directed podium graph validation. All 29 live support cases still
+pass. No production query changes were needed.
+
+Added scripts/check_retrieval_edge_cases.py: 13 read-only synthetic Cypher cases
+passed. It substitutes UNWIND fixture inputs for MATCH and runs production
+filter/reduction/sort logic plus the adapter, without writing fixture graph
+nodes. Covers missing/nonpositive pit durations (absent from source data), ties
+at 99/100/101 rows, duplicate/tied teammates, missing statuses/finishes, valid
+zero and unknown reliability, exclusive cutoff and future-outcome invariance.
+Evidence: docs/retrieval-edge-cases.json. The existing focused suite remains
+63 tests plus 33 subtests passing. See docs/retrieval.md for distinctions between
+synthetic reduction checks, live traversal checks and count-only mutation checks.
+
+Next is checklist step 5: prepare QA cases and query-generated gold facts.
+Overall plan Stage 3 is still incomplete until that work is done. Do not confuse
+checklist step 4 with plan Stage 4 (classification/entity resolution).
+
+## Checklist step 5 and overall Stage 3 complete
+
+The earlier progress entries describe intermediate states. Current status:
+all five graph-retrieval tasks are complete. See docs/stage3.md and
+ docs/stage3-verification.json for consolidated evidence.
+
+Added evaluation/datasets/qa-integration-v1.json: 44 cases, four direct questions
+per graph intent plus 12 edge/conversation cases with explicit starting states.
+Added evaluation/results/qa-gold-v1.json: 44 query-generated snapshots across
+49 turns; four clarification turns and one refusal turn have null evidence.
+Captured facts are not handwritten totals. Two live captures produced identical
+hashes for all 44 query snapshots. No LLM calls or behavior scoring occurred.
+
+src/f1_assistant/evaluation/qa_gold.py validates datasets, captures normalized
+query evidence and hashes, rejects unexpected statuses/altered artifacts, and
+protects existing captures from overwrite. scripts/capture_qa_gold.py supports
+new capture destinations and offline provenance validation. Seventeen new QA
+tests pass; the combined focused suite is 80 tests and 33 subtests. Existing
+live evidence is 45 public cases, 29 support cases and 13 synthetic Cypher cases.
+
+QA behavior fixtures are specifications, not passed conversation tests. Actual
+aliases/classifiers, session transitions and LLM responses remain later-stage
+work. Reserve QA messages from classifier development/prototypes and few-shot
+prompts; the separate 60-question classifier held-out set remains to be built.
+Use check_example_overlap on future example sets and review semantic overlap.
+
+Next: plan Stage 4 (input understanding), not another retrieval checklist step.
+No source datasets/models, graph schema/data, credentials or provider settings
+were changed. No commits or pushes were performed.

@@ -1,0 +1,3947 @@
+{
+  "schema_version": 1,
+  "dataset_id": "qa-integration-v1",
+  "dataset_sha256": "75b2c82c24e52c9c27c2d1d2190eedb11edf5aa0d864d14e1cb88acec463983d",
+  "captured_at_utc": "2026-12-06T14:25:44.411077+00:00",
+  "provenance": {
+    "repository_sha256": {
+      "src/f1_assistant/retrieval/templates.py": "777c71d1aad6d1928c21b5b79064a0d1a31d303e5e91f69b7e49d86ad1d72529",
+      "src/f1_assistant/retrieval/adapter.py": "7c857e7cb65e332b24400925ff1e22ccfe80a45d708d8fcdeafa2678036e5379",
+      "src/f1_assistant/contracts.py": "217912200a4b6672af73a4447916d44372b3477e5d17758ac9c0c56563794e70",
+      "src/f1_assistant/serialization.py": "cb8d6294e844a5b917a37ba8eab14f4f97ca9d384dab69c949ad8e661aa656b4",
+      "src/f1_assistant/evaluation/qa_gold.py": "16f7a95ed0205dbed10441d02c1e0c409e5dd10974e695fd8e3f1e743d22d2a9",
+      "scripts/capture_qa_gold.py": "e73399cb2f613736504a3dc688a5de5cb0c17b6a3db82144b625587e84d7921a",
+      "Milestone 1/data/drivers.csv": "6a894569cb031dd65fb5f113f57b235100966653eaedd9310503dc2e94afae6b",
+      "Milestone 1/data/constructors.csv": "ae423f6f2d6cd74d5cd594eac0bdec7e1e9be2cda3097eb69f870294a225618c",
+      "Milestone 1/data/races.csv": "4839d035abc603fa88fa08fa976a86d76cff35f3e94cb767d25f735a5a3376ef",
+      "Milestone 1/data/results.csv": "a2392658044286800a0a946138067d9823f39e59147eeef0cbdda858ff172441",
+      "Milestone 1/data/pit_stops.csv": "70cff48b96416d46b8f6f162e778fcee45582b8fa85e9ec4a5e2c7b60bead75c",
+      "Milestone 1/data/circuits.csv": "8a2ac67a0946ac238ddeaa4a212a1f3969f0108527b0213e7a38b3a5c3cba6eb",
+      "Milestone 1/data/status.csv": "c36b1287f2421a288c38b0ce875d6ed04ff26bbda3e06db3d99e12197ea894aa"
+    },
+    "source_note": "Facts come from live Neo4j templates. CSV hashes document the local source reference; they are not a full graph fingerprint.",
+    "graph_node_relationship_counts": [
+      51113,
+      163510
+    ]
+  },
+  "execution_scope": "Canonical retrieval only. Classification, entity resolution, conversation transitions and LLM answers were not executed.",
+  "entries": [
+    {
+      "case_id": "driver_season_summary-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 4,
+          "season": 2012
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Fernando Alonso",
+            "Entries": 20,
+            "GP_Points": 278.0,
+            "Season": 2012,
+            "Wins": 3
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2012,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 20,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "f500e0025c7eab84ad4eb0abe462d55f4b5db8bd82fbb08df25aa823d25770a2"
+    },
+    {
+      "case_id": "driver_season_summary-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 20,
+          "season": 2013
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Sebastian Vettel",
+            "Entries": 19,
+            "GP_Points": 397.0,
+            "Season": 2013,
+            "Wins": 13
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2013,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 19,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "f52b7e4fb9af9bf162fd79c9594481fcfb1ea0800d67d4a56cbb3f96f902086b"
+    },
+    {
+      "case_id": "driver_season_summary-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 8,
+          "season": 2007
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Kimi Räikkönen",
+            "Entries": 17,
+            "GP_Points": 110.0,
+            "Season": 2007,
+            "Wins": 6
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2007,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 17,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "d96388a228eec5ab0a131218d259780ccbca3ea5f0fe52d678bc1ec7540fa7cc"
+    },
+    {
+      "case_id": "driver_season_summary-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 18,
+          "season": 2009
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Jenson Button",
+            "Entries": 17,
+            "GP_Points": 95.0,
+            "Season": 2009,
+            "Wins": 6
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2009,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 17,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "f9f63a9d8f378fc2757bea9b9c1a02942642cab7c08ce60f213234794ebb7d05"
+    },
+    {
+      "case_id": "driver_podiums-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_podiums",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT CASE WHEN r.positionOrder >= 1 AND r.positionOrder <= 3 THEN race END) AS Podium_Races,\n       count(DISTINCT race) AS Races_With_Data,\n       {start_year: $start_year, end_year: $end_year} AS Scope\n\n}\nWITH collect({Driver: Driver, Podium_Races: Podium_Races, Races_With_Data: Races_With_Data, Scope: Scope}) AS records, sum(Races_With_Data) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 817,
+          "start_year": null,
+          "end_year": null
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Daniel Ricciardo",
+            "Podium_Races": 32,
+            "Races_With_Data": 257,
+            "Scope": {
+              "end_year": null,
+              "start_year": null
+            }
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "career",
+            "source": "message",
+            "season": null,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_podiums: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 257,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Career means recorded dataset coverage; shared drives count once per driver/race.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "3596f90c79b0f670011a88803b4adaf3f255e6bfce380ea9d21a4f468f6923b2"
+    },
+    {
+      "case_id": "driver_podiums-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_podiums",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT CASE WHEN r.positionOrder >= 1 AND r.positionOrder <= 3 THEN race END) AS Podium_Races,\n       count(DISTINCT race) AS Races_With_Data,\n       {start_year: $start_year, end_year: $end_year} AS Scope\n\n}\nWITH collect({Driver: Driver, Podium_Races: Podium_Races, Races_With_Data: Races_With_Data, Scope: Scope}) AS records, sum(Races_With_Data) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 822,
+          "start_year": 2017,
+          "end_year": 2021
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Valtteri Bottas",
+            "Podium_Races": 58,
+            "Races_With_Data": 101,
+            "Scope": {
+              "end_year": 2021,
+              "start_year": 2017
+            }
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2017,
+            "end_year": 2021,
+            "cutoff_date": null
+          },
+          "description": "driver_podiums: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 101,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Career means recorded dataset coverage; shared drives count once per driver/race.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "56bb77bdc814846ccde8c3e4f0f7eb2d04cda2d6f84277cb2d05b76e43bfd338"
+    },
+    {
+      "case_id": "driver_podiums-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_podiums",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT CASE WHEN r.positionOrder >= 1 AND r.positionOrder <= 3 THEN race END) AS Podium_Races,\n       count(DISTINCT race) AS Races_With_Data,\n       {start_year: $start_year, end_year: $end_year} AS Scope\n\n}\nWITH collect({Driver: Driver, Podium_Races: Podium_Races, Races_With_Data: Races_With_Data, Scope: Scope}) AS records, sum(Races_With_Data) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 815,
+          "start_year": 2023,
+          "end_year": 2023
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Sergio Pérez",
+            "Podium_Races": 9,
+            "Races_With_Data": 22,
+            "Scope": {
+              "end_year": 2023,
+              "start_year": 2023
+            }
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2023,
+            "end_year": 2023,
+            "cutoff_date": null
+          },
+          "description": "driver_podiums: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 22,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Career means recorded dataset coverage; shared drives count once per driver/race.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "654696f43f3d69d6a8012b70661647513034308ac6b6e79e75b828820b6c9b75"
+    },
+    {
+      "case_id": "driver_podiums-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_podiums",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT CASE WHEN r.positionOrder >= 1 AND r.positionOrder <= 3 THEN race END) AS Podium_Races,\n       count(DISTINCT race) AS Races_With_Data,\n       {start_year: $start_year, end_year: $end_year} AS Scope\n\n}\nWITH collect({Driver: Driver, Podium_Races: Podium_Races, Races_With_Data: Races_With_Data, Scope: Scope}) AS records, sum(Races_With_Data) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 3,
+          "start_year": 2014,
+          "end_year": 2016
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Nico Rosberg",
+            "Podium_Races": 46,
+            "Races_With_Data": 59,
+            "Scope": {
+              "end_year": 2016,
+              "start_year": 2014
+            }
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2014,
+            "end_year": 2016,
+            "cutoff_date": null
+          },
+          "description": "driver_podiums: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 59,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Career means recorded dataset coverage; shared drives count once per driver/race.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "83bafe6b1e34b0ec240eb50ccaa831068a5e3a91bc1d774600b3f0b280f4bd86"
+    },
+    {
+      "case_id": "constructor_season_points-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "constructor_season_points",
+        "query": "CALL () {\n\nMATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN c.constructor_name AS Constructor, s.year AS Season,\n       sum(r.points) AS GP_Points, count(r) AS Entries\n\n}\nWITH collect({Constructor: Constructor, Season: Season, GP_Points: GP_Points, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "constructor_id": 9,
+          "season": 2010
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Red Bull",
+            "Entries": 38,
+            "GP_Points": 498.0,
+            "Season": 2010
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2010,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "constructor_season_points: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 38,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "bbff6d628a1e5e3cc21978edf3f15ae3331900956f0408a1a48915e73e73e445"
+    },
+    {
+      "case_id": "constructor_season_points-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "constructor_season_points",
+        "query": "CALL () {\n\nMATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN c.constructor_name AS Constructor, s.year AS Season,\n       sum(r.points) AS GP_Points, count(r) AS Entries\n\n}\nWITH collect({Constructor: Constructor, Season: Season, GP_Points: GP_Points, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "constructor_id": 131,
+          "season": 2019
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Mercedes",
+            "Entries": 42,
+            "GP_Points": 739.0,
+            "Season": 2019
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2019,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "constructor_season_points: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 42,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "dee982c3f2d164fe3279b5131bbebe23a5151608edfb01f2bba0652eb988eb69"
+    },
+    {
+      "case_id": "constructor_season_points-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "constructor_season_points",
+        "query": "CALL () {\n\nMATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN c.constructor_name AS Constructor, s.year AS Season,\n       sum(r.points) AS GP_Points, count(r) AS Entries\n\n}\nWITH collect({Constructor: Constructor, Season: Season, GP_Points: GP_Points, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "constructor_id": 4,
+          "season": 2006
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Renault",
+            "Entries": 36,
+            "GP_Points": 206.0,
+            "Season": 2006
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2006,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "constructor_season_points: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 36,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "2da8aa12f11e1136f5369028062d921f0f1cedf92ae1c3092b4a0be94cf9c6a7"
+    },
+    {
+      "case_id": "constructor_season_points-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "constructor_season_points",
+        "query": "CALL () {\n\nMATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN c.constructor_name AS Constructor, s.year AS Season,\n       sum(r.points) AS GP_Points, count(r) AS Entries\n\n}\nWITH collect({Constructor: Constructor, Season: Season, GP_Points: GP_Points, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "constructor_id": 3,
+          "season": 1996
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Williams",
+            "Entries": 32,
+            "GP_Points": 175.0,
+            "Season": 1996
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 1996,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "constructor_season_points: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 32,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "0c616060f5c42dd90762d5353a653502b26b1b8a55374056731ccdb348996f6d"
+    },
+    {
+      "case_id": "teammate_head_to_head-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "teammate_head_to_head",
+        "query": "CALL () {\n\nMATCH (a:Driver {driverId: $driver_a_id})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season),\n      (ra)-[:FOR_CONSTRUCTOR]->(c:Constructor),\n      (b:Driver {driverId: $driver_b_id})<-[:BY_DRIVER]-(rb:Result)-[:FOR_RACE]->(race),\n      (rb)-[:FOR_CONSTRUCTOR]->(c)\nWHERE ($constructor_id IS NULL OR c.constructorId = $constructor_id)\n  AND ra.positionOrder IS NOT NULL AND rb.positionOrder IS NOT NULL\n  AND ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nWITH c, race, min(ra.positionOrder) AS pa, min(rb.positionOrder) AS pb\nRETURN c.constructorId AS Constructor_ID, c.constructor_name AS Constructor,\n       count(*) AS Shared_Races,\n       sum(CASE WHEN pa < pb THEN 1 ELSE 0 END) AS Driver_A_Ahead,\n       sum(CASE WHEN pb < pa THEN 1 ELSE 0 END) AS Driver_B_Ahead,\n       sum(CASE WHEN pa = pb THEN 1 ELSE 0 END) AS Ties\nORDER BY Constructor, Constructor_ID \n}\nWITH collect({Constructor_ID: Constructor_ID, Constructor: Constructor, Shared_Races: Shared_Races, Driver_A_Ahead: Driver_A_Ahead, Driver_B_Ahead: Driver_B_Ahead, Ties: Ties}) AS records, sum(Shared_Races) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_a_id": 1,
+          "driver_b_id": 3,
+          "constructor_id": 131,
+          "start_year": 2016,
+          "end_year": 2016
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Mercedes",
+            "Constructor_ID": 131,
+            "Driver_A_Ahead": 11,
+            "Driver_B_Ahead": 10,
+            "Shared_Races": 21,
+            "Ties": 0
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2016,
+            "end_year": 2016,
+            "cutoff_date": null
+          },
+          "description": "teammate_head_to_head: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 21,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "3e045d0af4d51afeccf827f762339b188f932afdf0812a3ebe3b936d6afb6262"
+    },
+    {
+      "case_id": "teammate_head_to_head-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "teammate_head_to_head",
+        "query": "CALL () {\n\nMATCH (a:Driver {driverId: $driver_a_id})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season),\n      (ra)-[:FOR_CONSTRUCTOR]->(c:Constructor),\n      (b:Driver {driverId: $driver_b_id})<-[:BY_DRIVER]-(rb:Result)-[:FOR_RACE]->(race),\n      (rb)-[:FOR_CONSTRUCTOR]->(c)\nWHERE ($constructor_id IS NULL OR c.constructorId = $constructor_id)\n  AND ra.positionOrder IS NOT NULL AND rb.positionOrder IS NOT NULL\n  AND ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nWITH c, race, min(ra.positionOrder) AS pa, min(rb.positionOrder) AS pb\nRETURN c.constructorId AS Constructor_ID, c.constructor_name AS Constructor,\n       count(*) AS Shared_Races,\n       sum(CASE WHEN pa < pb THEN 1 ELSE 0 END) AS Driver_A_Ahead,\n       sum(CASE WHEN pb < pa THEN 1 ELSE 0 END) AS Driver_B_Ahead,\n       sum(CASE WHEN pa = pb THEN 1 ELSE 0 END) AS Ties\nORDER BY Constructor, Constructor_ID \n}\nWITH collect({Constructor_ID: Constructor_ID, Constructor: Constructor, Shared_Races: Shared_Races, Driver_A_Ahead: Driver_A_Ahead, Driver_B_Ahead: Driver_B_Ahead, Ties: Ties}) AS records, sum(Shared_Races) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_a_id": 20,
+          "driver_b_id": 17,
+          "constructor_id": 9,
+          "start_year": 2012,
+          "end_year": 2012
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Red Bull",
+            "Constructor_ID": 9,
+            "Driver_A_Ahead": 13,
+            "Driver_B_Ahead": 7,
+            "Shared_Races": 20,
+            "Ties": 0
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2012,
+            "end_year": 2012,
+            "cutoff_date": null
+          },
+          "description": "teammate_head_to_head: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 20,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "5bdd9040864d2fcc1b870ae5d84c1f37e1184da7a2110a71c1168587f0a3d0ae"
+    },
+    {
+      "case_id": "teammate_head_to_head-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "teammate_head_to_head",
+        "query": "CALL () {\n\nMATCH (a:Driver {driverId: $driver_a_id})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season),\n      (ra)-[:FOR_CONSTRUCTOR]->(c:Constructor),\n      (b:Driver {driverId: $driver_b_id})<-[:BY_DRIVER]-(rb:Result)-[:FOR_RACE]->(race),\n      (rb)-[:FOR_CONSTRUCTOR]->(c)\nWHERE ($constructor_id IS NULL OR c.constructorId = $constructor_id)\n  AND ra.positionOrder IS NOT NULL AND rb.positionOrder IS NOT NULL\n  AND ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nWITH c, race, min(ra.positionOrder) AS pa, min(rb.positionOrder) AS pb\nRETURN c.constructorId AS Constructor_ID, c.constructor_name AS Constructor,\n       count(*) AS Shared_Races,\n       sum(CASE WHEN pa < pb THEN 1 ELSE 0 END) AS Driver_A_Ahead,\n       sum(CASE WHEN pb < pa THEN 1 ELSE 0 END) AS Driver_B_Ahead,\n       sum(CASE WHEN pa = pb THEN 1 ELSE 0 END) AS Ties\nORDER BY Constructor, Constructor_ID \n}\nWITH collect({Constructor_ID: Constructor_ID, Constructor: Constructor, Shared_Races: Shared_Races, Driver_A_Ahead: Driver_A_Ahead, Driver_B_Ahead: Driver_B_Ahead, Ties: Ties}) AS records, sum(Shared_Races) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_a_id": 4,
+          "driver_b_id": 13,
+          "constructor_id": 6,
+          "start_year": 2010,
+          "end_year": 2010
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Ferrari",
+            "Constructor_ID": 6,
+            "Driver_A_Ahead": 14,
+            "Driver_B_Ahead": 5,
+            "Shared_Races": 19,
+            "Ties": 0
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2010,
+            "end_year": 2010,
+            "cutoff_date": null
+          },
+          "description": "teammate_head_to_head: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 19,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "f06a9ba15502a48c7d0804a7e23a2be99cf38ab580ce0f0845a6f195058b8621"
+    },
+    {
+      "case_id": "teammate_head_to_head-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "teammate_head_to_head",
+        "query": "CALL () {\n\nMATCH (a:Driver {driverId: $driver_a_id})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season),\n      (ra)-[:FOR_CONSTRUCTOR]->(c:Constructor),\n      (b:Driver {driverId: $driver_b_id})<-[:BY_DRIVER]-(rb:Result)-[:FOR_RACE]->(race),\n      (rb)-[:FOR_CONSTRUCTOR]->(c)\nWHERE ($constructor_id IS NULL OR c.constructorId = $constructor_id)\n  AND ra.positionOrder IS NOT NULL AND rb.positionOrder IS NOT NULL\n  AND ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nWITH c, race, min(ra.positionOrder) AS pa, min(rb.positionOrder) AS pb\nRETURN c.constructorId AS Constructor_ID, c.constructor_name AS Constructor,\n       count(*) AS Shared_Races,\n       sum(CASE WHEN pa < pb THEN 1 ELSE 0 END) AS Driver_A_Ahead,\n       sum(CASE WHEN pb < pa THEN 1 ELSE 0 END) AS Driver_B_Ahead,\n       sum(CASE WHEN pa = pb THEN 1 ELSE 0 END) AS Ties\nORDER BY Constructor, Constructor_ID \n}\nWITH collect({Constructor_ID: Constructor_ID, Constructor: Constructor, Shared_Races: Shared_Races, Driver_A_Ahead: Driver_A_Ahead, Driver_B_Ahead: Driver_B_Ahead, Ties: Ties}) AS records, sum(Shared_Races) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_a_id": 832,
+          "driver_b_id": 844,
+          "constructor_id": 6,
+          "start_year": 2022,
+          "end_year": 2022
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Ferrari",
+            "Constructor_ID": 6,
+            "Driver_A_Ahead": 9,
+            "Driver_B_Ahead": 13,
+            "Shared_Races": 22,
+            "Ties": 0
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2022,
+            "end_year": 2022,
+            "cutoff_date": null
+          },
+          "description": "teammate_head_to_head: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 22,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "741f1de7bde3579b7096aff5bf87639123c3b591db1b21762e5ac916571b12fa"
+    },
+    {
+      "case_id": "race_podium-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "race_podium",
+        "query": "CALL () {\n\nMATCH p=(d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id}),\n      q=(r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE r.positionOrder >= 1 AND r.positionOrder <= 3\nRETURN race.name AS Race, toString(race.date) AS Date,\n       d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor, r.positionOrder AS Finish,\n       p AS _driver_race_path, q AS _constructor_path\nORDER BY Finish, d.driverId, c.constructorId, r.resultId \n}\nWITH collect({Race: Race, Date: Date, Driver: Driver, Constructor: Constructor, Finish: Finish, _driver_race_path: _driver_race_path, _constructor_path: _constructor_path}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 879
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Jenson Button",
+            "Date": "2012-11-25",
+            "Race": "Brazilian Grand Prix",
+            "Finish": 1,
+            "Constructor": "McLaren"
+          },
+          {
+            "Driver": "Fernando Alonso",
+            "Date": "2012-11-25",
+            "Race": "Brazilian Grand Prix",
+            "Finish": 2,
+            "Constructor": "Ferrari"
+          },
+          {
+            "Driver": "Felipe Massa",
+            "Date": "2012-11-25",
+            "Race": "Brazilian Grand Prix",
+            "Finish": 3,
+            "Constructor": "Ferrari"
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "race_podium: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": "2012-11-25",
+          "coverage_end": "2012-11-25",
+          "observation_count": 3,
+          "truncated": false,
+          "total_matching_rows": 3,
+          "notes": []
+        },
+        "graph": {
+          "nodes": [
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:12",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 19,
+                "forename": "Felipe",
+                "code": "MAS",
+                "driverId": 13,
+                "driverRef": "massa",
+                "nationality": "Brazilian",
+                "surname": "Massa",
+                "dob": "1981-04-25"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:17",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 22,
+                "forename": "Jenson",
+                "code": "BUT",
+                "driverId": 18,
+                "driverRef": "button",
+                "nationality": "British",
+                "surname": "Button",
+                "dob": "1980-01-19"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2241",
+              "labels": [
+                "Race"
+              ],
+              "properties": {
+                "date": "2012-11-25",
+                "raceId": 879,
+                "round": 20,
+                "year": 2012,
+                "name": "Brazilian Grand Prix",
+                "time": "16:00:00"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24174",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 6322656,
+                "resultId": 21688,
+                "laps": 71,
+                "positionOrder": 1,
+                "points": 25.0,
+                "number": 3,
+                "positionText": "1",
+                "fastestLapSpeed": 198.601,
+                "grid": 2,
+                "rank": 2,
+                "time": "1:45:22.656",
+                "position": 1,
+                "fastestLapTime": "1:18.108",
+                "fastestLap": 37
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24175",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 6325410,
+                "resultId": 21689,
+                "laps": 71,
+                "positionOrder": 2,
+                "points": 18.0,
+                "number": 5,
+                "positionText": "2",
+                "fastestLapSpeed": 197.301,
+                "grid": 7,
+                "rank": 4,
+                "time": "+2.754",
+                "position": 2,
+                "fastestLapTime": "1:18.623",
+                "fastestLap": 36
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24176",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 6326271,
+                "resultId": 21690,
+                "laps": 71,
+                "positionOrder": 3,
+                "points": 15.0,
+                "number": 6,
+                "positionText": "3",
+                "fastestLapSpeed": 196.66,
+                "grid": 5,
+                "rank": 5,
+                "time": "+3.615",
+                "position": 3,
+                "fastestLapTime": "1:18.879",
+                "fastestLap": 37
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:3",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 14,
+                "forename": "Fernando",
+                "code": "ALO",
+                "driverId": 4,
+                "driverRef": "alonso",
+                "nationality": "Spanish",
+                "surname": "Alonso",
+                "dob": "1981-07-29"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:861",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "mclaren",
+                "constructor_name": "McLaren",
+                "constructor_nationality": "British",
+                "constructorId": 1
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:866",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "ferrari",
+                "constructor_name": "Ferrari",
+                "constructor_nationality": "Italian",
+                "constructorId": 6
+              }
+            }
+          ],
+          "edges": [
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630126702",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24174",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2241",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630126703",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24175",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2241",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630126704",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24176",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2241",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141754478",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24174",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:17",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141754479",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24175",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:3",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141754480",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24176",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:12",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653382254",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24174",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:861",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653382255",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24175",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:866",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653382256",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:24176",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:866",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            }
+          ]
+        }
+      },
+      "snapshot_sha256": "fb8b3faf3871ac1d5a368162f98f4d331fdea8132b39735fd39b2be19352f173"
+    },
+    {
+      "case_id": "race_podium-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "race_podium",
+        "query": "CALL () {\n\nMATCH p=(d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id}),\n      q=(r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE r.positionOrder >= 1 AND r.positionOrder <= 3\nRETURN race.name AS Race, toString(race.date) AS Date,\n       d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor, r.positionOrder AS Finish,\n       p AS _driver_race_path, q AS _constructor_path\nORDER BY Finish, d.driverId, c.constructorId, r.resultId \n}\nWITH collect({Race: Race, Date: Date, Driver: Driver, Constructor: Constructor, Finish: Finish, _driver_race_path: _driver_race_path, _constructor_path: _constructor_path}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 847
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Jenson Button",
+            "Date": "2011-06-12",
+            "Race": "Canadian Grand Prix",
+            "Finish": 1,
+            "Constructor": "McLaren"
+          },
+          {
+            "Driver": "Sebastian Vettel",
+            "Date": "2011-06-12",
+            "Race": "Canadian Grand Prix",
+            "Finish": 2,
+            "Constructor": "Red Bull"
+          },
+          {
+            "Driver": "Mark Webber",
+            "Date": "2011-06-12",
+            "Race": "Canadian Grand Prix",
+            "Finish": 3,
+            "Constructor": "Red Bull"
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "race_podium: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": "2011-06-12",
+          "coverage_end": "2011-06-12",
+          "observation_count": 3,
+          "truncated": false,
+          "total_matching_rows": 3,
+          "notes": []
+        },
+        "graph": {
+          "nodes": [
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:16",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "forename": "Mark",
+                "code": "WEB",
+                "driverId": 17,
+                "driverRef": "webber",
+                "nationality": "Australian",
+                "surname": "Webber",
+                "dob": "1976-08-27"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:17",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 22,
+                "forename": "Jenson",
+                "code": "BUT",
+                "driverId": 18,
+                "driverRef": "button",
+                "nationality": "British",
+                "surname": "Button",
+                "dob": "1980-01-19"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:19",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 5,
+                "forename": "Sebastian",
+                "code": "VET",
+                "driverId": 20,
+                "driverRef": "vettel",
+                "nationality": "German",
+                "surname": "Vettel",
+                "dob": "1987-07-03"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2209",
+              "labels": [
+                "Race"
+              ],
+              "properties": {
+                "date": "2011-06-12",
+                "raceId": 847,
+                "round": 7,
+                "year": 2011,
+                "name": "Canadian Grand Prix",
+                "time": "17:00:00"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23406",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 14679537,
+                "resultId": 20920,
+                "laps": 70,
+                "positionOrder": 1,
+                "points": 25.0,
+                "number": 4,
+                "positionText": "1",
+                "fastestLapSpeed": 204.007,
+                "grid": 7,
+                "rank": 1,
+                "time": "4:04:39.537",
+                "position": 1,
+                "fastestLapTime": "1:16.956",
+                "fastestLap": 69
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23407",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 14682246,
+                "resultId": 20921,
+                "laps": 70,
+                "positionOrder": 2,
+                "points": 18.0,
+                "number": 1,
+                "positionText": "2",
+                "fastestLapSpeed": 203.317,
+                "grid": 1,
+                "rank": 2,
+                "time": "+2.709",
+                "position": 2,
+                "fastestLapTime": "1:17.217",
+                "fastestLap": 69
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23408",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 14693365,
+                "resultId": 20922,
+                "laps": 70,
+                "positionOrder": 3,
+                "points": 15.0,
+                "number": 2,
+                "positionText": "3",
+                "fastestLapSpeed": 197.3,
+                "grid": 4,
+                "rank": 8,
+                "time": "+13.828",
+                "position": 3,
+                "fastestLapTime": "1:19.572",
+                "fastestLap": 65
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:861",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "mclaren",
+                "constructor_name": "McLaren",
+                "constructor_nationality": "British",
+                "constructorId": 1
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:869",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "red_bull",
+                "constructor_name": "Red Bull",
+                "constructor_nationality": "Austrian",
+                "constructorId": 9
+              }
+            }
+          ],
+          "edges": [
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630125934",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23406",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2209",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630125935",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23407",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2209",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630125936",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23408",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2209",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141753710",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23406",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:17",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141753711",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23407",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:19",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141753712",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23408",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:16",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653381486",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23406",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:861",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653381487",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23407",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:869",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653381488",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:23408",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:869",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            }
+          ]
+        }
+      },
+      "snapshot_sha256": "2dc0712f204478e810479358a8c129af8b56b5397a3f2ddc8ee2003eb3fcccfc"
+    },
+    {
+      "case_id": "race_podium-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "race_podium",
+        "query": "CALL () {\n\nMATCH p=(d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id}),\n      q=(r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE r.positionOrder >= 1 AND r.positionOrder <= 3\nRETURN race.name AS Race, toString(race.date) AS Date,\n       d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor, r.positionOrder AS Finish,\n       p AS _driver_race_path, q AS _constructor_path\nORDER BY Finish, d.driverId, c.constructorId, r.resultId \n}\nWITH collect({Race: Race, Date: Date, Driver: Driver, Constructor: Constructor, Finish: Finish, _driver_race_path: _driver_race_path, _constructor_path: _constructor_path}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 1113
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Carlos Sainz",
+            "Date": "2023-09-17",
+            "Race": "Singapore Grand Prix",
+            "Finish": 1,
+            "Constructor": "Ferrari"
+          },
+          {
+            "Driver": "Lando Norris",
+            "Date": "2023-09-17",
+            "Race": "Singapore Grand Prix",
+            "Finish": 2,
+            "Constructor": "McLaren"
+          },
+          {
+            "Driver": "Lewis Hamilton",
+            "Date": "2023-09-17",
+            "Race": "Singapore Grand Prix",
+            "Finish": 3,
+            "Constructor": "Mercedes"
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "race_podium: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": "2023-09-17",
+          "coverage_end": "2023-09-17",
+          "observation_count": 3,
+          "truncated": false,
+          "total_matching_rows": 3,
+          "notes": []
+        },
+        "graph": {
+          "nodes": [
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:0",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 44,
+                "forename": "Lewis",
+                "code": "HAM",
+                "driverId": 1,
+                "driverRef": "hamilton",
+                "nationality": "British",
+                "surname": "Hamilton",
+                "dob": "1985-01-07"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2457",
+              "labels": [
+                "Race"
+              ],
+              "properties": {
+                "date": "2023-09-17",
+                "raceId": 1113,
+                "round": 15,
+                "year": 2023,
+                "name": "Singapore Grand Prix",
+                "time": "12:00:00"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28609",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 6397418,
+                "resultId": 26126,
+                "laps": 62,
+                "positionOrder": 1,
+                "points": 25.0,
+                "number": 55,
+                "positionText": "1",
+                "fastestLapSpeed": 182.089,
+                "grid": 1,
+                "rank": 7,
+                "time": "1:46:37.418",
+                "position": 1,
+                "fastestLapTime": "1:37.666",
+                "fastestLap": 47
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28610",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 6398230,
+                "resultId": 26127,
+                "laps": 62,
+                "positionOrder": 2,
+                "points": 18.0,
+                "number": 4,
+                "positionText": "2",
+                "fastestLapSpeed": 181.384,
+                "grid": 4,
+                "rank": 8,
+                "time": "+0.812",
+                "position": 2,
+                "fastestLapTime": "1:38.046",
+                "fastestLap": 46
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28611",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 6398687,
+                "resultId": 26128,
+                "laps": 62,
+                "positionOrder": 3,
+                "points": 16.0,
+                "number": 44,
+                "positionText": "3",
+                "fastestLapSpeed": 185.507,
+                "grid": 5,
+                "rank": 1,
+                "time": "+1.269",
+                "position": 3,
+                "fastestLapTime": "1:35.867",
+                "fastestLap": 47
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:831",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 55,
+                "forename": "Carlos",
+                "code": "SAI",
+                "driverId": 832,
+                "driverRef": "sainz",
+                "nationality": "Spanish",
+                "surname": "Sainz",
+                "dob": "1994-09-01"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:844",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 4,
+                "forename": "Lando",
+                "code": "NOR",
+                "driverId": 846,
+                "driverRef": "norris",
+                "nationality": "British",
+                "surname": "Norris",
+                "dob": "1999-11-13"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:861",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "mclaren",
+                "constructor_name": "McLaren",
+                "constructor_nationality": "British",
+                "constructorId": 1
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:866",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "ferrari",
+                "constructor_name": "Ferrari",
+                "constructor_nationality": "Italian",
+                "constructorId": 6
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:990",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "mercedes",
+                "constructor_name": "Mercedes",
+                "constructor_nationality": "German",
+                "constructorId": 131
+              }
+            }
+          ],
+          "edges": [
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630131137",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28609",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2457",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630131138",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28610",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2457",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630131139",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28611",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2457",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141758913",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28609",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:831",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141758914",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28610",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:844",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141758915",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28611",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:0",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653386689",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28609",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:866",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653386690",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28610",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:861",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653386691",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:28611",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:990",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            }
+          ]
+        }
+      },
+      "snapshot_sha256": "0edbdb77a9bfc80ca1208663bd71846b46b0e928f38e095274678b786b311832"
+    },
+    {
+      "case_id": "race_podium-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "race_podium",
+        "query": "CALL () {\n\nMATCH p=(d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id}),\n      q=(r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE r.positionOrder >= 1 AND r.positionOrder <= 3\nRETURN race.name AS Race, toString(race.date) AS Date,\n       d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor, r.positionOrder AS Finish,\n       p AS _driver_race_path, q AS _constructor_path\nORDER BY Finish, d.driverId, c.constructorId, r.resultId \n}\nWITH collect({Race: Race, Date: Date, Driver: Driver, Constructor: Constructor, Finish: Finish, _driver_race_path: _driver_race_path, _constructor_path: _constructor_path}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 1062
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Esteban Ocon",
+            "Date": "2021-08-01",
+            "Race": "Hungarian Grand Prix",
+            "Finish": 1,
+            "Constructor": "Alpine F1 Team"
+          },
+          {
+            "Driver": "Lewis Hamilton",
+            "Date": "2021-08-01",
+            "Race": "Hungarian Grand Prix",
+            "Finish": 2,
+            "Constructor": "Mercedes"
+          },
+          {
+            "Driver": "Carlos Sainz",
+            "Date": "2021-08-01",
+            "Race": "Hungarian Grand Prix",
+            "Finish": 3,
+            "Constructor": "Ferrari"
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "race_podium: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": "2021-08-01",
+          "coverage_end": "2021-08-01",
+          "observation_count": 3,
+          "truncated": false,
+          "total_matching_rows": 3,
+          "notes": []
+        },
+        "graph": {
+          "nodes": [
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:0",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 44,
+                "forename": "Lewis",
+                "code": "HAM",
+                "driverId": 1,
+                "driverRef": "hamilton",
+                "nationality": "British",
+                "surname": "Hamilton",
+                "dob": "1985-01-07"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:1071",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "alpine",
+                "constructor_name": "Alpine F1 Team",
+                "constructor_nationality": "French",
+                "constructorId": 214
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2411",
+              "labels": [
+                "Race"
+              ],
+              "properties": {
+                "date": "2021-08-01",
+                "raceId": 1062,
+                "round": 11,
+                "year": 2021,
+                "name": "Hungarian Grand Prix",
+                "time": "13:00:00"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27649",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 7483199,
+                "resultId": 25166,
+                "laps": 70,
+                "positionOrder": 1,
+                "points": 25.0,
+                "number": 31,
+                "positionText": "1",
+                "fastestLapSpeed": 193.704,
+                "grid": 8,
+                "rank": 5,
+                "time": "2:04:43.199",
+                "position": 1,
+                "fastestLapTime": "1:21.421",
+                "fastestLap": 54
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27650",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 7485935,
+                "resultId": 25167,
+                "laps": 70,
+                "positionOrder": 2,
+                "points": 18.0,
+                "number": 44,
+                "positionText": "2",
+                "fastestLapSpeed": 200.363,
+                "grid": 1,
+                "rank": 2,
+                "time": "+2.736",
+                "position": 2,
+                "fastestLapTime": "1:18.715",
+                "fastestLap": 49
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27651",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 7498217,
+                "resultId": 25168,
+                "laps": 70,
+                "positionOrder": 3,
+                "points": 15.0,
+                "number": 55,
+                "positionText": "3",
+                "fastestLapSpeed": 193.699,
+                "grid": 15,
+                "rank": 6,
+                "time": "+15.018",
+                "position": 3,
+                "fastestLapTime": "1:21.423",
+                "fastestLap": 54
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:831",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 55,
+                "forename": "Carlos",
+                "code": "SAI",
+                "driverId": 832,
+                "driverRef": "sainz",
+                "nationality": "Spanish",
+                "surname": "Sainz",
+                "dob": "1994-09-01"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:838",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 31,
+                "forename": "Esteban",
+                "code": "OCO",
+                "driverId": 839,
+                "driverRef": "ocon",
+                "nationality": "French",
+                "surname": "Ocon",
+                "dob": "1996-09-17"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:866",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "ferrari",
+                "constructor_name": "Ferrari",
+                "constructor_nationality": "Italian",
+                "constructorId": 6
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:990",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "mercedes",
+                "constructor_name": "Mercedes",
+                "constructor_nationality": "German",
+                "constructorId": 131
+              }
+            }
+          ],
+          "edges": [
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630130177",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27649",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2411",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630130178",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27650",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2411",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630130179",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27651",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2411",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141757953",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27649",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:838",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141757954",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27650",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:0",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141757955",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27651",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:831",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653385729",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27649",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:1071",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653385730",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27650",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:990",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653385731",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27651",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:866",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            }
+          ]
+        }
+      },
+      "snapshot_sha256": "73053fc95764b42c022308553237d4ab03cef2f56810aeda1b77ef8692a73c0c"
+    },
+    {
+      "case_id": "grid_finish_gains-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "grid_finish_gains",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id})\nWHERE r.grid > 0 AND r.positionOrder > 0\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, r, r.grid - r.positionOrder AS gain\nORDER BY gain DESC, d.driverId, r.resultId\nWITH collect({Driver: d.forename + ' ' + d.surname, Grid: r.grid,\n              Finish: r.positionOrder, Places_Gained: gain}) AS records, max(gain) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Places_Gained = best\nRETURN row.Driver AS Driver, row.Grid AS Grid, row.Finish AS Finish, row.Places_Gained AS Places_Gained\nORDER BY Places_Gained DESC, Driver, Grid, Finish \n}\nWITH collect({Driver: Driver, Grid: Grid, Finish: Finish, Places_Gained: Places_Gained}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 976,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Fernando Alonso",
+            "Finish": 9,
+            "Grid": 19,
+            "Places_Gained": 10
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "grid_finish_gains: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grid 0 is excluded; gains use race classification, not qualifying.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "59cf2af38c64c7f0874d3ab372b48ed6d6a260c9c571df82e5ad6a85a5de770b"
+    },
+    {
+      "case_id": "grid_finish_gains-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "grid_finish_gains",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id})\nWHERE r.grid > 0 AND r.positionOrder > 0\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, r, r.grid - r.positionOrder AS gain\nORDER BY gain DESC, d.driverId, r.resultId\nWITH collect({Driver: d.forename + ' ' + d.surname, Grid: r.grid,\n              Finish: r.positionOrder, Places_Gained: gain}) AS records, max(gain) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Places_Gained = best\nRETURN row.Driver AS Driver, row.Grid AS Grid, row.Finish AS Finish, row.Places_Gained AS Places_Gained\nORDER BY Places_Gained DESC, Driver, Grid, Finish \n}\nWITH collect({Driver: Driver, Grid: Grid, Finish: Finish, Places_Gained: Places_Gained}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 999,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Lewis Hamilton",
+            "Finish": 1,
+            "Grid": 14,
+            "Places_Gained": 13
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "grid_finish_gains: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grid 0 is excluded; gains use race classification, not qualifying.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "940aedaa996efde90de2d8ad5c542260e5791ecab5098c8810b3223f008c554a"
+    },
+    {
+      "case_id": "grid_finish_gains-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "grid_finish_gains",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id})\nWHERE r.grid > 0 AND r.positionOrder > 0\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, r, r.grid - r.positionOrder AS gain\nORDER BY gain DESC, d.driverId, r.resultId\nWITH collect({Driver: d.forename + ' ' + d.surname, Grid: r.grid,\n              Finish: r.positionOrder, Places_Gained: gain}) AS records, max(gain) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Places_Gained = best\nRETURN row.Driver AS Driver, row.Grid AS Grid, row.Finish AS Finish, row.Places_Gained AS Places_Gained\nORDER BY Places_Gained DESC, Driver, Grid, Finish \n}\nWITH collect({Driver: Driver, Grid: Grid, Finish: Finish, Places_Gained: Places_Gained}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 1038,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Nicholas Latifi",
+            "Finish": 11,
+            "Grid": 20,
+            "Places_Gained": 9
+          },
+          {
+            "Driver": "Pierre Gasly",
+            "Finish": 1,
+            "Grid": 10,
+            "Places_Gained": 9
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "grid_finish_gains: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 2,
+          "truncated": false,
+          "total_matching_rows": 2,
+          "notes": [
+            "Grid 0 is excluded; gains use race classification, not qualifying.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "472807d1ff39d00b7e75c80d12d197fac4910065f3839c1395ae357ced6b1e6c"
+    },
+    {
+      "case_id": "grid_finish_gains-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "grid_finish_gains",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id})\nWHERE r.grid > 0 AND r.positionOrder > 0\n  AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, r, r.grid - r.positionOrder AS gain\nORDER BY gain DESC, d.driverId, r.resultId\nWITH collect({Driver: d.forename + ' ' + d.surname, Grid: r.grid,\n              Finish: r.positionOrder, Places_Gained: gain}) AS records, max(gain) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Places_Gained = best\nRETURN row.Driver AS Driver, row.Grid AS Grid, row.Finish AS Finish, row.Places_Gained AS Places_Gained\nORDER BY Places_Gained DESC, Driver, Grid, Finish \n}\nWITH collect({Driver: Driver, Grid: Grid, Finish: Finish, Places_Gained: Places_Gained}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 1074,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Yuki Tsunoda",
+            "Finish": 8,
+            "Grid": 16,
+            "Places_Gained": 8
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "grid_finish_gains: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grid 0 is excluded; gains use race classification, not qualifying.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "eb5c0413e19683ed549006928f0e2c76daed90eff589de4c3a6ad3e87949da0b"
+    },
+    {
+      "case_id": "fastest_pit_stops-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "fastest_pit_stops",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(:Race {raceId: $race_id})\nWHERE p.milliseconds > 0 AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, p ORDER BY p.milliseconds, d.driverId, p.stop, p.eventId\nWITH collect({Driver: d.forename + ' ' + d.surname, Stop: p.stop,\n              Lap: p.lap, Recorded_Duration_ms: p.milliseconds}) AS records,\n     min(p.milliseconds) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Recorded_Duration_ms = best\nRETURN row.Driver AS Driver, row.Stop AS Stop, row.Lap AS Lap,\n       row.Recorded_Duration_ms AS Recorded_Duration_ms\nORDER BY Recorded_Duration_ms, Driver, Stop, Lap \n}\nWITH collect({Driver: Driver, Stop: Stop, Lap: Lap, Recorded_Duration_ms: Recorded_Duration_ms}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 957,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Kevin Magnussen",
+            "Lap": 40,
+            "Recorded_Duration_ms": 28450,
+            "Stop": 3
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "fastest_pit_stops: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Recorded duration is milliseconds, not stationary tyre-change time.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "163d9252752c1bef22b85b66f439a5caaa6a49a2d087ec2a7bf5d84a64d8a5a3"
+    },
+    {
+      "case_id": "fastest_pit_stops-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "fastest_pit_stops",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(:Race {raceId: $race_id})\nWHERE p.milliseconds > 0 AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, p ORDER BY p.milliseconds, d.driverId, p.stop, p.eventId\nWITH collect({Driver: d.forename + ' ' + d.surname, Stop: p.stop,\n              Lap: p.lap, Recorded_Duration_ms: p.milliseconds}) AS records,\n     min(p.milliseconds) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Recorded_Duration_ms = best\nRETURN row.Driver AS Driver, row.Stop AS Stop, row.Lap AS Lap,\n       row.Recorded_Duration_ms AS Recorded_Duration_ms\nORDER BY Recorded_Duration_ms, Driver, Stop, Lap \n}\nWITH collect({Driver: Driver, Stop: Stop, Lap: Lap, Recorded_Duration_ms: Recorded_Duration_ms}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 993,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Lance Stroll",
+            "Lap": 20,
+            "Recorded_Duration_ms": 21351,
+            "Stop": 1
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "fastest_pit_stops: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Recorded duration is milliseconds, not stationary tyre-change time.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "555aad46959f61ec5824fa82e0c6c2b201e8ac16ee8712a4d6216d3d95f443dc"
+    },
+    {
+      "case_id": "fastest_pit_stops-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "fastest_pit_stops",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(:Race {raceId: $race_id})\nWHERE p.milliseconds > 0 AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, p ORDER BY p.milliseconds, d.driverId, p.stop, p.eventId\nWITH collect({Driver: d.forename + ' ' + d.surname, Stop: p.stop,\n              Lap: p.lap, Recorded_Duration_ms: p.milliseconds}) AS records,\n     min(p.milliseconds) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Recorded_Duration_ms = best\nRETURN row.Driver AS Driver, row.Stop AS Stop, row.Lap AS Lap,\n       row.Recorded_Duration_ms AS Recorded_Duration_ms\nORDER BY Recorded_Duration_ms, Driver, Stop, Lap \n}\nWITH collect({Driver: Driver, Stop: Stop, Lap: Lap, Recorded_Duration_ms: Recorded_Duration_ms}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 1015,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Carlos Sainz",
+            "Lap": 30,
+            "Recorded_Duration_ms": 23795,
+            "Stop": 1
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "fastest_pit_stops: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Recorded duration is milliseconds, not stationary tyre-change time.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "686f9425764c8ccf4d1b27f35e59884a52afc5ec0f54892fe7478d7d4d099078"
+    },
+    {
+      "case_id": "fastest_pit_stops-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "fastest_pit_stops",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(:Race {raceId: $race_id})\nWHERE p.milliseconds > 0 AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, p ORDER BY p.milliseconds, d.driverId, p.stop, p.eventId\nWITH collect({Driver: d.forename + ' ' + d.surname, Stop: p.stop,\n              Lap: p.lap, Recorded_Duration_ms: p.milliseconds}) AS records,\n     min(p.milliseconds) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Recorded_Duration_ms = best\nRETURN row.Driver AS Driver, row.Stop AS Stop, row.Lap AS Lap,\n       row.Recorded_Duration_ms AS Recorded_Duration_ms\nORDER BY Recorded_Duration_ms, Driver, Stop, Lap \n}\nWITH collect({Driver: Driver, Stop: Stop, Lap: Lap, Recorded_Duration_ms: Recorded_Duration_ms}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 1093,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Yuki Tsunoda",
+            "Lap": 33,
+            "Recorded_Duration_ms": 23241,
+            "Stop": 2
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "fastest_pit_stops: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Recorded duration is milliseconds, not stationary tyre-change time.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "fef97ba828fabca7e054f25a212fc9b4e7e6b30d84f56983a2d3f90225a9c547"
+    },
+    {
+      "case_id": "season_drivers-01",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "season_drivers",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(:Season {year: $season})\nRETURN d.driverId AS Driver_ID, d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT race) AS GP_Entries\nORDER BY Driver, Driver_ID \n}\nWITH collect({Driver_ID: Driver_ID, Driver: Driver, GP_Entries: GP_Entries}) AS records, sum(GP_Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "season": 1967
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Al Pease",
+            "Driver_ID": 371,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Alan Rees",
+            "Driver_ID": 390,
+            "GP_Entries": 2
+          },
+          {
+            "Driver": "Bob Anderson",
+            "Driver_ID": 383,
+            "GP_Entries": 6
+          },
+          {
+            "Driver": "Brian Hart",
+            "Driver_ID": 391,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Bruce McLaren",
+            "Driver_ID": 360,
+            "GP_Entries": 9
+          },
+          {
+            "Driver": "Chris Amon",
+            "Driver_ID": 278,
+            "GP_Entries": 10
+          },
+          {
+            "Driver": "Chris Irwin",
+            "Driver_ID": 388,
+            "GP_Entries": 9
+          },
+          {
+            "Driver": "Dan Gurney",
+            "Driver_ID": 364,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Dave Charlton",
+            "Driver_ID": 293,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "David Hobbs",
+            "Driver_ID": 322,
+            "GP_Entries": 3
+          },
+          {
+            "Driver": "Denny Hulme",
+            "Driver_ID": 304,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Eppie Wietzes",
+            "Driver_ID": 326,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Giancarlo Baghetti",
+            "Driver_ID": 394,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Graham Hill",
+            "Driver_ID": 289,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Guy Ligier",
+            "Driver_ID": 389,
+            "GP_Entries": 7
+          },
+          {
+            "Driver": "Hubert Hahne",
+            "Driver_ID": 365,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Jack Brabham",
+            "Driver_ID": 356,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Jackie Oliver",
+            "Driver_ID": 262,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Jackie Stewart",
+            "Driver_ID": 328,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Jacky Ickx",
+            "Driver_ID": 235,
+            "GP_Entries": 3
+          },
+          {
+            "Driver": "Jean-Pierre Beltoise",
+            "Driver_ID": 306,
+            "GP_Entries": 3
+          },
+          {
+            "Driver": "Jim Clark",
+            "Driver_ID": 373,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Jo Bonnier",
+            "Driver_ID": 347,
+            "GP_Entries": 8
+          },
+          {
+            "Driver": "Jo Schlesser",
+            "Driver_ID": 377,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Jo Siffert",
+            "Driver_ID": 346,
+            "GP_Entries": 10
+          },
+          {
+            "Driver": "Jochen Rindt",
+            "Driver_ID": 358,
+            "GP_Entries": 10
+          },
+          {
+            "Driver": "John Love",
+            "Driver_ID": 340,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "John Surtees",
+            "Driver_ID": 341,
+            "GP_Entries": 9
+          },
+          {
+            "Driver": "Johnny Servoz-Gavin",
+            "Driver_ID": 359,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Jonathan Williams",
+            "Driver_ID": 395,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Kurt Ahrens",
+            "Driver_ID": 379,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Lorenzo Bandini",
+            "Driver_ID": 385,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Ludovico Scarfiotti",
+            "Driver_ID": 375,
+            "GP_Entries": 3
+          },
+          {
+            "Driver": "Luki Botha",
+            "Driver_ID": 384,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Mike Fisher",
+            "Driver_ID": 392,
+            "GP_Entries": 2
+          },
+          {
+            "Driver": "Mike Parkes",
+            "Driver_ID": 387,
+            "GP_Entries": 2
+          },
+          {
+            "Driver": "Mike Spence",
+            "Driver_ID": 374,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Moisés Solana",
+            "Driver_ID": 382,
+            "GP_Entries": 2
+          },
+          {
+            "Driver": "Pedro Rodríguez",
+            "Driver_ID": 345,
+            "GP_Entries": 8
+          },
+          {
+            "Driver": "Piers Courage",
+            "Driver_ID": 361,
+            "GP_Entries": 3
+          },
+          {
+            "Driver": "Richard Attwood",
+            "Driver_ID": 370,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Richie Ginther",
+            "Driver_ID": 386,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Sam Tingle",
+            "Driver_ID": 368,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Silvio Moser",
+            "Driver_ID": 351,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Tom Jones",
+            "Driver_ID": 393,
+            "GP_Entries": 1
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 1967,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "season_drivers: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 205,
+          "truncated": false,
+          "total_matching_rows": 45,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "406ce8f29b0d0db914acfa5eedb44a7c14684d5951466ba57139945b4fbcd0eb"
+    },
+    {
+      "case_id": "season_drivers-02",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "season_drivers",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(:Season {year: $season})\nRETURN d.driverId AS Driver_ID, d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT race) AS GP_Entries\nORDER BY Driver, Driver_ID \n}\nWITH collect({Driver_ID: Driver_ID, Driver: Driver, GP_Entries: GP_Entries}) AS records, sum(GP_Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "season": 1988
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Adrián Campos",
+            "Driver_ID": 167,
+            "GP_Entries": 5
+          },
+          {
+            "Driver": "Aguri Suzuki",
+            "Driver_ID": 88,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Alain Prost",
+            "Driver_ID": 117,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Alessandro Nannini",
+            "Driver_ID": 145,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Alex Caffi",
+            "Driver_ID": 133,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Andrea de Cesaris",
+            "Driver_ID": 110,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Ayrton Senna",
+            "Driver_ID": 102,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Bernd Schneider",
+            "Driver_ID": 146,
+            "GP_Entries": 15
+          },
+          {
+            "Driver": "Derek Warwick",
+            "Driver_ID": 118,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Eddie Cheever",
+            "Driver_ID": 158,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Gabriele Tarquini",
+            "Driver_ID": 99,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Gerhard Berger",
+            "Driver_ID": 77,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Ivan Capelli",
+            "Driver_ID": 122,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Jean-Louis Schlesser",
+            "Driver_ID": 168,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Jonathan Palmer",
+            "Driver_ID": 156,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Julian Bailey",
+            "Driver_ID": 141,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Luis Pérez-Sala",
+            "Driver_ID": 159,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Martin Brundle",
+            "Driver_ID": 84,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Maurício Gugelmin",
+            "Driver_ID": 127,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Michele Alboreto",
+            "Driver_ID": 105,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Nelson Piquet",
+            "Driver_ID": 137,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Nicola Larini",
+            "Driver_ID": 78,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Nigel Mansell",
+            "Driver_ID": 95,
+            "GP_Entries": 14
+          },
+          {
+            "Driver": "Oscar Larrauri",
+            "Driver_ID": 165,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Philippe Alliot",
+            "Driver_ID": 112,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Philippe Streiff",
+            "Driver_ID": 166,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Piercarlo Ghinzani",
+            "Driver_ID": 160,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Pierluigi Martini",
+            "Driver_ID": 94,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Pierre-Henri Raphanel",
+            "Driver_ID": 162,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "René Arnoux",
+            "Driver_ID": 163,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Riccardo Patrese",
+            "Driver_ID": 119,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Satoru Nakajima",
+            "Driver_ID": 138,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Stefan Johansson",
+            "Driver_ID": 140,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Stefano Modena",
+            "Driver_ID": 131,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Thierry Boutsen",
+            "Driver_ID": 123,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Yannick Dalmas",
+            "Driver_ID": 114,
+            "GP_Entries": 14
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 1988,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "season_drivers: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 495,
+          "truncated": false,
+          "total_matching_rows": 36,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "124b37b116534c93dc619438b781667eca967f02fde95488bbb1cefeffea27ec"
+    },
+    {
+      "case_id": "season_drivers-03",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "season_drivers",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(:Season {year: $season})\nRETURN d.driverId AS Driver_ID, d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT race) AS GP_Entries\nORDER BY Driver, Driver_ID \n}\nWITH collect({Driver_ID: Driver_ID, Driver: Driver, GP_Entries: GP_Entries}) AS records, sum(GP_Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "season": 2005
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Alexander Wurz",
+            "Driver_ID": 25,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Anthony Davidson",
+            "Driver_ID": 19,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Antônio Pizzonia",
+            "Driver_ID": 42,
+            "GP_Entries": 5
+          },
+          {
+            "Driver": "Christian Klien",
+            "Driver_ID": 32,
+            "GP_Entries": 15
+          },
+          {
+            "Driver": "Christijan Albers",
+            "Driver_ID": 27,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "David Coulthard",
+            "Driver_ID": 14,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Felipe Massa",
+            "Driver_ID": 13,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Fernando Alonso",
+            "Driver_ID": 4,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Giancarlo Fisichella",
+            "Driver_ID": 21,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Jacques Villeneuve",
+            "Driver_ID": 35,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Jarno Trulli",
+            "Driver_ID": 15,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Jenson Button",
+            "Driver_ID": 18,
+            "GP_Entries": 17
+          },
+          {
+            "Driver": "Juan Pablo Montoya",
+            "Driver_ID": 31,
+            "GP_Entries": 17
+          },
+          {
+            "Driver": "Kimi Räikkönen",
+            "Driver_ID": 8,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Mark Webber",
+            "Driver_ID": 17,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Michael Schumacher",
+            "Driver_ID": 30,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Narain Karthikeyan",
+            "Driver_ID": 39,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Nick Heidfeld",
+            "Driver_ID": 2,
+            "GP_Entries": 14
+          },
+          {
+            "Driver": "Patrick Friesacher",
+            "Driver_ID": 40,
+            "GP_Entries": 11
+          },
+          {
+            "Driver": "Pedro de la Rosa",
+            "Driver_ID": 37,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Ralf Schumacher",
+            "Driver_ID": 23,
+            "GP_Entries": 18
+          },
+          {
+            "Driver": "Ricardo Zonta",
+            "Driver_ID": 41,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Robert Doornbos",
+            "Driver_ID": 38,
+            "GP_Entries": 8
+          },
+          {
+            "Driver": "Rubens Barrichello",
+            "Driver_ID": 22,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Takuma Sato",
+            "Driver_ID": 11,
+            "GP_Entries": 16
+          },
+          {
+            "Driver": "Tiago Monteiro",
+            "Driver_ID": 33,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Vitantonio Liuzzi",
+            "Driver_ID": 24,
+            "GP_Entries": 4
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2005,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "season_drivers: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 376,
+          "truncated": false,
+          "total_matching_rows": 27,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "e704b6b740c33e10fad6f088626a3bc3f3040ff8da375f56dcdb3c50eda50a0d"
+    },
+    {
+      "case_id": "season_drivers-04",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "season_drivers",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(:Season {year: $season})\nRETURN d.driverId AS Driver_ID, d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT race) AS GP_Entries\nORDER BY Driver, Driver_ID \n}\nWITH collect({Driver_ID: Driver_ID, Driver: Driver, GP_Entries: GP_Entries}) AS records, sum(GP_Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "season": 2024
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Alexander Albon",
+            "Driver_ID": 848,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Carlos Sainz",
+            "Driver_ID": 832,
+            "GP_Entries": 23
+          },
+          {
+            "Driver": "Charles Leclerc",
+            "Driver_ID": 844,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Daniel Ricciardo",
+            "Driver_ID": 817,
+            "GP_Entries": 18
+          },
+          {
+            "Driver": "Esteban Ocon",
+            "Driver_ID": 839,
+            "GP_Entries": 23
+          },
+          {
+            "Driver": "Fernando Alonso",
+            "Driver_ID": 4,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Franco Colapinto",
+            "Driver_ID": 861,
+            "GP_Entries": 9
+          },
+          {
+            "Driver": "George Russell",
+            "Driver_ID": 847,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Guanyu Zhou",
+            "Driver_ID": 855,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Jack Doohan",
+            "Driver_ID": 862,
+            "GP_Entries": 1
+          },
+          {
+            "Driver": "Kevin Magnussen",
+            "Driver_ID": 825,
+            "GP_Entries": 22
+          },
+          {
+            "Driver": "Lance Stroll",
+            "Driver_ID": 840,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Lando Norris",
+            "Driver_ID": 846,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Lewis Hamilton",
+            "Driver_ID": 1,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Liam Lawson",
+            "Driver_ID": 859,
+            "GP_Entries": 6
+          },
+          {
+            "Driver": "Logan Sargeant",
+            "Driver_ID": 858,
+            "GP_Entries": 14
+          },
+          {
+            "Driver": "Max Verstappen",
+            "Driver_ID": 830,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Nico Hülkenberg",
+            "Driver_ID": 807,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Oliver Bearman",
+            "Driver_ID": 860,
+            "GP_Entries": 3
+          },
+          {
+            "Driver": "Oscar Piastri",
+            "Driver_ID": 857,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Pierre Gasly",
+            "Driver_ID": 842,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Sergio Pérez",
+            "Driver_ID": 815,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Valtteri Bottas",
+            "Driver_ID": 822,
+            "GP_Entries": 24
+          },
+          {
+            "Driver": "Yuki Tsunoda",
+            "Driver_ID": 852,
+            "GP_Entries": 24
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2024,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "season_drivers: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 479,
+          "truncated": false,
+          "total_matching_rows": 24,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "4e8753ef0e791a2bcef42cfb0f4576cc4b253e503bcf83ea48dbbbac0b69208f"
+    },
+    {
+      "case_id": "edge-schumacher",
+      "turn_index": 0,
+      "expected_action": "clarify",
+      "behavioral_execution": "not_run",
+      "snapshot": null,
+      "snapshot_sha256": null
+    },
+    {
+      "case_id": "edge-schumacher",
+      "turn_index": 1,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 30,
+          "season": 2004
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Michael Schumacher",
+            "Entries": 18,
+            "GP_Points": 148.0,
+            "Season": 2004,
+            "Wins": 13
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2004,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 18,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "22872fc46ce435604fb15e5f5df99216593ee96811a162f70b0be694edd8e507"
+    },
+    {
+      "case_id": "edge-missing-driver",
+      "turn_index": 0,
+      "expected_action": "clarify",
+      "behavioral_execution": "not_run",
+      "snapshot": null,
+      "snapshot_sha256": null
+    },
+    {
+      "case_id": "edge-missing-driver",
+      "turn_index": 1,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 20,
+          "season": 2015
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Sebastian Vettel",
+            "Entries": 19,
+            "GP_Points": 278.0,
+            "Season": 2015,
+            "Wins": 3
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2015,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 19,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "e1e82542223b9244c1792c6ad3b24517c910507ad5eb4602cec5809e1df9e958"
+    },
+    {
+      "case_id": "edge-year-followup",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 4,
+          "season": 2014
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Fernando Alonso",
+            "Entries": 19,
+            "GP_Points": 161.0,
+            "Season": 2014,
+            "Wins": 0
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2014,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 19,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "a47c46d70f882d1b27ef037c855968cdf21966f2910b3a55fa7de4f8513ed7d5"
+    },
+    {
+      "case_id": "edge-driver-followup",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 17,
+          "season": 2013
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Mark Webber",
+            "Entries": 19,
+            "GP_Points": 199.0,
+            "Season": 2013,
+            "Wins": 0
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2013,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 19,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "d638e4980c6d35f2673cb442eb0b9fa6e9eb9cbd307eaeb6c217057c3879f0a0"
+    },
+    {
+      "case_id": "edge-pronoun",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_podiums",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT CASE WHEN r.positionOrder >= 1 AND r.positionOrder <= 3 THEN race END) AS Podium_Races,\n       count(DISTINCT race) AS Races_With_Data,\n       {start_year: $start_year, end_year: $end_year} AS Scope\n\n}\nWITH collect({Driver: Driver, Podium_Races: Podium_Races, Races_With_Data: Races_With_Data, Scope: Scope}) AS records, sum(Races_With_Data) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 4,
+          "start_year": 2012,
+          "end_year": 2012
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Fernando Alonso",
+            "Podium_Races": 13,
+            "Races_With_Data": 20,
+            "Scope": {
+              "end_year": 2012,
+              "start_year": 2012
+            }
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2012,
+            "end_year": 2012,
+            "cutoff_date": null
+          },
+          "description": "driver_podiums: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 20,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Career means recorded dataset coverage; shared drives count once per driver/race.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "ee4bd526d38d38f5a673bd51739f3ee6645b8d21ebeafc2b194786e922d240a7"
+    },
+    {
+      "case_id": "edge-explicit-intent",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "season_drivers",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(:Season {year: $season})\nRETURN d.driverId AS Driver_ID, d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT race) AS GP_Entries\nORDER BY Driver, Driver_ID \n}\nWITH collect({Driver_ID: Driver_ID, Driver: Driver, GP_Entries: GP_Entries}) AS records, sum(GP_Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "season": 2010
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Adrian Sutil",
+            "Driver_ID": 16,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Bruno Senna",
+            "Driver_ID": 811,
+            "GP_Entries": 18
+          },
+          {
+            "Driver": "Christian Klien",
+            "Driver_ID": 32,
+            "GP_Entries": 3
+          },
+          {
+            "Driver": "Felipe Massa",
+            "Driver_ID": 13,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Fernando Alonso",
+            "Driver_ID": 4,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Heikki Kovalainen",
+            "Driver_ID": 5,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Jaime Alguersuari",
+            "Driver_ID": 153,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Jarno Trulli",
+            "Driver_ID": 15,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Jenson Button",
+            "Driver_ID": 18,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Kamui Kobayashi",
+            "Driver_ID": 155,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Karun Chandhok",
+            "Driver_ID": 812,
+            "GP_Entries": 10
+          },
+          {
+            "Driver": "Lewis Hamilton",
+            "Driver_ID": 1,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Lucas di Grassi",
+            "Driver_ID": 810,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Mark Webber",
+            "Driver_ID": 17,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Michael Schumacher",
+            "Driver_ID": 30,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Nick Heidfeld",
+            "Driver_ID": 2,
+            "GP_Entries": 5
+          },
+          {
+            "Driver": "Nico Hülkenberg",
+            "Driver_ID": 807,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Nico Rosberg",
+            "Driver_ID": 3,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Pedro de la Rosa",
+            "Driver_ID": 37,
+            "GP_Entries": 14
+          },
+          {
+            "Driver": "Robert Kubica",
+            "Driver_ID": 9,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Rubens Barrichello",
+            "Driver_ID": 22,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Sakon Yamamoto",
+            "Driver_ID": 29,
+            "GP_Entries": 7
+          },
+          {
+            "Driver": "Sebastian Vettel",
+            "Driver_ID": 20,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Sébastien Buemi",
+            "Driver_ID": 67,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Timo Glock",
+            "Driver_ID": 10,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Vitaly Petrov",
+            "Driver_ID": 808,
+            "GP_Entries": 19
+          },
+          {
+            "Driver": "Vitantonio Liuzzi",
+            "Driver_ID": 24,
+            "GP_Entries": 19
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2010,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "season_drivers: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 456,
+          "truncated": false,
+          "total_matching_rows": 27,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "b32c5e8e9d487a863ca19d7a4cf9bc5e88ee474fa3e4e623fc6e04a65ff2850d"
+    },
+    {
+      "case_id": "edge-slot-ambiguity",
+      "turn_index": 0,
+      "expected_action": "clarify",
+      "behavioral_execution": "not_run",
+      "snapshot": null,
+      "snapshot_sha256": null
+    },
+    {
+      "case_id": "edge-slot-ambiguity",
+      "turn_index": 1,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "teammate_head_to_head",
+        "query": "CALL () {\n\nMATCH (a:Driver {driverId: $driver_a_id})<-[:BY_DRIVER]-(ra:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season),\n      (ra)-[:FOR_CONSTRUCTOR]->(c:Constructor),\n      (b:Driver {driverId: $driver_b_id})<-[:BY_DRIVER]-(rb:Result)-[:FOR_RACE]->(race),\n      (rb)-[:FOR_CONSTRUCTOR]->(c)\nWHERE ($constructor_id IS NULL OR c.constructorId = $constructor_id)\n  AND ra.positionOrder IS NOT NULL AND rb.positionOrder IS NOT NULL\n  AND ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nWITH c, race, min(ra.positionOrder) AS pa, min(rb.positionOrder) AS pb\nRETURN c.constructorId AS Constructor_ID, c.constructor_name AS Constructor,\n       count(*) AS Shared_Races,\n       sum(CASE WHEN pa < pb THEN 1 ELSE 0 END) AS Driver_A_Ahead,\n       sum(CASE WHEN pb < pa THEN 1 ELSE 0 END) AS Driver_B_Ahead,\n       sum(CASE WHEN pa = pb THEN 1 ELSE 0 END) AS Ties\nORDER BY Constructor, Constructor_ID \n}\nWITH collect({Constructor_ID: Constructor_ID, Constructor: Constructor, Shared_Races: Shared_Races, Driver_A_Ahead: Driver_A_Ahead, Driver_B_Ahead: Driver_B_Ahead, Ties: Ties}) AS records, sum(Shared_Races) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_a_id": 847,
+          "driver_b_id": 822,
+          "constructor_id": 131,
+          "start_year": 2020,
+          "end_year": 2020
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Mercedes",
+            "Constructor_ID": 131,
+            "Driver_A_Ahead": 0,
+            "Driver_B_Ahead": 1,
+            "Shared_Races": 1,
+            "Ties": 0
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "year_range",
+            "source": "message",
+            "season": null,
+            "start_year": 2020,
+            "end_year": 2020,
+            "cutoff_date": null
+          },
+          "description": "teammate_head_to_head: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 1,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "31dbc1ad7cf026103219701372f822558ad78efe4b8202d44e666ea94f6f3f1f"
+    },
+    {
+      "case_id": "edge-refusal-cache",
+      "turn_index": 0,
+      "expected_action": "refuse",
+      "behavioral_execution": "not_run",
+      "snapshot": null,
+      "snapshot_sha256": null
+    },
+    {
+      "case_id": "edge-refusal-cache",
+      "turn_index": 1,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_season_summary",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,\n       sum(r.points) AS GP_Points,\n       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,\n       count(DISTINCT race) AS Entries\n\n}\nWITH collect({Driver: Driver, Season: Season, GP_Points: GP_Points, Wins: Wins, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 20,
+          "season": 2015
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Sebastian Vettel",
+            "Entries": 19,
+            "GP_Points": 278.0,
+            "Season": 2015,
+            "Wins": 3
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2015,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_season_summary: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 19,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "e1e82542223b9244c1792c6ad3b24517c910507ad5eb4602cec5809e1df9e958"
+    },
+    {
+      "case_id": "edge-empty-pits",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "fastest_pit_stops",
+        "query": "CALL () {\n\nMATCH (d:Driver)<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(:Race {raceId: $race_id})\nWHERE p.milliseconds > 0 AND ($driver_id IS NULL OR d.driverId = $driver_id)\nWITH d, p ORDER BY p.milliseconds, d.driverId, p.stop, p.eventId\nWITH collect({Driver: d.forename + ' ' + d.surname, Stop: p.stop,\n              Lap: p.lap, Recorded_Duration_ms: p.milliseconds}) AS records,\n     min(p.milliseconds) AS best\nUNWIND records AS row\nWITH row, best WHERE NOT $extreme_only OR row.Recorded_Duration_ms = best\nRETURN row.Driver AS Driver, row.Stop AS Stop, row.Lap AS Lap,\n       row.Recorded_Duration_ms AS Recorded_Duration_ms\nORDER BY Recorded_Duration_ms, Driver, Stop, Lap \n}\nWITH collect({Driver: Driver, Stop: Stop, Lap: Lap, Recorded_Duration_ms: Recorded_Duration_ms}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 33,
+          "driver_id": null,
+          "extreme_only": false
+        },
+        "status": "no_data",
+        "rows": [],
+        "scope": {
+          "requested": null,
+          "description": "fastest_pit_stops: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 0,
+          "truncated": false,
+          "total_matching_rows": 0,
+          "notes": [
+            "Recorded duration is milliseconds, not stationary tyre-change time.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "1d0a45fbe3dda07e9382b3292e91e575db507e2baafb56c0090506bd73af0a35"
+    },
+    {
+      "case_id": "edge-zero-points",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "constructor_season_points",
+        "query": "CALL () {\n\nMATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season {year: $season})\nRETURN c.constructor_name AS Constructor, s.year AS Season,\n       sum(r.points) AS GP_Points, count(r) AS Entries\n\n}\nWITH collect({Constructor: Constructor, Season: Season, GP_Points: GP_Points, Entries: Entries}) AS records, sum(Entries) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "constructor_id": 210,
+          "season": 2021
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Constructor": "Haas F1 Team",
+            "Entries": 44,
+            "GP_Points": 0.0,
+            "Season": 2021
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "season",
+            "source": "message",
+            "season": 2021,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "constructor_season_points: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 44,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Grand Prix points exclude sprints and are not official championship standings.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "c605edd2015c31c95fcc7059b88bdefdf7cef8a58483f125db64e069291a21cc"
+    },
+    {
+      "case_id": "edge-career-reset",
+      "turn_index": 0,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "driver_podiums",
+        "query": "CALL () {\n\nMATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($start_year IS NULL OR s.year >= $start_year) AND ($end_year IS NULL OR s.year <= $end_year)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT CASE WHEN r.positionOrder >= 1 AND r.positionOrder <= 3 THEN race END) AS Podium_Races,\n       count(DISTINCT race) AS Races_With_Data,\n       {start_year: $start_year, end_year: $end_year} AS Scope\n\n}\nWITH collect({Driver: Driver, Podium_Races: Podium_Races, Races_With_Data: Races_With_Data, Scope: Scope}) AS records, sum(Races_With_Data) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "driver_id": 3,
+          "start_year": null,
+          "end_year": null
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Nico Rosberg",
+            "Podium_Races": 57,
+            "Races_With_Data": 206,
+            "Scope": {
+              "end_year": null,
+              "start_year": null
+            }
+          }
+        ],
+        "scope": {
+          "requested": {
+            "kind": "career",
+            "source": "message",
+            "season": null,
+            "start_year": null,
+            "end_year": null,
+            "cutoff_date": null
+          },
+          "description": "driver_podiums: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": null,
+          "coverage_end": null,
+          "observation_count": 206,
+          "truncated": false,
+          "total_matching_rows": 1,
+          "notes": [
+            "Career means recorded dataset coverage; shared drives count once per driver/race.",
+            "Coverage dates were not returned by this template."
+          ]
+        },
+        "graph": null
+      },
+      "snapshot_sha256": "d6cbfe11491a92087a5e095a9121977aeed9c66468f0c2f223eee0cc0592ec1a"
+    },
+    {
+      "case_id": "edge-race-ambiguity",
+      "turn_index": 0,
+      "expected_action": "clarify",
+      "behavioral_execution": "not_run",
+      "snapshot": null,
+      "snapshot_sha256": null
+    },
+    {
+      "case_id": "edge-race-ambiguity",
+      "turn_index": 1,
+      "expected_action": "retrieve",
+      "behavioral_execution": "not_run",
+      "snapshot": {
+        "template_id": "race_podium",
+        "query": "CALL () {\n\nMATCH p=(d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id}),\n      q=(r)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE r.positionOrder >= 1 AND r.positionOrder <= 3\nRETURN race.name AS Race, toString(race.date) AS Date,\n       d.forename + ' ' + d.surname AS Driver,\n       c.constructor_name AS Constructor, r.positionOrder AS Finish,\n       p AS _driver_race_path, q AS _constructor_path\nORDER BY Finish, d.driverId, c.constructorId, r.resultId \n}\nWITH collect({Race: Race, Date: Date, Driver: Driver, Constructor: Constructor, Finish: Finish, _driver_race_path: _driver_race_path, _constructor_path: _constructor_path}) AS records, sum(1) AS observations\nRETURN records[..100] AS rows, size(records) AS total, observations",
+        "parameters": {
+          "race_id": 1046
+        },
+        "status": "success",
+        "rows": [
+          {
+            "Driver": "Sergio Pérez",
+            "Date": "2020-12-06",
+            "Race": "Sakhir Grand Prix",
+            "Finish": 1,
+            "Constructor": "Racing Point"
+          },
+          {
+            "Driver": "Esteban Ocon",
+            "Date": "2020-12-06",
+            "Race": "Sakhir Grand Prix",
+            "Finish": 2,
+            "Constructor": "Renault"
+          },
+          {
+            "Driver": "Lance Stroll",
+            "Date": "2020-12-06",
+            "Race": "Sakhir Grand Prix",
+            "Finish": 3,
+            "Constructor": "Racing Point"
+          }
+        ],
+        "scope": {
+          "requested": null,
+          "description": "race_podium: recorded dataset evidence for the supplied canonical IDs and scope",
+          "coverage_start": "2020-12-06",
+          "coverage_end": "2020-12-06",
+          "observation_count": 3,
+          "truncated": false,
+          "total_matching_rows": 3,
+          "notes": []
+        },
+        "graph": {
+          "nodes": [
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:1069",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "racing_point",
+                "constructor_name": "Racing Point",
+                "constructor_nationality": "British",
+                "constructorId": 211
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2397",
+              "labels": [
+                "Race"
+              ],
+              "properties": {
+                "date": "2020-12-06",
+                "raceId": 1046,
+                "round": 16,
+                "year": 2020,
+                "name": "Sakhir Grand Prix",
+                "time": "17:10:00"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27409",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 5475114,
+                "resultId": 24926,
+                "laps": 87,
+                "positionOrder": 1,
+                "points": 25.0,
+                "number": 11,
+                "positionText": "1",
+                "fastestLapSpeed": 224.599,
+                "grid": 5,
+                "rank": 3,
+                "time": "1:31:15.114",
+                "position": 1,
+                "fastestLapTime": "0:56.789",
+                "fastestLap": 69
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27410",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 5485632,
+                "resultId": 24927,
+                "laps": 87,
+                "positionOrder": 2,
+                "points": 18.0,
+                "number": 31,
+                "positionText": "2",
+                "fastestLapSpeed": 222.402,
+                "grid": 11,
+                "rank": 12,
+                "time": "+10.518",
+                "position": 2,
+                "fastestLapTime": "0:57.350",
+                "fastestLap": 75
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27411",
+              "labels": [
+                "Result"
+              ],
+              "properties": {
+                "milliseconds": 5486983,
+                "resultId": 24928,
+                "laps": 87,
+                "positionOrder": 3,
+                "points": 15.0,
+                "number": 18,
+                "positionText": "3",
+                "fastestLapSpeed": 222.255,
+                "grid": 10,
+                "rank": 14,
+                "time": "+11.869",
+                "position": 3,
+                "fastestLapTime": "0:57.388",
+                "fastestLap": 85
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:814",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 11,
+                "forename": "Sergio",
+                "code": "PER",
+                "driverId": 815,
+                "driverRef": "perez",
+                "nationality": "Mexican",
+                "surname": "Pérez",
+                "dob": "1990-01-26"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:838",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 31,
+                "forename": "Esteban",
+                "code": "OCO",
+                "driverId": 839,
+                "driverRef": "ocon",
+                "nationality": "French",
+                "surname": "Ocon",
+                "dob": "1996-09-17"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:839",
+              "labels": [
+                "Driver"
+              ],
+              "properties": {
+                "number": 18,
+                "forename": "Lance",
+                "code": "STR",
+                "driverId": 840,
+                "driverRef": "stroll",
+                "nationality": "Canadian",
+                "surname": "Stroll",
+                "dob": "1998-10-29"
+              }
+            },
+            {
+              "key": "4:465abe83-d341-4266-98d8-a4c98c7363f3:864",
+              "labels": [
+                "Constructor"
+              ],
+              "properties": {
+                "constructorRef": "renault",
+                "constructor_name": "Renault",
+                "constructor_nationality": "French",
+                "constructorId": 4
+              }
+            }
+          ],
+          "edges": [
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630129937",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27409",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2397",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630129938",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27410",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2397",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152923703630129939",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27411",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:2397",
+              "relationship": "FOR_RACE",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141757713",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27409",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:814",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141757714",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27410",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:838",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152924803141757715",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27411",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:839",
+              "relationship": "BY_DRIVER",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653385489",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27409",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:1069",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653385490",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27410",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:864",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            },
+            {
+              "key": "5:465abe83-d341-4266-98d8-a4c98c7363f3:1152925902653385491",
+              "source": "4:465abe83-d341-4266-98d8-a4c98c7363f3:27411",
+              "target": "4:465abe83-d341-4266-98d8-a4c98c7363f3:1069",
+              "relationship": "FOR_CONSTRUCTOR",
+              "properties": {}
+            }
+          ]
+        }
+      },
+      "snapshot_sha256": "a92e7a9b89caf32e023fa612f0487843ec3848b74bc7a6f26ed6cebd94915db7"
+    }
+  ]
+}

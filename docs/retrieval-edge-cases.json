@@ -1,0 +1,83 @@
+{
+  "mode": "Read-only synthetic row bindings; production WHERE/reduction/ordering and adapter; no graph mutations",
+  "checks": [
+    {
+      "case": "pit_null_zero_negative_and_ties",
+      "rows": 2,
+      "total": 2,
+      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+    },
+    {
+      "case": "pit_all_invalid_is_no_data",
+      "rows": 0,
+      "total": 0,
+      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+    },
+    {
+      "case": "pit_ties_display_boundary_99",
+      "rows": 99,
+      "total": 99,
+      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+    },
+    {
+      "case": "pit_ties_display_boundary_100",
+      "rows": 100,
+      "total": 100,
+      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+    },
+    {
+      "case": "pit_ties_display_boundary_101",
+      "rows": 100,
+      "total": 101,
+      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+    },
+    {
+      "case": "grid_missing_invalid_and_ties",
+      "rows": 2,
+      "total": 2,
+      "query_sha256": "054661ece5e6db91686ce2341c17b8fdc518ad988c5f4394b596afd49b6f1ed1"
+    },
+    {
+      "case": "head_to_head_duplicates_ties_and_constructor_scope",
+      "rows": 2,
+      "total": 2,
+      "query_sha256": "231c1752f420544f731f6e2fd025aaf72ddc6d8040bbc38e51254adbb0e074a0"
+    },
+    {
+      "case": "head_to_head_excludes_other_year",
+      "rows": 0,
+      "total": 0,
+      "query_sha256": "231c1752f420544f731f6e2fd025aaf72ddc6d8040bbc38e51254adbb0e074a0"
+    },
+    {
+      "case": "reliability_status_definition_missing_and_cutoff",
+      "status": "success",
+      "observations": 4,
+      "query_sha256": "51663214f62160992bccb2642939eee2955ed4b89c0a23687c6662b2f5be3daa"
+    },
+    {
+      "case": "reliability_all_unknown",
+      "status": "success",
+      "observations": 1,
+      "query_sha256": "51663214f62160992bccb2642939eee2955ed4b89c0a23687c6662b2f5be3daa"
+    },
+    {
+      "case": "reliability_valid_zero",
+      "status": "success",
+      "observations": 1,
+      "query_sha256": "51663214f62160992bccb2642939eee2955ed4b89c0a23687c6662b2f5be3daa"
+    },
+    {
+      "case": "circuit_duplicates_missing_finish_and_cutoff",
+      "status": "success",
+      "observations": 2,
+      "query_sha256": "9f78f29ff548ddd92c3a77abdb6230cd74c3229c18ebceea8ffd23f16db99eb3"
+    },
+    {
+      "case": "same_day_future_outcome_changes_do_not_leak",
+      "status": "success",
+      "observations": 2,
+      "query_sha256": "9f78f29ff548ddd92c3a77abdb6230cd74c3229c18ebceea8ffd23f16db99eb3"
+    }
+  ]
+}

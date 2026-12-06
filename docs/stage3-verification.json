@@ -1,0 +1,28 @@
+{
+  "stage": 3,
+  "status": "complete",
+  "verified_on": "2026-12-06",
+  "live_public_cases": 45,
+  "live_support_cases": 29,
+  "synthetic_cypher_cases": 13,
+  "qa_cases": 44,
+  "qa_turns": 49,
+  "qa_query_snapshots": 44,
+  "unexecuted_behavior_turns": 5,
+  "repeated_live_capture": "44 of 44 snapshot hashes identical",
+  "focused_tests": 80,
+  "subtests": 33,
+  "dataset_sha256": "75b2c82c24e52c9c27c2d1d2190eedb11edf5aa0d864d14e1cb88acec463983d",
+  "artifacts_sha256": {
+    "docs/retrieval-verification.json": "5592fb061fdf66a7e17419ddc3aaaf132698afed1e523df3a879d8bf392234fa",
+    "docs/prediction-support-verification.json": "8f3fcde61cfd37f79fb82b560f58e3b9f74c51c88a0287fb67a0f76082c28fcf",
+    "docs/retrieval-edge-cases.json": "1653e46ae325980a2532f91eb88ca1c853ff8c9e20153c5d093703934bac9ec0",
+    "evaluation/datasets/qa-integration-v1.json": "234f6d8b4be511e4ba27ffb5a86f90e8ffbca0f3363bca3aa0174e2cc0697a3f",
+    "evaluation/results/qa-gold-v1.json": "53754e8be30d942bf1ca411adfd9ba2cfce4c73d1c6a74d422939f6a90f79475"
+  },
+  "limitations": [
+    "No end-to-end classification/entity/session/LLM execution.",
+    "Graph node/edge counts checked, not a full property fingerprint.",
+    "Provider comparisons and human ratings remain unperformed."
+  ]
+}
