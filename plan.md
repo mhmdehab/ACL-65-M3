@@ -1,8 +1,8 @@
 # Milestone 3 implementation plan
 
-**Stages 1–4 are complete.** Stage 4 selected MiniLM embeddings (55/60 held-out correct, 91.67%; similarity 0.70, margin 0.01). Next is Stage 5 (grounded generation). See [Stage 4 evidence and limitations](docs/stage4.md).
+**Stages 1–4 are complete for their planned scope. Stage 5 sign-off has one open fix.** Member 3 must handle a malformed Groq `choices` object without losing either chat column. Member 4 owns persistence of `prompt_too_large` and `component_error` during Stage 6. The six live smoke responses and v2 offline results remain recorded. [Fixes and acceptance tests](docs/stage5.md#open-review-items) · [V2 verification](docs/stage5-verification-v2.json)
 
-Implementation progress, 6 December 2026: **Stages 1 (contracts and setup), 2 (reusable M1 inference), 3 (graph retrieval), and 4 (input understanding) are complete.** See [Stage 1](docs/stage1.md), [Stage 2](docs/stage2.md), [Stage 3](docs/stage3.md), and [Stage 4](docs/stage4.md). Stages 5–8 and application-level acceptance tests remain outstanding. The first-run classifier errors are preserved and documented; no accuracy target or perfect-coverage claim is implied.
+Stages 6–8 cover application integration, the full benchmark, the measured improvement experiment and submission. Prior stage records preserve the original classifier results and limitations. [Stage 1](docs/stage1.md) · [Stage 2](docs/stage2.md) · [Stage 3](docs/stage3.md) · [Stage 4](docs/stage4.md)
 
 Planning baseline: finalized 2 December 2026 after reading all three milestone descriptions, inspecting the notebook and saved models, checking the live graph, and confirming the product choices with the user.
 

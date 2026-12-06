@@ -2,7 +2,7 @@
 
 Created: **6 December 2026**. Owner: **Member 3**, coordinating prediction evidence with Member 2 and integration with Member 4.
 
-Status: **planned, not implemented**. This document is an implementation checklist; unchecked items are not completion evidence.
+**Implementation update, 6 December 2026.** Stage 5 passed its v2 verification after the graph retest and the provider-handling fixes. The report covers the offline comparison, resume behavior and the v2 rating template. The checklist below preserves the planning baseline. [Stage 5 handoff](stage5.md) · [V2 verification](stage5-verification-v2.json) · [Original verification](stage5-verification.json)
 
 ## 1. Purpose and sources
 

@@ -1,0 +1,67 @@
+{
+  "verified_at_utc": "2026-12-06T20:03:10.556038+00:00",
+  "dataset": "evaluation/datasets/generation-v2.json",
+  "dataset_sha256": "112802dcca80c333cc1705ed3565a83b43c824a17032f9dae0eebe54df73b1c8",
+  "live_catalog_matches_csv": true,
+  "public_retrieval_checks": 45,
+  "prediction_support_checks": 29,
+  "synthetic_cypher_edge_cases": 13,
+  "graph_counts_before_after": [
+    51113,
+    163510
+  ],
+  "qa_semantically_matching_snapshots": 44,
+  "qa_matching_raw_hashes": 39,
+  "qa_element_id_differences": [
+    [
+      "race_podium-01",
+      0
+    ],
+    [
+      "race_podium-02",
+      0
+    ],
+    [
+      "race_podium-03",
+      0
+    ],
+    [
+      "race_podium-04",
+      0
+    ],
+    [
+      "edge-race-ambiguity",
+      1
+    ]
+  ],
+  "identical_non_prediction_cases": 53,
+  "identical_scored_features_predictions_and_shap": 15,
+  "support_statuses_verified_against_csv": {
+    "success": 27,
+    "no_data": 3
+  },
+  "cutoff_rule": "race date strictly before prediction date",
+  "empty_support": [
+    {
+      "model": "Logistic regression",
+      "driver": "Nico Hülkenberg",
+      "race": "Saudi Arabian Grand Prix",
+      "race_date": "2022-03-27",
+      "template": "driver_circuit_record"
+    },
+    {
+      "model": "Histogram gradient boosting",
+      "driver": "Nico Hülkenberg",
+      "race": "Saudi Arabian Grand Prix",
+      "race_date": "2022-03-27",
+      "template": "driver_circuit_record"
+    },
+    {
+      "model": "Shallow neural network (early stopping)",
+      "driver": "Nico Hülkenberg",
+      "race": "Saudi Arabian Grand Prix",
+      "race_date": "2022-03-27",
+      "template": "driver_circuit_record"
+    }
+  ]
+}

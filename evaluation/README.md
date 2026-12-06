@@ -1,5 +1,9 @@
 # Evaluation inputs and frozen evidence
 
+## Stage 5 generation comparison
+
+`datasets/generation-v2.json` freezes 68 items including 15 scored prediction forms with pre-race graph support. `results/stage5/smoke-v1.sqlite` contains six real Groq responses on one QA case. `human_ratings/stage5-template-v2.csv` links 240 planned responses to their v2 evidence and prompts. Export the sheet again from the completed live run to give the two human raters the actual answers. [Stage 5 evaluation guide](../docs/stage5.md)
+
 ## Stage 4 intent and entity evaluation
 
 Stage 4 is complete; see [results and limitations](../docs/stage4.md) and
@@ -60,8 +64,7 @@ Executable logic lives in `src/f1_assistant/evaluation/qa_gold.py`.
   These gold snapshots do not evaluate classifier/entity behavior, session
   transitions, LLM outputs or human ratings. Stage 4's separate datasets above
   evaluate input-understanding components only.
-- `human_ratings/`: remains empty until rating preparation. Ratings must be
-  supplied by human raters.
+- `human_ratings/` holds the blank Stage 5 rating template. Human raters supply the scores.
 
 The edge cases cover ambiguous surnames/races/driver slots, missing driver,
 clarification resumption, year/driver/pronoun follow-ups, intent change, career
@@ -75,8 +78,8 @@ is the QA set, not the separate required 60-question classifier test set.
 `check_example_overlap` rejects exact normalized overlaps; Stage 4/5 must call it
 for their actual examples and review semantic overlap as well. Those example
 sets now exist for Stage 4: exact overlap validation passes and semantic
-similarities are documented in docs/stage4.md. Stage 5 prompt examples remain
-to be built and checked independently.
+similarities are documented in docs/stage4.md. Stage 5 checks its fictional
+worked examples against the reserved QA turns and held-out intent items.
 
 ## Capture and reuse
 

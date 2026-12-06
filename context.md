@@ -4,7 +4,7 @@ Last updated: **6 December 2026**, Africa/Cairo.
 
 ## Start here
 
-**Stages 1–4 are complete. Stage 5 (grounded generation) is next.** Stage 4 deploys MiniLM embeddings: 55/60 held-out correct (91.67%), minimum similarity 0.70, minimum margin 0.01. Read [docs/stage4.md](docs/stage4.md) and [docs/stage4-verification.json](docs/stage4-verification.json) for current evidence and limitations. Older progress entries below are historical.
+**Stage 5 generation is implemented.** The six authorized Groq smoke calls succeeded. The v2 dataset contains 15 scored prediction forms with 27 populated pre-race graph results and three verified empty histories. Its matching two-rater template contains 240 rows. The full live comparison and human ratings belong to Stage 7. [Stage 5 handoff](docs/stage5.md) · [V2 verification](docs/stage5-verification-v2.json)
 
 This repository implements a Formula 1 Graph-RAG assistant with Streamlit views for grounded question answering and podium prediction with live SHAP explanations. The application itself is not implemented yet.
 
@@ -12,7 +12,7 @@ Read [plan.md](plan.md), [README.md](README.md), [docs/contracts.md](docs/contra
 
 Suggested message for a new chat:
 
-> Read context.md, plan.md and docs/stage4.md, inspect the repository, and start Stage 5: Groq adapter, identical-evidence prompts, deterministic fallbacks, token/latency accounting and the model/prompt comparison runner. Preserve frozen Stage 4 inputs/results and reserved QA messages; do not reuse evaluation questions as prompt examples. Verify provider availability/free-tier eligibility before live experiments. Ask about genuinely unresolved requirements.
+> Read the Stage 4 and Stage 5 handoffs before integrating chat or prediction. Use one resolved request and retrieval for both chat columns. Pass the completed scored form to the selected explanation model. Preserve the original evidence and smoke results.
 
 ## User preferences and confirmed choices
 

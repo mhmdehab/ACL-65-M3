@@ -1,0 +1,167 @@
+{
+  "recorded_at": "2026-12-06T20:14:48.842636+00:00",
+  "python": "3.12.14",
+  "tests": {
+    "exit_code": 0,
+    "summary": [
+      "215 passed, 60 subtests passed in 16.62s"
+    ]
+  },
+  "original_source_hashes": {
+    "src/f1_assistant/retrieval/templates.py": "exact",
+    "src/f1_assistant/retrieval/adapter.py": "exact",
+    "src/f1_assistant/contracts.py": "lf",
+    "src/f1_assistant/serialization.py": "lf",
+    "src/f1_assistant/evaluation/qa_gold.py": "lf_with_final_crlf",
+    "scripts/capture_qa_gold.py": "lf_with_final_crlf",
+    "Milestone 1/data/drivers.csv": "lf",
+    "Milestone 1/data/constructors.csv": "lf",
+    "Milestone 1/data/races.csv": "lf",
+    "Milestone 1/data/results.csv": "lf",
+    "Milestone 1/data/pit_stops.csv": "lf",
+    "Milestone 1/data/circuits.csv": "lf",
+    "Milestone 1/data/status.csv": "lf"
+  },
+  "example_overlap": [
+    {
+      "example": "Read the GP-only tally on the Azure test card.",
+      "nearest_reserved_id": "ho-csp-2",
+      "masked_text_similarity": 0.5225225225225225
+    },
+    {
+      "example": "Identify the joint leaders in this practice evidence.",
+      "nearest_reserved_id": "ho-gfg-1",
+      "masked_text_similarity": 0.4444444444444444
+    },
+    {
+      "example": "Explain the training card for the Copper entry.",
+      "nearest_reserved_id": "edge-empty-pits.0",
+      "masked_text_similarity": 0.425531914893617
+    },
+    {
+      "example": "Interpret the Indigo demonstration row.",
+      "nearest_reserved_id": "ho-oos-1",
+      "masked_text_similarity": 0.40476190476190477
+    },
+    {
+      "example": "Read the sponsor contract on the Amber test card.",
+      "nearest_reserved_id": "race_podium-04.0",
+      "masked_text_similarity": 0.4727272727272727
+    }
+  ],
+  "dataset": "evaluation/datasets/generation-v2.json",
+  "dataset_sha256": "112802dcca80c333cc1705ed3565a83b43c824a17032f9dae0eebe54df73b1c8",
+  "rating_template": "evaluation/human_ratings/stage5-template-v2.csv",
+  "rating_template_matches": true,
+  "prepared_items": 68,
+  "prediction_forms": 15,
+  "prediction_support_statuses": {
+    "success": 27,
+    "no_data": 3
+  },
+  "qualitative_cases": {
+    "driver_season_summary": 4,
+    "driver_podiums": 4,
+    "constructor_season_points": 4,
+    "teammate_head_to_head": 4,
+    "race_podium": 4,
+    "grid_finish_gains": 4,
+    "fastest_pit_stops": 4,
+    "season_drivers": 4,
+    "out_of_scope": 4,
+    "podium_prediction": 4
+  },
+  "fixture_matrix": {
+    "generated": 372,
+    "skipped": 36
+  },
+  "fixture_resume": {
+    "cache_hits": 372,
+    "skipped": 36
+  },
+  "fixture_groups": 18,
+  "rating_rows": 240,
+  "blank_scores": true,
+  "live_smoke_file_sha256": "3c1a675b469b7c2cbf3f29d5056c4b1b3d804c6bc1406c5b5b538f9e4b464a20",
+  "replayed_live_smoke": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "few_shot",
+      "status": "generated",
+      "latency_ms": 1188.0000000001019,
+      "usage": {
+        "input_tokens": 556,
+        "output_tokens": 268,
+        "reasoning_tokens": 114,
+        "total_tokens": 824
+      },
+      "evidence_hash": "d5185ef74b554825f082740b0b0f8ffdd72508d3781f6092d22b30fa1a4f94d4"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "few_shot",
+      "status": "generated",
+      "latency_ms": 1640.0000000003274,
+      "usage": {
+        "input_tokens": 556,
+        "output_tokens": 262,
+        "reasoning_tokens": 131,
+        "total_tokens": 818
+      },
+      "evidence_hash": "d5185ef74b554825f082740b0b0f8ffdd72508d3781f6092d22b30fa1a4f94d4"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "few_shot",
+      "status": "generated",
+      "latency_ms": 640.9999999996217,
+      "usage": {
+        "input_tokens": 529,
+        "output_tokens": 45,
+        "reasoning_tokens": null,
+        "total_tokens": 574
+      },
+      "evidence_hash": "d5185ef74b554825f082740b0b0f8ffdd72508d3781f6092d22b30fa1a4f94d4"
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "zero_shot",
+      "status": "generated",
+      "latency_ms": 1530.999999999949,
+      "usage": {
+        "input_tokens": 432,
+        "output_tokens": 391,
+        "reasoning_tokens": 192,
+        "total_tokens": 823
+      },
+      "evidence_hash": "d5185ef74b554825f082740b0b0f8ffdd72508d3781f6092d22b30fa1a4f94d4"
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "zero_shot",
+      "status": "generated",
+      "latency_ms": 2797.00000000048,
+      "usage": {
+        "input_tokens": 432,
+        "output_tokens": 291,
+        "reasoning_tokens": 146,
+        "total_tokens": 723
+      },
+      "evidence_hash": "d5185ef74b554825f082740b0b0f8ffdd72508d3781f6092d22b30fa1a4f94d4"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "zero_shot",
+      "status": "generated",
+      "latency_ms": 936.9999999998981,
+      "usage": {
+        "input_tokens": 391,
+        "output_tokens": 147,
+        "reasoning_tokens": null,
+        "total_tokens": 538
+      },
+      "evidence_hash": "d5185ef74b554825f082740b0b0f8ffdd72508d3781f6092d22b30fa1a4f94d4"
+    }
+  ],
+  "passed": true
+}
