@@ -40,9 +40,10 @@ def requested_semantics(intent: L, message: str) -> RequestedSemantics:
             # The template ranks only the maximum gain; a minimum needs the full list.
             return RequestedSemantics(extreme_only=False, extremum="minimum")
         if intent == L.FASTEST_PIT_STOPS and re.search(r"\b(slowest|longest)\b", text):
-            return RequestedSemantics(extreme_only=False, extremum="minimum")
+            return RequestedSemantics(extreme_only=False, extremum="maximum")
         if _MAX.search(text):
-            return RequestedSemantics(extreme_only=True, extremum="maximum")
+            return RequestedSemantics(extreme_only=True, extremum=(
+                "minimum" if intent == L.FASTEST_PIT_STOPS else "maximum"))
         return RequestedSemantics(extreme_only=False, extremum=None)
     if intent == L.RACE_PODIUM:
         positions = tuple(p for p, pat in ((1, _FIRST), (2, _SECOND), (3, _THIRD)) if pat.search(text))

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "stage": 4,
+  "created_utc": "2026-12-06T18:30:28.246153+00:00",
+  "client_date": "2026-12-06",
+  "client_timezone": "Africa/Cairo",
+  "status": "passed",
+  "environment": {
+    "python": "3.12.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.26.0",
+    "neo4j": "6.4.1"
+  },
+  "checks": [
+    {
+      "name": "datasets",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/stage4.py",
+        "validate"
+      ],
+      "started_utc": "2026-12-06T18:29:56.166026+00:00",
+      "finished_utc": "2026-12-06T18:29:56.559191+00:00",
+      "passed": true,
+      "exit_code": 0,
+      "log": "evaluation/results/stage4/checks-v1/datasets.txt",
+      "log_sha256": "c6d322c826b2137e8b4de89205d8a3039777509689a196a8f9755ff2649da4d1"
+    },
+    {
+      "name": "regression-and-offline-encoder",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit",
+        "tests/integration/test_artifact_contract.py",
+        "tests/integration/test_stage4_offline.py"
+      ],
+      "started_utc": "2026-12-06T18:29:56.568347+00:00",
+      "finished_utc": "2026-12-06T18:30:14.157006+00:00",
+      "passed": true,
+      "exit_code": 0,
+      "log": "evaluation/results/stage4/checks-v1/regression-and-offline-encoder.txt",
+      "log_sha256": "72a396b9c15f041fe19d8d0d6951bb5e573c4a2d69a6ead37c6bc23998826132"
+    },
+    {
+      "name": "qa-provenance",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/capture_qa_gold.py",
+        "--check",
+        "evaluation/results/qa-gold-v1.json"
+      ],
+      "started_utc": "2026-12-06T18:30:14.175733+00:00",
+      "finished_utc": "2026-12-06T18:30:15.862285+00:00",
+      "passed": true,
+      "exit_code": 0,
+      "log": "evaluation/results/stage4/checks-v1/qa-provenance.txt",
+      "log_sha256": "42b1f99e44ce2bccea5200b14b27dbdb2829c6dc7d95d6184ec8b06053f2a607"
+    },
+    {
+      "name": "entity-components",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/stage4.py",
+        "entity-suite",
+        "--output",
+        "evaluation\\results\\stage4\\checks-v1\\entity-components.json"
+      ],
+      "started_utc": "2026-12-06T18:30:15.870802+00:00",
+      "finished_utc": "2026-12-06T18:30:16.239795+00:00",
+      "passed": true,
+      "exit_code": 0,
+      "log": "evaluation/results/stage4/checks-v1/entity-components.txt",
+      "log_sha256": "94bfecd58a1047589ec8aaf34dd9add23b33f308fbc0ebfe17709d4a294a945a"
+    },
+    {
+      "name": "heldout-replay",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/stage4.py",
+        "replay",
+        "--run",
+        "evaluation/results/stage4/heldout-v1"
+      ],
+      "started_utc": "2026-12-06T18:30:16.245793+00:00",
+      "finished_utc": "2026-12-06T18:30:16.501062+00:00",
+      "passed": true,
+      "exit_code": 0,
+      "log": "evaluation/results/stage4/checks-v1/heldout-replay.txt",
+      "log_sha256": "33dea0ed6763b56ed2607c05147d2d7fe51fa86bda555218523fcf66beb8eadd"
+    },
+    {
+      "name": "frozen-deployment-and-live-snapshot",
+      "passed": true,
+      "catalog_sha256": "1e4679d36b204b0c4a2fab1e48e5b868194885c3f321c6377ac8519ce3fb4238",
+      "live_capture_utc": "2026-12-06T18:26:42.892303+00:00",
+      "selected_classifier": "embeddings"
+    }
+  ],
+  "artifact_sha256": {
+    "config/intent-classifier.json": "7107a7851106b351412c23dd7c516edf5bf9183704cbea558d090e7f98793b16",
+    "evaluation/results/stage4/catalog-live.json": "62c2066f663320123479ad4882dc23ac0195d56638cc8ae5849af33a85890eec",
+    "evaluation/results/stage4/overlap-review.json": "8ad3d6e21f367d8946fd9f3b58a00b0438029049bc65fc6e50d2009b4f9d5c12",
+    "evaluation/results/qa-gold-v1.json": "53754e8be30d942bf1ca411adfd9ba2cfce4c73d1c6a74d422939f6a90f79475",
+    "evaluation/datasets/qa-integration-v1.json": "234f6d8b4be511e4ba27ffb5a86f90e8ffbca0f3363bca3aa0174e2cc0697a3f",
+    "scripts/check_stage4.py": "acb8022a62895c45d0a05fe2ab11272457fc3e8b7ac5a0de2fada11ef30a2030",
+    "tests/unit/test_stage4.py": "1f0e6ec4bbfca971e116e58d6bfeb9daca325d3e8d9c5fa294a724a2ac00f4db",
+    "tests/integration/test_stage4_offline.py": "173fd9c486f9ae8d2b55409267026015d7f6b48a4caa532a7744012553bbc933",
+    "evaluation/results/stage4/calibration-v1/calibration.json": "b0e29659238eeb408a5378962a605eb7037fe39729ee70e24f719b019a9ed0e2",
+    "evaluation/results/stage4/calibration-v1/development-scores.json": "79de49453cb44de3a689077418d48796e6ed6f48eb7dd92705acb7d1f13a6c5d",
+    "evaluation/results/stage4/calibration-v1/embeddings-development-metrics.json": "ac0cd176c125ec152e0c5c0ac5ef00d6422c298cc409ec889cd7c3d57b657aa5",
+    "evaluation/results/stage4/calibration-v1/embeddings-development-predictions.json": "e25b5fa1215227923b085b876f3a0575483beedc02fe2d3175e740547931aece",
+    "evaluation/results/stage4/calibration-v1/threshold-search.json": "ac731fdccb4223b90871695f9d92793376869498ad0ede911a824e3a28a67e2b",
+    "evaluation/results/stage4/heldout-v1/deployment.json": "15d85ba409863c7bbd32b1b312a7c64b398dc81586ef7a52f19c50ed9fedc51b",
+    "evaluation/results/stage4/heldout-v1/embeddings-predictions.json": "e9c960fd9bb1cadaf5e84321762cf3e3076b7326e679dbc7a7da5bb332959d8a",
+    "evaluation/results/stage4/heldout-v1/metrics.json": "1949881c03487ecde7553573a688061ccca7ec5052b948d85f696529ce7edf3d",
+    "evaluation/results/stage4/heldout-v1/provenance.json": "e701056e4189471d13e14fa372a189b54c1527cdc9acad3c6026c87299aef0ec",
+    "evaluation/results/stage4/heldout-v1/rules-predictions.json": "e5880833098e30ce2d313c235fb251db5b5785e3d932dc0ab138f1769fb5e3cd",
+    "evaluation/results/stage4/rules-development-v1/rules-development-metrics.json": "c30a52cca71a6acf6785ffe3bea58d001b2bcd10a4d25fd24bd0393906b2fbda",
+    "evaluation/results/stage4/rules-development-v1/rules-development-predictions.json": "d4295f8a83a779c07093037f1bec60397578588af79a2487422de6162f3b4c20"
+  },
+  "limitations": [
+    "Agent-authored small intent benchmark; overlapping wording is disclosed in docs/stage4.md.",
+    "Entity suite uses oracle intents; not end-to-end QA or session/UI accuracy.",
+    "Saved live catalog parity is a capture-time claim, not continuous graph availability."
+  ]
+}

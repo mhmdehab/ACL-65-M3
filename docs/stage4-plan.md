@@ -1,6 +1,6 @@
 # Stage 4 implementation plan: input understanding
 
-Status: ready for implementation; no Stage 4 implementation is claimed by this document.
+Status: complete, 6 December 2026. See [Stage 4 results and limitations](stage4.md) and [measured verification](stage4-verification.json). Checked items indicate implemented and verified responsibilities, not perfect classifier accuracy or completed application integration.
 Prepared: 6 December 2026, Africa/Cairo.
 
 ## 1. Objective and handoff
@@ -67,25 +67,25 @@ Derived catalog/embedding caches belong under ignored `.cache/`; version evaluat
 
 ### A. Establish the public interface and dataset protocol
 
-- [ ] Inspect existing contracts and reuse `IntentDecision`, `IntentScore`, `EntityRef`, `RaceRef`, `TimeScope`, `ResolvedEntities`, `UnresolvedEntity`, and `ClarificationRequest`.
-- [ ] Document a public call accepting a message, explicitly supplied prior intent/entities, and optional pending-clarification context. Return the classifier decision, resolved/unresolved entities, required clarification, validated retrieval parameters when ready, and prediction-handoff information when applicable.
-- [ ] Keep classifier uncertainty separate from missing/ambiguous entities. A clear intent with an unresolved name must not become a wrong intent or a refusal.
-- [ ] Define structured reasons for explicit intent, context-only follow-up, unsupported capability, uncertain classification, missing entity, ambiguous identity, ambiguous slot, and catalog/model unavailability.
-- [ ] Use local Stage 4 result types for information absent from shared contracts, such as requested statistic or partial numeric feature mentions. Do not force unsupported data into an unrelated entity field.
-- [ ] Specify the dataset schema, metrics, threshold-search objective and deployment tie-breaks before measuring held-out results.
+- [x] Inspect existing contracts and reuse `IntentDecision`, `IntentScore`, `EntityRef`, `RaceRef`, `TimeScope`, `ResolvedEntities`, `UnresolvedEntity`, and `ClarificationRequest`.
+- [x] Document a public call accepting a message, explicitly supplied prior intent/entities, and optional pending-clarification context. Return the classifier decision, resolved/unresolved entities, required clarification, validated retrieval parameters when ready, and prediction-handoff information when applicable.
+- [x] Keep classifier uncertainty separate from missing/ambiguous entities. A clear intent with an unresolved name must not become a wrong intent or a refusal.
+- [x] Define structured reasons for explicit intent, context-only follow-up, unsupported capability, uncertain classification, missing entity, ambiguous identity, ambiguous slot, and catalog/model unavailability.
+- [x] Use local Stage 4 result types for information absent from shared contracts, such as requested statistic or partial numeric feature mentions. Do not force unsupported data into an unrelated entity field.
+- [x] Specify the dataset schema, metrics, threshold-search objective and deployment tie-breaks before measuring held-out results.
 
 The public interface must expose what Stage 6 needs without executing Cypher answer queries, scoring a podium model, making LLM calls, or persisting session state. Clarification request IDs and lifecycle must have a documented ownership boundary; Stage 6 owns exactly-once resumption.
 
 ### B. Build graph-derived catalogs and alias matching
 
-- [ ] Load canonical driver IDs/full names/surnames, constructor IDs/names, circuit IDs/names/cities, and race IDs/names/dates/years/circuit relationships from the existing graph.
-- [ ] Read the actual M2 schema before choosing properties. Preserve distinct constructor IDs across historical identities.
-- [ ] Support bounded batches/pagination where needed without silently truncating the catalog. Record counts, relevant hashes, schema version, and capture time. Do not persist credentials or raw driver objects.
-- [ ] Build deterministic normalization for Unicode accents, case, punctuation, and spacing. Use token boundaries and longest relevant matches to avoid substring false positives.
-- [ ] Add explicit reviewed aliases, including compact constructor names such as `redbull` and `mercedes amg`, and circuit city names. Validate every alias target against the catalog.
-- [ ] Preserve collisions as candidate lists. Never resolve a surname such as Schumacher by popularity, first match, or an old cached identity.
-- [ ] Resolve a race from GP name/year or circuit/year only when the match is unique. Multiple races at the same circuit/year require clarification.
-- [ ] Handle a missing catalog/database explicitly. An offline frozen catalog may be used only with documented provenance/availability semantics; an outage must not be presented as an unknown entity or no data.
+- [x] Load canonical driver IDs/full names/surnames, constructor IDs/names, circuit IDs/names/cities, and race IDs/names/dates/years/circuit relationships from the existing graph.
+- [x] Read the actual M2 schema before choosing properties. Preserve distinct constructor IDs across historical identities.
+- [x] Support bounded batches/pagination where needed without silently truncating the catalog. Record counts, relevant hashes, schema version, and capture time. Do not persist credentials or raw driver objects.
+- [x] Build deterministic normalization for Unicode accents, case, punctuation, and spacing. Use token boundaries and longest relevant matches to avoid substring false positives.
+- [x] Add explicit reviewed aliases, including compact constructor names such as `redbull` and `mercedes amg`, and circuit city names. Validate every alias target against the catalog.
+- [x] Preserve collisions as candidate lists. Never resolve a surname such as Schumacher by popularity, first match, or an old cached identity.
+- [x] Resolve a race from GP name/year or circuit/year only when the match is unique. Multiple races at the same circuit/year require clarification.
+- [x] Handle a missing catalog/database explicitly. An offline frozen catalog may be used only with documented provenance/availability semantics; an outage must not be presented as an unknown entity or no data.
 
 Catalog indexes and test fixtures must be injectable so unit tests need neither Neo4j nor model downloads. Live catalog verification is a separate integration command.
 
@@ -106,58 +106,58 @@ Use the existing template binder as the final authority for parameter shapes:
 | `out_of_scope` | none | No retrieval parameters or query execution |
 | `podium_prediction` | partial identities/features allowed | Handoff to editable form; never score automatically |
 
-- [ ] Extract supplied entities and supported time scopes, retaining message/cache provenance.
-- [ ] Preserve unfilled slots and all ambiguity candidates. Unsupported scope requests must not be silently dropped to produce a broader answer.
-- [ ] Preserve requested answer semantics. For example, “fastest” binds `extreme_only=True`; do not rely on its default False. Questions asking winners can use podium evidence with the requested finish constraint represented for the later answer layer.
-- [ ] Produce concise clarification questions and machine-readable missing fields. Unknown names must not be silently replaced by a cached entity; distinguish no catalog match from a catalog outage.
-- [ ] Recompute derived race IDs/dates when the year, circuit, or race-name constraints change. Never reuse an incompatible cached race ID.
-- [ ] Recognize explicit career/all-time scope and clear an inherited year restriction. Reject reversed/conflicting scopes or ask for clarification.
-- [ ] Extract unambiguous explicitly supplied prediction feature values through documented labels/aliases, preserving raw mentions and units. Do not infer all 23 features from vague prose, fill defaults, resolve eligibility, or apply form validation here. Those remain Stage 6 responsibilities.
-- [ ] Test that every ready graph request passes `bind_template` and carries no arbitrary user text as Cypher.
+- [x] Extract supplied entities and supported time scopes, retaining message/cache provenance.
+- [x] Preserve unfilled slots and all ambiguity candidates. Unsupported scope requests must not be silently dropped to produce a broader answer.
+- [x] Preserve requested answer semantics. For example, “fastest” binds `extreme_only=True`; do not rely on its default False. Questions asking winners can use podium evidence with the requested finish constraint represented for the later answer layer.
+- [x] Produce concise clarification questions and machine-readable missing fields. Unknown names must not be silently replaced by a cached entity; distinguish no catalog match from a catalog outage.
+- [x] Recompute derived race IDs/dates when the year, circuit, or race-name constraints change. Never reuse an incompatible cached race ID.
+- [x] Recognize explicit career/all-time scope and clear an inherited year restriction. Reject reversed/conflicting scopes or ask for clarification.
+- [x] Extract unambiguous explicitly supplied prediction feature values through documented labels/aliases, preserving raw mentions and units. Do not infer all 23 features from vague prose, fill defaults, resolve eligibility, or apply form validation here. Those remain Stage 6 responsibilities.
+- [x] Test that every ready graph request passes `bind_template` and carries no arbitrary user text as Cypher.
 
 ### D. Support context without implementing session persistence
 
-- [ ] Define a compatibility table for cached slots across intent changes.
-- [ ] A fragment without a new intent retains the supplied prior intent and changes only explicit slots. With no usable context it asks for missing information.
-- [ ] An explicit new intent replaces the old intent and reuses only compatible slots.
-- [ ] Resolve pronouns only when their referent is unambiguous. A one-driver mention in a two-driver comparison must not arbitrarily replace one slot.
-- [ ] An explicitly ambiguous new name takes precedence over a cached resolved name and triggers clarification.
-- [ ] Return a refusal without modifying the supplied useful context or pending clarification.
-- [ ] Given pending context, interpret a clarification reply as proposed slot completion. Return a ready request or further clarification; leave execution and pending-state consumption to Stage 6.
-- [ ] Document how Stage 6 maps its future session state into this interface and preserves cached/requested scope provenance.
+- [x] Define a compatibility table for cached slots across intent changes.
+- [x] A fragment without a new intent retains the supplied prior intent and changes only explicit slots. With no usable context it asks for missing information.
+- [x] An explicit new intent replaces the old intent and reuses only compatible slots.
+- [x] Resolve pronouns only when their referent is unambiguous. A one-driver mention in a two-driver comparison must not arbitrarily replace one slot.
+- [x] An explicitly ambiguous new name takes precedence over a cached resolved name and triggers clarification.
+- [x] Return a refusal without modifying the supplied useful context or pending clarification.
+- [x] Given pending context, interpret a clarification reply as proposed slot completion. Return a ready request or further clarification; leave execution and pending-state consumption to Stage 6.
+- [x] Document how Stage 6 maps its future session state into this interface and preserves cached/requested scope provenance.
 
 These are pure input/output tests. They do not establish that Streamlit history, persistence, reset, or exactly-once query execution works.
 
 ### E. Implement the shared capability guard and rule classifier
 
-- [ ] Enumerate supported operations/scopes from the existing eight templates and prediction route. Recognize unsupported F1 capabilities as well as non-F1 requests.
-- [ ] Refuse on explicit domain/capability evidence, not low cosine similarity, missing entities, missing graph rows, or merely an unfamiliar phrasing.
-- [ ] Ask for clarification on vague or conflicting supported requests; do not partially answer a multi-intent request while silently ignoring the rest.
-- [ ] Use the same guard and reasons for rules and embeddings. Document how a high-scoring unsupported question is prevented from entering a vaguely related template.
-- [ ] Implement keyword/pattern rules with paraphrase coverage and token boundaries. Distinguish historical podium queries from requests to predict a podium.
-- [ ] Rule conflicts produce clarification instead of an arbitrary first-match result. Version the rule set and include meaningful reasons in predictions.
+- [x] Enumerate supported operations/scopes from the existing eight templates and prediction route. Recognize unsupported F1 capabilities as well as non-F1 requests.
+- [x] Refuse on explicit domain/capability evidence, not low cosine similarity, missing entities, missing graph rows, or merely an unfamiliar phrasing.
+- [x] Ask for clarification on vague or conflicting supported requests; do not partially answer a multi-intent request while silently ignoring the rest.
+- [x] Use the same guard and reasons for rules and embeddings. Document how a high-scoring unsupported question is prevented from entering a vaguely related template.
+- [x] Implement keyword/pattern rules with paraphrase coverage and token boundaries. Distinguish historical podium queries from requests to predict a podium.
+- [x] Rule conflicts produce clarification instead of an arbitrary first-match result. Version the rule set and include meaningful reasons in predictions.
 
 ### F. Implement offline MiniLM classification and calibration
 
-- [ ] Load the exact configured revision explicitly with `local_files_only=True`, CPU, no remote code and no implicit credentials. A missing cache yields an actionable component error; it must not trigger automatic network access or a fabricated classifier result.
-- [ ] Embed normalized versioned prototypes once. Cache using model revision, prototype content hash, normalization version and relevant encoder settings; validate vector shapes and finite values.
-- [ ] Normalize embeddings and compute cosine similarity. Each label score is the maximum similarity of its examples; compute margin between the top two different labels.
-- [ ] Apply minimum similarity and margin thresholds with documented equality semantics. If either fails, return clarification. Refusal still requires the shared capability guard.
-- [ ] Evaluate threshold pairs on development data only, using a reproducible search and predeclared objective/tie-break. Save the search results and measured selected values.
-- [ ] Freeze prototypes, rules, guard, normalization, aliases and thresholds before held-out execution. Save their hashes. Do not silently fall back to rules when evaluating embeddings; record component failures separately.
+- [x] Load the exact configured revision explicitly with `local_files_only=True`, CPU, no remote code and no implicit credentials. A missing cache yields an actionable component error; it must not trigger automatic network access or a fabricated classifier result.
+- [x] Embed normalized versioned prototypes once. Cache using model revision, prototype content hash, normalization version and relevant encoder settings; validate vector shapes and finite values.
+- [x] Normalize embeddings and compute cosine similarity. Each label score is the maximum similarity of its examples; compute margin between the top two different labels.
+- [x] Apply minimum similarity and margin thresholds with documented equality semantics. If either fails, return clarification. Refusal still requires the shared capability guard.
+- [x] Evaluate threshold pairs on development data only, using a reproducible search and predeclared objective/tie-break. Save the search results and measured selected values.
+- [x] Freeze prototypes, rules, guard, normalization, aliases and thresholds before held-out execution. Save their hashes. Do not silently fall back to rules when evaluating embeddings; record component failures separately.
 
 ### G. Create independent datasets and run the comparison
 
-- [ ] Create distinct prototype, development and held-out inputs. Include spelling/alias variation, competing keywords, different entities/scopes, unsupported F1 questions, non-F1 questions, missing entities and paraphrases.
-- [ ] The held-out intent set has 60 questions, six per label. Each has a stable ID, text, gold label and useful tags. Keep classifier label correctness separate from entity-resolution completeness.
-- [ ] Put genuinely ambiguous or context-dependent diagnostic inputs in separately identified tests with explicit context/expected clarification. Do not manufacture a unique gold label for an ambiguous standalone fragment.
-- [ ] Include sufficiently varied development cases for all ten labels and uncertainty/capability diagnostics. Record counts and justify coverage; no guessed thresholds.
-- [ ] Run exact normalized overlap checks across splits and against every reserved QA message using `check_example_overlap`. Review semantic overlap as well. Log the review and limitations of agent-authored data.
-- [ ] Do not use reserved QA questions, held-out examples, or their failure patterns to build rules, aliases, prototypes or prompt examples. If the held-out set later informs changes, disclose that and introduce a fresh held-out version for a new unbiased claim.
-- [ ] Run both frozen classifiers on the identical 60 items. Save actual label/clarification, reason, scores/margin where applicable, gold label, component-error status and configuration hashes for every item.
-- [ ] Report accuracy with abstentions counted incorrect, a ten-row confusion matrix with ten label columns plus a clarification column, clarification rate, unsupported acceptances, and unnecessary clarifications. Define the denominators explicitly. Report component failures separately and do not exclude them to inflate accuracy.
-- [ ] Report entity/parameter correctness and ambiguity handling in a separate component suite. Do not label these results end-to-end QA accuracy.
-- [ ] Select deployment by held-out accuracy; ties prefer fewer unsupported acceptances, then fewer unnecessary clarifications, then the simpler rules. Save the rationale and selected configuration without tuning on held-out results.
+- [x] Create distinct prototype, development and held-out inputs. Include spelling/alias variation, competing keywords, different entities/scopes, unsupported F1 questions, non-F1 questions, missing entities and paraphrases.
+- [x] The held-out intent set has 60 questions, six per label. Each has a stable ID, text, gold label and useful tags. Keep classifier label correctness separate from entity-resolution completeness.
+- [x] Put genuinely ambiguous or context-dependent diagnostic inputs in separately identified tests with explicit context/expected clarification. Do not manufacture a unique gold label for an ambiguous standalone fragment.
+- [x] Include sufficiently varied development cases for all ten labels and uncertainty/capability diagnostics. Record counts and justify coverage; no guessed thresholds.
+- [x] Run exact normalized overlap checks across splits and against every reserved QA message using `check_example_overlap`. Review semantic overlap as well. Log the review and limitations of agent-authored data.
+- [x] Do not use reserved QA questions, held-out examples, or their failure patterns to build rules, aliases, prototypes or prompt examples. If the held-out set later informs changes, disclose that and introduce a fresh held-out version for a new unbiased claim.
+- [x] Run both frozen classifiers on the identical 60 items. Save actual label/clarification, reason, scores/margin where applicable, gold label, component-error status and configuration hashes for every item.
+- [x] Report accuracy with abstentions counted incorrect, a ten-row confusion matrix with ten label columns plus a clarification column, clarification rate, unsupported acceptances, and unnecessary clarifications. Define the denominators explicitly. Report component failures separately and do not exclude them to inflate accuracy.
+- [x] Report entity/parameter correctness and ambiguity handling in a separate component suite. Do not label these results end-to-end QA accuracy.
+- [x] Select deployment by held-out accuracy; ties prefer fewer unsupported acceptances, then fewer unnecessary clarifications, then the simpler rules. Save the rationale and selected configuration without tuning on held-out results.
 
 The plan explicitly uses held-out comparison for deployment selection; describe that selection role honestly. Preserve raw first-run results and do not present a later optimized score as untouched holdout performance.
 
@@ -206,16 +206,16 @@ Run broader M1 parity checks only if shared preprocessing/prediction code or dep
 
 Stage 4 is complete only when all of the following are true:
 
-- [ ] Both classifiers and shared capability handling are real implementations, not stubs.
-- [ ] Catalogs, aliases, entity resolution, supported scopes and validated template binding work with explicit ambiguity/missing-input outputs.
-- [ ] Context-aware pure helpers cover the specified follow-ups and clarification replies without owning mutable session state.
-- [ ] MiniLM runs from the pinned offline cache, and thresholds were measured on development data.
-- [ ] The separate 60-question held-out comparison, confusion matrices, raw predictions and deployment rationale are saved and reproducible.
-- [ ] Required entity/capability/uncertainty edge cases and regression checks pass; any unavailable live dependency is disclosed rather than marked complete.
-- [ ] `docs/stage4.md` includes callable examples, catalog/embedding cache behavior, result locations, limitations, and the Stage 6 interface contract.
-- [ ] `docs/stage4-verification.json` records actual measured checks and references their artifacts.
-- [ ] README, context.md and the progress summary in plan.md reflect the new state accurately; update evaluation/README.md for the new splits and commands.
-- [ ] Existing frozen QA artifacts remain unchanged and validate successfully, unless a separately justified version migration is explicitly documented.
-- [ ] The final handoff names the deployed classifier and measured thresholds, summarizes results and unresolved limitations, and lists exact next-stage tasks.
+- [x] Both classifiers and shared capability handling are real implementations, not stubs.
+- [x] Catalogs, aliases, entity resolution, supported scopes and validated template binding work with explicit ambiguity/missing-input outputs.
+- [x] Context-aware pure helpers cover the specified follow-ups and clarification replies without owning mutable session state.
+- [x] MiniLM runs from the pinned offline cache, and thresholds were measured on development data.
+- [x] The separate 60-question held-out comparison, confusion matrices, raw predictions and deployment rationale are saved and reproducible.
+- [x] Required entity/capability/uncertainty edge cases and regression checks pass; any unavailable live dependency is disclosed rather than marked complete.
+- [x] `docs/stage4.md` includes callable examples, catalog/embedding cache behavior, result locations, limitations, and the Stage 6 interface contract.
+- [x] `docs/stage4-verification.json` records actual measured checks and references their artifacts.
+- [x] README, context.md and the progress summary in plan.md reflect the new state accurately; update evaluation/README.md for the new splits and commands.
+- [x] Existing frozen QA artifacts remain unchanged and validate successfully, unless a separately justified version migration is explicitly documented.
+- [x] The final handoff names the deployed classifier and measured thresholds, summarizes results and unresolved limitations, and lists exact next-stage tasks.
 
 Do not mark Stages 5–7 complete because Stage 4 exposes their interfaces. LLM prompts/fallbacks, actual session transitions, UI, form defaults/validation, application logs, full QA behavior, human ratings, and final experiments remain outstanding. The previously recorded numeric prediction-prefill decision is a Stage 6 issue and does not block Stage 4.

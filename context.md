@@ -4,7 +4,7 @@ Last updated: **6 December 2026**, Africa/Cairo.
 
 ## Start here
 
-**Stages 1 (contracts and setup), 2 (reusable M1 inference), and 3 (graph retrieval) are complete. Stage 4 (input understanding) is next.**
+**Stages 1–4 are complete. Stage 5 (grounded generation) is next.** Stage 4 deploys MiniLM embeddings: 55/60 held-out correct (91.67%), minimum similarity 0.70, minimum margin 0.01. Read [docs/stage4.md](docs/stage4.md) and [docs/stage4-verification.json](docs/stage4-verification.json) for current evidence and limitations. Older progress entries below are historical.
 
 This repository implements a Formula 1 Graph-RAG assistant with Streamlit views for grounded question answering and podium prediction with live SHAP explanations. The application itself is not implemented yet.
 
@@ -12,7 +12,7 @@ Read [plan.md](plan.md), [README.md](README.md), [docs/contracts.md](docs/contra
 
 Suggested message for a new chat:
 
-> Read context.md and the linked documentation, inspect the repository, and start Stage 4: entity catalogs/aliases, both classifiers and measured development/held-out comparison. Reserve evaluation/datasets/qa-integration-v1.json for QA evaluation; do not reuse its messages as classifier or prompt examples. Do not guess unresolved requirements; ask me if clarification is needed.
+> Read context.md, plan.md and docs/stage4.md, inspect the repository, and start Stage 5: Groq adapter, identical-evidence prompts, deterministic fallbacks, token/latency accounting and the model/prompt comparison runner. Preserve frozen Stage 4 inputs/results and reserved QA messages; do not reuse evaluation questions as prompt examples. Verify provider availability/free-tier eligibility before live experiments. Ask about genuinely unresolved requirements.
 
 ## User preferences and confirmed choices
 
@@ -27,15 +27,15 @@ Suggested message for a new chat:
 
 ## Workspace
 
-- Repository: `C:\Users\admin\Desktop\ACL-65-M3` (Stage 1 was set up at `C:\Users\moheh\Documents\GitHub\ACL-65-M3`).
+- Current repository: `C:\Users\moheh\Documents\GitHub\ACL-65-M3`. Earlier Stage 2 work also used `C:\Users\admin\Desktop\ACL-65-M3`.
 - Shell: PowerShell. Use `.venv\Scripts\python.exe`.
 - Branch: `Milestone3`.
-- Verified runtime: Windows x64 / CPU. Stage 1 recorded Python 3.12.6; the current machine runs **3.12.7**, accepted by the user (all tests pass). The package requires Python >=3.12,<3.13.
+- Verified runtime: Windows x64 / CPU. Stage 4 completion ran Python **3.12.6**; the earlier Stage 2 machine used user-accepted 3.12.7. The package requires Python >=3.12,<3.13.
 - The machine's PowerShell script execution policy is Restricted. The setup/verification entrypoints are Python scripts; no policy change is needed.
 - No applicable `AGENTS.md` was found during setup; recheck if instructions have since been added.
-- Most implementation files remain untracked; `.gitignore` and `plan.md` are modified. Use `git status --short` for the current details.
+- Stage 4 completion has uncommitted source/documentation changes and new evaluation artifacts/tests. Use `git status --short` for current details; preserve existing work.
 
-## Completed structure
+## Initial Stage 1 structure (historical snapshot)
 
 ```text
 src/f1_assistant/
@@ -187,7 +187,7 @@ Notes: pandas 3 `Series.map(dict)` converts tuples to lists (handled in the home
 
 ## Next implementation task
 
-Stage 4 (plan sections 5 and 9): build entity catalogs/aliases and both rules and MiniLM classifiers, prepare separate development/held-out questions, measure embedding thresholds, compare accuracy/clarification behavior and document deployment choice. Stage 3 is complete; see docs/stage3.md and the latest entry below.
+Stage 5: implement the Groq adapter, shared-evidence prompts, deterministic fallbacks, usage/latency accounting and comparison runner. Stage 4 is complete; use `classification.deployment.load_understanding(root, index)` for the selected classifier. Stage 6 owns session persistence, pending-request consumption, execution and UI. See docs/stage4.md and the latest entry below.
 
 ## Maintaining this handoff
 
@@ -286,3 +286,58 @@ Use check_example_overlap on future example sets and review semantic overlap.
 Next: plan Stage 4 (input understanding), not another retrieval checklist step.
 No source datasets/models, graph schema/data, credentials or provider settings
 were changed. No commits or pushes were performed.
+
+
+## Stage 4 complete: input understanding
+
+**Open issue S4-01 (deferred by user, 6 December 2026):** fix the shared betting
+guard's false refusals and strengthen evaluation generalization. Track the
+unchecked work and acceptance criteria in [plan.md](plan.md#open-follow-up-s4-01--capability-guard-and-evaluation-generalization).
+The broad betting pattern also matches ordinary words such as "better" and
+"between", falsely refusing two supported teammate items in both classifiers.
+Add regression tests for these cases and genuine betting requests. Some v1
+evaluation wording becomes equivalent across splits after entity/year masking;
+use fresh independently authored/reviewed questions and review masked overlap.
+Schedule this for Stage 7 improvement work before final quality claims. Preserve
+frozen v1 evidence, version the fix/configuration/results, and use a fresh held-out
+set for new unbiased accuracy claims. This issue has been recorded, not fixed.
+
+Completion on 6 December 2026 is recorded in docs/stage4.md and
+ docs/stage4-verification.json. Earlier "Stage 4 next" entries above are historical.
+Catalogs/aliases, rules, shared capability guard, offline MiniLM, entity/scope
+resolution, validated binding, pure context/pending helpers, prediction handoff,
+and the deployment loader are implemented. No application session or UI exists.
+
+Measured development calibration: similarity 0.70, margin 0.01, selected from
+2,911 pairs on 175 questions (15 per label plus 25 clarification diagnostics).
+Embeddings achieved 151/175 development decisions; rules 141/175. Frozen first-run
+held-out comparison (60 items, six per label): embeddings 55/60 (91.67%) versus
+rules 51/60 (85%). Deployment is embeddings. Clarifications: 3 versus 6;
+unsupported acceptances and component errors: zero for both. Two supported
+teammate questions are falsely refused by the shared betting pattern. Do not tune
+v1 on these held-out errors; a new unbiased claim needs a fresh held-out version.
+
+Prototype/development/held-out exact overlap and reserved QA overlap checks pass.
+Semantic review found shared wording, including entity-substitution templates;
+these agent-authored results do not establish unseen-template generalization.
+Raw predictions, confusion matrices, search rows, provenance and decisions are
+in evaluation/results/stage4/. The original 52/53 entity run is retained; fixes
+before freezing yielded 53/53 and added regression coverage. Final verification:
+196 tests and 60 subtests pass, real offline 384-dimensional MiniLM works,
+metrics replay exactly and all 44 QA gold snapshots validate unchanged.
+
+The initial live graph connection failed; after the user made it available,
+read-only capture passed and matched the CSV catalog content hash exactly:
+861 drivers, 212 constructors, 77 circuits, 1,125 races (1950-2024).
+The runtime explicitly chooses live versus provenance-labelled offline catalogs;
+there is no silent fallback masking database outages. Imports perform no I/O.
+
+Stage 6 should use load_understanding(root, index), preserve proposed_context
+including requested semantics, pass pending ClarificationRequest explicitly,
+and own request IDs/consumption/execution. Never score on a prediction handoff.
+Stage 5 is next: provider adapter, shared-evidence prompts, deterministic fallback,
+usage/latency and comparison runner. Stages 6-8, provider experiments, human
+ratings and the numeric-prefill decision remain outstanding.
+
+No commits/pushes, provider calls, dependency upgrades, model fitting, graph
+writes or changes to frozen QA artifacts were performed.

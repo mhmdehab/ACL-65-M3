@@ -1,0 +1,56 @@
+{
+  "development_counts": {
+    "driver_season_summary": 15,
+    "driver_podiums": 15,
+    "constructor_season_points": 15,
+    "teammate_head_to_head": 15,
+    "race_podium": 15,
+    "grid_finish_gains": 15,
+    "fastest_pit_stops": 15,
+    "season_drivers": 15,
+    "out_of_scope": 15,
+    "podium_prediction": 15,
+    "clarification": 25
+  },
+  "heldout_counts": {
+    "driver_season_summary": 6,
+    "driver_podiums": 6,
+    "constructor_season_points": 6,
+    "teammate_head_to_head": 6,
+    "race_podium": 6,
+    "grid_finish_gains": 6,
+    "fastest_pit_stops": 6,
+    "season_drivers": 6,
+    "out_of_scope": 6,
+    "podium_prediction": 6
+  },
+  "prototype_counts": {
+    "driver_season_summary": 12,
+    "driver_podiums": 12,
+    "constructor_season_points": 12,
+    "teammate_head_to_head": 12,
+    "race_podium": 12,
+    "grid_finish_gains": 12,
+    "fastest_pit_stops": 12,
+    "season_drivers": 12,
+    "out_of_scope": 14,
+    "podium_prediction": 12
+  },
+  "overlap": {
+    "exact_overlap": "none",
+    "groups": {
+      "prototypes": 122,
+      "development": 175,
+      "heldout": 60
+    },
+    "qa_reserved_checked": true
+  },
+  "alias_version": "entity-aliases-v1",
+  "catalog_counts": {
+    "drivers": 861,
+    "constructors": 212,
+    "circuits": 77,
+    "races": 1125
+  },
+  "lexical_review_pairs_ge_0.6": 9
+}

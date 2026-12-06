@@ -1,4 +1,53 @@
-﻿# QA evaluation fixtures and gold facts
+# Evaluation inputs and frozen evidence
+
+## Stage 4 intent and entity evaluation
+
+Stage 4 is complete; see [results and limitations](../docs/stage4.md) and
+[verification](../docs/stage4-verification.json). MiniLM embeddings were selected:
+55/60 held-out correct (91.67%), versus rules 51/60 (85%). Calibrated minimum
+similarity is 0.70 and margin is 0.01. The shared guard has two false refusals on
+supported teammate questions; the first-run errors remain in the saved evidence.
+
+- `../config/intent-examples-v1.json`: 122 prototypes, separate from evaluation.
+- `datasets/intent-development-v1.json`: 175 items, 15 per label and 25 deliberate
+  clarification diagnostics; only this split selects thresholds.
+- `datasets/intent-heldout-v1.json`: 60 items, six per label, used once by both
+  frozen classifiers to compare/select deployment. Do not tune on its errors.
+- `datasets/entity-component-v1.json`: 53 oracle-intent component cases for
+  entities, scope, ambiguity, follow-ups, pending replies and parameter binding.
+- `results/stage4/calibration-v1/`: raw development scores/predictions, all 2,911
+  threshold pairs, selected thresholds and measured development metrics.
+- `results/stage4/heldout-v1/`: raw predictions, confusion matrices, metrics,
+  provenance and deployment rationale. `../config/intent-classifier.json` freezes
+  the code/input hashes and deployment configuration.
+- `results/stage4/catalog-live.json`: live catalog with provenance, matching the
+  offline source catalog. `overlap-review.json` records exact overlap checks and
+  nine lexical pairs reviewed in the Stage 4 documentation.
+- `results/stage4/checks-v1/`: final command logs and 53/53 passing entity cases.
+  `entity-first.json` preserves the initial 52/53 diagnostic run before fixes.
+
+Exact normalized split/QA overlap is absent, but several questions share phrasing
+or differ mainly by entities/year. Agent-authored data and masked-template
+similarity limit generalization claims. Held-out selection is not an independent
+post-selection accuracy estimate. Abstentions count incorrect on all held-out
+items; component errors are separate and remain in accuracy denominators.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/stage4.py validate
+.\.venv\Scripts\python.exe scripts/stage4.py replay --run evaluation/results/stage4/heldout-v1
+.\.venv\Scripts\python.exe scripts/stage4.py verify-encoder
+.\.venv\Scripts\python.exe scripts/stage4.py entity-suite --output .cache/stage4/new-entity-check.json
+.\.venv\Scripts\python.exe scripts/check_stage4.py --run-dir evaluation/results/stage4/checks-v2 --output .cache/stage4/verification-v2.json
+```
+
+Run commands from the repository root. All output destinations must be new.
+Calibration and held-out execution are separate `stage4.py calibrate` and
+`stage4.py evaluate` commands; v1 refuses recalibration/reevaluation once
+frozen/deployed. Version new experiments instead of overwriting results. Replay
+recomputes metrics offline from saved predictions. No LLM comparisons, human
+ratings or end-to-end application QA were run here.
+
+## Reserved QA fixtures and gold facts
 
 Executable logic lives in `src/f1_assistant/evaluation/qa_gold.py`.
 
@@ -8,8 +57,9 @@ Executable logic lives in `src/f1_assistant/evaluation/qa_gold.py`.
   fixture is declarative; Stage 6 must adapt it to the implemented session model.
 - `results/qa-gold-v1.json`: 44 query-generated evidence snapshots across 49
   turns. Four clarification turns and one refusal turn have null evidence.
-  No classifier, entity resolver, session transitions, LLM outputs or human
-  ratings have been evaluated or fabricated.
+  These gold snapshots do not evaluate classifier/entity behavior, session
+  transitions, LLM outputs or human ratings. Stage 4's separate datasets above
+  evaluate input-understanding components only.
 - `human_ratings/`: remains empty until rating preparation. Ratings must be
   supplied by human raters.
 
@@ -24,7 +74,9 @@ it into classifier prototypes, development examples or few-shot prompts. This
 is the QA set, not the separate required 60-question classifier test set.
 `check_example_overlap` rejects exact normalized overlaps; Stage 4/5 must call it
 for their actual examples and review semantic overlap as well. Those example
-sets do not exist yet, so no completed disjointness claim is made.
+sets now exist for Stage 4: exact overlap validation passes and semantic
+similarities are documented in docs/stage4.md. Stage 5 prompt examples remain
+to be built and checked independently.
 
 ## Capture and reuse
 

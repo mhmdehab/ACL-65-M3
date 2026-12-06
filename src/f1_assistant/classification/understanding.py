@@ -68,6 +68,7 @@ class ConversationContext:
     """Caller-owned snapshot of the last *answered* request (never mutated here)."""
     intent: L | None = None
     entities: ResolvedEntities | None = None
+    semantics: RequestedSemantics | None = None
 
 
 @dataclass(frozen=True)
@@ -106,7 +107,7 @@ class UnderstandingResult:
     def proposed_context(self) -> ConversationContext | None:
         """What Stage 6 may cache after a successful answer; None = keep existing."""
         if self.status in ("ready", "prediction_handoff"):
-            return ConversationContext(intent=self.effective_intent, entities=self.entities)
+            return ConversationContext(intent=self.effective_intent, entities=self.entities, semantics=self.semantics)
         return None
 
 
@@ -235,6 +236,14 @@ class InputUnderstanding:
                                                   else Reason.NO_INTENT_EVIDENCE, "still_pending",
                                                   base=pending.entities)
             forced, carried = self._choose_from_pending(pending, analysis)
+            # A race name without a year has no RaceRef yet. Preserve its
+            # constraints until the reply supplies the missing year.
+            if "season" in pending.missing_fields and not any(
+                    m.kinds & {"location", "race_name"} for m in analysis.mentions):
+                original = analyze(self.index, pending.original_message)
+                race_mentions = tuple(m for m in original.mentions
+                                      if m.kinds & {"location", "race_name"})
+                analysis = replace(analysis, mentions=tuple(analysis.mentions) + race_mentions)
             effective = IntentDecision(classifier_id=decision.classifier_id,
                                        classifier_version=decision.classifier_version, status="decided",
                                        label=intent, reason=f"{Reason.PENDING_COMPLETION}:{pending.request_id}")
@@ -259,7 +268,8 @@ class InputUnderstanding:
             return self._resolve_and_finish(
                 ctx_intent, effective, analysis, masked, message, message, request_id,
                 base=context.entities, reuse="followup", mode="followup", pending_disposition="none",
-                reason=Reason.CONTEXT_FOLLOWUP, raw_decision=decision)
+                reason=Reason.CONTEXT_FOLLOWUP, raw_decision=decision,
+                inherited_semantics=context.semantics)
 
         reason = Reason(base_reason) if base_reason in Reason._value2member_map_ else Reason.UNCERTAIN_CLASSIFICATION
         if decision.status == "decided" and analysis.is_fragment:
@@ -379,7 +389,7 @@ class InputUnderstanding:
 
     def _resolve_and_finish(self, intent, decision, analysis, masked, semantics_text, message, request_id, *,
                             base, reuse, mode, pending_disposition, reason, forced=None, carried=(),
-                            raw_decision=None):
+                            raw_decision=None, inherited_semantics=None):
         resolution: Resolution = resolve(self.index, intent, analysis, base=base, reuse=reuse, forced=forced)
         entities, issues = resolution.entities, list(resolution.issues)
         for u in carried:  # unanswered pending ambiguity stays an ambiguity, not "missing"
@@ -388,7 +398,7 @@ class InputUnderstanding:
                 issues = [i for i in issues if not (i.code == "missing_entity" and i.field in u.slots)]
                 code = "ambiguous_slot" if u.slots == ("driver_a", "driver_b") else "ambiguous_identity"
                 issues.append(Issue(code, u.slots[0], "pending choice not answered"))
-        semantics = requested_semantics(intent, semantics_text)
+        semantics = inherited_semantics or requested_semantics(intent, semantics_text)
         common = dict(decision=raw_decision or decision, effective_intent=intent, entities=entities,
                       masked_text=masked, context_mode=mode, semantics=semantics,
                       slot_provenance=resolution.slot_provenance, scope_note=resolution.scope_note,

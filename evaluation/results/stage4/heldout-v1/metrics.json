@@ -1,0 +1,539 @@
+{
+  "metric_definitions": "Intent dataset validation, calibration, metrics, comparison and provenance.\n\nMetric definitions (predeclared; also written into every result file):\n\n* ``accuracy`` = items whose classifier output is ``decided`` with the gold\n  label / all items. Clarifications (abstentions) and component errors count as\n  incorrect; nothing is excluded from the denominator.\n* Confusion matrix: one row per gold label (10), columns = 10 labels +\n  ``clarification``. Component errors are reported separately and are not in\n  the matrix, so row totals = gold count - component errors for that row.\n* ``clarification_rate`` = clarifications / all items.\n* ``unsupported_acceptances`` = gold ``out_of_scope`` items decided as any other\n  label (accepted into a graph or prediction route).\n* ``unnecessary_clarifications`` = clarifications on items with a definite gold\n  label (every held-out item has one).\n* ``wrong_acceptances`` = decided items whose label differs from gold.\n\nDevelopment calibration objective (predeclared before measuring): maximize\ndevelopment decision accuracy, where a gold ``clarification`` diagnostic is\ncorrect iff the classifier abstains. Ties -> fewer wrong acceptances -> fewer\nunnecessary clarifications -> smaller min_similarity -> smaller min_margin.\n\nDeployment rule (plan section 5): higher held-out accuracy; ties -> fewer\nunsupported acceptances -> fewer unnecessary clarifications -> rules (simpler).\n",
+  "results": {
+    "rules": {
+      "n": 60,
+      "correct": 51,
+      "accuracy": 0.85,
+      "clarifications": 6,
+      "clarification_rate": 0.1,
+      "component_errors": 0,
+      "unsupported_acceptances": 0,
+      "out_of_scope_items": 6,
+      "unnecessary_clarifications": 6,
+      "wrong_acceptances": 3,
+      "confusion_matrix": {
+        "rows": [
+          "driver_season_summary",
+          "driver_podiums",
+          "constructor_season_points",
+          "teammate_head_to_head",
+          "race_podium",
+          "grid_finish_gains",
+          "fastest_pit_stops",
+          "season_drivers",
+          "out_of_scope",
+          "podium_prediction"
+        ],
+        "columns": [
+          "driver_season_summary",
+          "driver_podiums",
+          "constructor_season_points",
+          "teammate_head_to_head",
+          "race_podium",
+          "grid_finish_gains",
+          "fastest_pit_stops",
+          "season_drivers",
+          "out_of_scope",
+          "podium_prediction",
+          "clarification"
+        ],
+        "counts": {
+          "driver_season_summary": {
+            "driver_season_summary": 6,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "driver_podiums": {
+            "driver_season_summary": 0,
+            "driver_podiums": 6,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "constructor_season_points": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 6,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "teammate_head_to_head": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 3,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 2,
+            "podium_prediction": 0,
+            "clarification": 1
+          },
+          "race_podium": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 5,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 1
+          },
+          "grid_finish_gains": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 1,
+            "race_podium": 0,
+            "grid_finish_gains": 3,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 2
+          },
+          "fastest_pit_stops": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 6,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "season_drivers": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 4,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 2
+          },
+          "out_of_scope": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 6,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "podium_prediction": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 6,
+            "clarification": 0
+          }
+        },
+        "row_totals": {
+          "driver_season_summary": 6,
+          "driver_podiums": 6,
+          "constructor_season_points": 6,
+          "teammate_head_to_head": 6,
+          "race_podium": 6,
+          "grid_finish_gains": 6,
+          "fastest_pit_stops": 6,
+          "season_drivers": 6,
+          "out_of_scope": 6,
+          "podium_prediction": 6
+        }
+      },
+      "gold_labels_present": [
+        "driver_season_summary",
+        "driver_podiums",
+        "constructor_season_points",
+        "teammate_head_to_head",
+        "race_podium",
+        "grid_finish_gains",
+        "fastest_pit_stops",
+        "season_drivers",
+        "out_of_scope",
+        "podium_prediction"
+      ],
+      "per_label": {
+        "driver_season_summary": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "driver_podiums": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "constructor_season_points": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "teammate_head_to_head": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.75,
+          "recall": 0.5
+        },
+        "race_podium": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "grid_finish_gains": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "fastest_pit_stops": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "season_drivers": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        },
+        "out_of_scope": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0
+        },
+        "podium_prediction": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    "embeddings": {
+      "n": 60,
+      "correct": 55,
+      "accuracy": 0.9166666666666666,
+      "clarifications": 3,
+      "clarification_rate": 0.05,
+      "component_errors": 0,
+      "unsupported_acceptances": 0,
+      "out_of_scope_items": 6,
+      "unnecessary_clarifications": 3,
+      "wrong_acceptances": 2,
+      "confusion_matrix": {
+        "rows": [
+          "driver_season_summary",
+          "driver_podiums",
+          "constructor_season_points",
+          "teammate_head_to_head",
+          "race_podium",
+          "grid_finish_gains",
+          "fastest_pit_stops",
+          "season_drivers",
+          "out_of_scope",
+          "podium_prediction"
+        ],
+        "columns": [
+          "driver_season_summary",
+          "driver_podiums",
+          "constructor_season_points",
+          "teammate_head_to_head",
+          "race_podium",
+          "grid_finish_gains",
+          "fastest_pit_stops",
+          "season_drivers",
+          "out_of_scope",
+          "podium_prediction",
+          "clarification"
+        ],
+        "counts": {
+          "driver_season_summary": {
+            "driver_season_summary": 6,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "driver_podiums": {
+            "driver_season_summary": 0,
+            "driver_podiums": 6,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "constructor_season_points": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 5,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 1
+          },
+          "teammate_head_to_head": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 4,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 2,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "race_podium": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 6,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "grid_finish_gains": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 5,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 1
+          },
+          "fastest_pit_stops": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 6,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "season_drivers": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 6,
+            "out_of_scope": 0,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "out_of_scope": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 6,
+            "podium_prediction": 0,
+            "clarification": 0
+          },
+          "podium_prediction": {
+            "driver_season_summary": 0,
+            "driver_podiums": 0,
+            "constructor_season_points": 0,
+            "teammate_head_to_head": 0,
+            "race_podium": 0,
+            "grid_finish_gains": 0,
+            "fastest_pit_stops": 0,
+            "season_drivers": 0,
+            "out_of_scope": 0,
+            "podium_prediction": 5,
+            "clarification": 1
+          }
+        },
+        "row_totals": {
+          "driver_season_summary": 6,
+          "driver_podiums": 6,
+          "constructor_season_points": 6,
+          "teammate_head_to_head": 6,
+          "race_podium": 6,
+          "grid_finish_gains": 6,
+          "fastest_pit_stops": 6,
+          "season_drivers": 6,
+          "out_of_scope": 6,
+          "podium_prediction": 6
+        }
+      },
+      "gold_labels_present": [
+        "driver_season_summary",
+        "driver_podiums",
+        "constructor_season_points",
+        "teammate_head_to_head",
+        "race_podium",
+        "grid_finish_gains",
+        "fastest_pit_stops",
+        "season_drivers",
+        "out_of_scope",
+        "podium_prediction"
+      ],
+      "per_label": {
+        "driver_season_summary": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "driver_podiums": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "constructor_season_points": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "teammate_head_to_head": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        },
+        "race_podium": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "grid_finish_gains": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "fastest_pit_stops": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "season_drivers": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "out_of_scope": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0
+        },
+        "podium_prediction": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        }
+      }
+    }
+  }
+}

@@ -1,12 +1,43 @@
 # Milestone 3 implementation plan
 
-**Stage 3 (graph retrieval) is complete**, including 44 QA cases and query-generated gold snapshots. Next is Stage 4 (input understanding). See [Stage 3 evidence](docs/stage3.md).
+**Stages 1–4 are complete.** Stage 4 selected MiniLM embeddings (55/60 held-out correct, 91.67%; similarity 0.70, margin 0.01). Next is Stage 5 (grounded generation). See [Stage 4 evidence and limitations](docs/stage4.md).
 
-Implementation progress, 6 December 2026: **Stages 1 (contracts and setup), 2 (reusable M1 inference), and 3 (graph retrieval) are complete.** See [Stage 1](docs/stage1.md), [Stage 2](docs/stage2.md), and [Stage 3](docs/stage3.md). Stage 4 (input understanding) is next; later-stage acceptance tests remain outstanding.
+Implementation progress, 6 December 2026: **Stages 1 (contracts and setup), 2 (reusable M1 inference), 3 (graph retrieval), and 4 (input understanding) are complete.** See [Stage 1](docs/stage1.md), [Stage 2](docs/stage2.md), [Stage 3](docs/stage3.md), and [Stage 4](docs/stage4.md). Stages 5–8 and application-level acceptance tests remain outstanding. The first-run classifier errors are preserved and documented; no accuracy target or perfect-coverage claim is implied.
 
 Planning baseline: finalized 2 December 2026 after reading all three milestone descriptions, inspecting the notebook and saved models, checking the live graph, and confirming the product choices with the user.
 
 ## 1. Objective and confirmed decisions
+
+### Open follow-up: S4-01 — capability guard and evaluation generalization
+
+Status: **open; deferred at the user's request on 6 December 2026**. Address during
+Stage 7 improvement work, before final quality claims. Stage 4 deliverables are
+complete, but this defect and evaluation limitation remain unresolved.
+
+- [ ] Narrow the shared betting pattern in `classification/capabilities.py` so
+  ordinary words such as "better" and "between" do not trigger refusal. The
+  frozen comparison falsely refused two supported teammate questions in both
+  classifiers (`ho-h2h-1`, `ho-h2h-6`).
+- [ ] Add regression coverage for supported teammate wording and genuine betting
+  requests; verify both classifiers use the corrected guard consistently.
+- [ ] Strengthen evaluation with fresh, independently authored/reviewed questions
+  and varied phrasing. Review overlap after entity/year masking as well as exact
+  text overlap: some v1 questions become equivalent after masking, limiting
+  claims about unfamiliar paraphrases.
+- [ ] Preserve all v1 inputs, configuration and first-run results. Version the
+  corrected implementation/configuration and evaluation artifacts. Treat v1 as
+  regression evidence after its errors inform fixes; use a fresh held-out set
+  for a new unbiased accuracy claim and report both versions honestly.
+
+Acceptance: the false refusals are covered by passing regression tests, genuine
+unsupported betting requests remain refused, and a versioned comparison records
+accuracy, false refusals, unsupported acceptances, clarifications and dataset
+limitations. No assignment accuracy threshold is specified; this does not imply
+the current defect is acceptable or that 91.67% predicts real-world accuracy.
+
+Evidence: [Stage 4 results and limitations](docs/stage4.md),
+`evaluation/results/stage4/heldout-v1/`, and
+`evaluation/results/stage4/overlap-review.json`.
 
 Build a Formula 1 Graph-RAG assistant with two Streamlit views: grounded question answering and podium prediction with live explanations. Deliver the application, evaluation scripts and datasets, report, and run instructions by the assignment deadline of **10 December 2026, 23:59**.
 

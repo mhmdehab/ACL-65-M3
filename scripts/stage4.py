@@ -51,6 +51,10 @@ HF_CACHE = ROOT / ".cache/huggingface/hub"
 PROTO_CACHE = ROOT / ".cache/stage4"
 
 FROZEN_FILES = [
+    "src/f1_assistant/contracts.py", "src/f1_assistant/retrieval/templates.py",
+    "src/f1_assistant/evaluation/entity_suite.py", "src/f1_assistant/evaluation/qa_gold.py",
+    "evaluation/datasets/entity-component-v1.json",
+    "src/f1_assistant/classification/deployment.py",
     "src/f1_assistant/classification/capabilities.py", "src/f1_assistant/classification/rules.py",
     "src/f1_assistant/classification/embeddings.py", "src/f1_assistant/classification/understanding.py",
     "src/f1_assistant/entities/normalization.py", "src/f1_assistant/entities/index.py",
@@ -136,6 +140,8 @@ def cmd_catalog(args):
                           "live_content_sha256": catalog.provenance.content_sha256,
                           "csv_content_sha256": csv_catalog.provenance.content_sha256,
                           "live_equals_csv_snapshot": same}, indent=2))
+        if not same:
+            raise SystemExit("Live graph catalog differs from the offline evaluation snapshot")
     print(json.dumps({"source": catalog.provenance.source, "counts": dict(catalog.provenance.counts),
                       "content_sha256": catalog.provenance.content_sha256,
                       "seasons": [catalog.seasons[0], catalog.seasons[-1]]}, indent=2))
@@ -187,7 +193,7 @@ def cmd_rules_dev(args):
 
 
 def cmd_calibrate(args):
-    out = Path(args.output)
+    out = Path(args.output).resolve()
     ensure_new_dir(out)
     if CLASSIFIER_CONFIG.exists():
         raise SystemExit("config/intent-classifier.json already exists; thresholds are frozen. Use a new version.")
@@ -205,7 +211,7 @@ def cmd_calibrate(args):
         verdict = capability_guard(m)
         reason = None if verdict.reason is None else f"{verdict.reason}:{','.join(verdict.categories)}"
         scored.append({"id": item["id"], "text": item["text"], "masked_text": m, "gold": item["gold"],
-                       "scores": {str(k): round(v, 6) for k, v in s.items()},
+                       "scores": {str(k): v for k, v in s.items()},
                        "guard_status": verdict.status, "guard_reason": reason})
     sims, margins = ev.threshold_grid()
     best, rows = ev.search_thresholds(scored, decide, sims, margins)
@@ -224,7 +230,7 @@ def cmd_calibrate(args):
         "grid": {"min_similarity": [sims[0], sims[-1], 0.01], "min_margin": [margins[0], margins[-1], 0.005]},
         "selected": best, "equality_semantics": "decided iff top >= min_similarity and margin >= min_margin",
         "prototype_cache_key": clf.cache_key, "prototype_cache_hit": clf.cache_hit,
-        "encode_seconds_including_model_load": round(time.perf_counter() - started, 3),
+        "calibration_wall_seconds_including_model_load_and_search": round(time.perf_counter() - started, 3),
         "environment": ev.environment_record(), "catalog": index.catalog.provenance.content_sha256,
     }
     ev.write_new_json(out / "calibration.json", calibration)
@@ -264,7 +270,7 @@ def _verify_frozen(config):
 
 
 def cmd_evaluate(args):
-    out = Path(args.output)
+    out = Path(args.output).resolve()
     ensure_new_dir(out)
     config = load_json(CLASSIFIER_CONFIG)
     _verify_frozen(config)
@@ -335,6 +341,8 @@ def cmd_entity_suite(args):
     for case in report["cases"]:
         if not case["passed"]:
             print("FAIL", case["id"], case["mismatch"])
+    if report["failed"]:
+        raise SystemExit(1)
 
 
 def main():

@@ -1,6 +1,6 @@
 # Formula 1 Graph-RAG assistant
 
-**Stage 3 (graph retrieval) is complete**, including 44 QA cases and query-generated gold snapshots. Next is Stage 4 (input understanding). See [Stage 3 evidence](docs/stage3.md).
+**Stages 1–4 are complete.** Stage 4 selects MiniLM embeddings: 55/60 held-out correct (91.67%), similarity threshold 0.70 and margin 0.01. Next is Stage 5 (grounded generation). See [Stage 4 results, limitations and commands](docs/stage4.md).
 
 Milestone 3 combines grounded graph question answering with podium prediction and live SHAP explanations. [plan.md](plan.md) defines the requirements and implementation sequence.
 
@@ -10,7 +10,7 @@ Milestone 3 combines grounded graph question answering with podium prediction an
 
 **Stage 2 (reusable M1 inference) is complete.** M1 feature construction is extracted into `preprocessing/`, and the three saved pipelines plus their M1 SHAP setups are in `prediction/`. Reconstructed test probabilities match the saved M1 predictions exactly, with no fitting. See [Stage 2 documentation and evidence](docs/stage2.md).
 
-Graph retrieval and pre-race supporting-fact helpers are implemented. Classification, LLM generation, and the Streamlit application remain later-stage work; there is no runnable application yet. Next is Stage 4: entity catalogs/aliases, rules and embedding classifiers, and measured classifier evaluation.
+Graph retrieval, pre-race supporting facts, entity resolution, clarification/context helpers and both classifiers are implemented. The live catalog matches the evaluation snapshot. LLM generation and the Streamlit application remain outstanding; there is no runnable application yet. Stage 4 comparison and reproducible verification are documented in [docs/stage4.md](docs/stage4.md).
 
 ## Repository structure
 

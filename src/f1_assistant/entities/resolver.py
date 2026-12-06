@@ -234,6 +234,8 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
 
     # 5. Required-slot check.
     for slot in required:
+        if slot == "race" and s.race_awaiting_year:
+            continue
         if slot == "season":
             if _scope_season(s.scope) is None and not any(i.field == "season" for i in s.issues):
                 s.issue("missing_scope", "season")

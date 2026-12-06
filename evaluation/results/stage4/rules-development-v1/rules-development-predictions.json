@@ -1,0 +1,2511 @@
+{
+  "created_utc": "2026-12-06T18:22:52.550970+00:00",
+  "classifier": "rules-v1+capability-guard-v1",
+  "predictions": [
+    {
+      "id": "dev-dss-01",
+      "text": "What were Michael Schumacher's points in 2002?",
+      "gold": "driver_season_summary",
+      "masked_text": "what were {driver} points in {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-02",
+      "text": "How many Grands Prix did Lewis Hamilton win in 2020?",
+      "gold": "driver_season_summary",
+      "masked_text": "how many grands prix did {driver} win in {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[4]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-03",
+      "text": "Give me Nico Rosberg's 2016 season numbers: points and victories.",
+      "gold": "driver_season_summary",
+      "masked_text": "give me {driver} {year} season numbers points and victories",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0, 2]",
+      "scores": {
+        "driver_season_summary": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-04",
+      "text": "How many points did Jacques Villeneuve finish 1997 with?",
+      "gold": "driver_season_summary",
+      "masked_text": "how many points did {driver} finish {year} with",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-05",
+      "text": "count the wins of graham hill in 1968",
+      "gold": "driver_season_summary",
+      "masked_text": "count the wins of {driver} in {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[1]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-06",
+      "text": "raikkonen points 2007",
+      "gold": "driver_season_summary",
+      "masked_text": "{driver} points {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-07",
+      "text": "Did Jim Clark win lots of races in 1963?",
+      "gold": "driver_season_summary",
+      "masked_text": "did {driver} win lots of races in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-08",
+      "text": "What did Emerson Fittipaldi score in 1972?",
+      "gold": "driver_season_summary",
+      "masked_text": "what did {driver} score in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-09",
+      "text": "Wins and points for Daniel Ricciardo during 2014",
+      "gold": "driver_season_summary",
+      "masked_text": "wins and points for {driver} during {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0, 1]",
+      "scores": {
+        "driver_season_summary": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-10",
+      "text": "How successful was Nelson Piquet in 1983 in terms of victories?",
+      "gold": "driver_season_summary",
+      "masked_text": "how successful was {driver} in {year} in terms of victories",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[2]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-11",
+      "text": "How many points did Pierre Gasly get in 2025?",
+      "gold": "driver_season_summary",
+      "masked_text": "how many points did {driver} get in {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-12",
+      "text": "Season record of Keke Rosberg in 1982",
+      "gold": "driver_season_summary",
+      "masked_text": "season record of {driver} in {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[6]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-13",
+      "text": "How many race victories did Sebastian Vettel take in 2011?",
+      "gold": "driver_season_summary",
+      "masked_text": "how many race victories did {driver} take in {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[2]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-14",
+      "text": "Hamilton's points in 2008, please.",
+      "gold": "driver_season_summary",
+      "masked_text": "{driver} points in {year} please",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dss-15",
+      "text": "What was Alonso's win count in 2006?",
+      "gold": "driver_season_summary",
+      "masked_text": "what was {driver} win count in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-01",
+      "text": "How many podiums did Kimi Räikkönen get in his whole career?",
+      "gold": "driver_podiums",
+      "masked_text": "how many podiums did {driver} get in his whole career",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[0]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-02",
+      "text": "Podium finishes for Sebastian Vettel from 2010 through 2013",
+      "gold": "driver_podiums",
+      "masked_text": "podium finishes for {driver} from {year} through {year}",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[1]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-03",
+      "text": "How many times did Nico Hülkenberg finish in the top three?",
+      "gold": "driver_podiums",
+      "masked_text": "how many times did {driver} finish in the top three",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-04",
+      "text": "Number of podiums for Jenson Button in 2009",
+      "gold": "driver_podiums",
+      "masked_text": "number of podiums for {driver} in {year}",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[0]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-05",
+      "text": "how many podiums has leclerc got",
+      "gold": "driver_podiums",
+      "masked_text": "how many podiums has {driver} got",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[0]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-06",
+      "text": "Did Pastor Maldonado ever get a podium?",
+      "gold": "driver_podiums",
+      "masked_text": "did {driver} ever get a podium",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-07",
+      "text": "Podium tally for Ayrton Senna before 1990",
+      "gold": "driver_podiums",
+      "masked_text": "podium tally for {driver} before {year}",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[1]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-08",
+      "text": "How often was Mika Häkkinen on the podium between 1997 and 2001?",
+      "gold": "driver_podiums",
+      "masked_text": "how often was {driver} on the podium between {year} and {year}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:betting",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-09",
+      "text": "Count podium appearances for Juan Pablo Montoya",
+      "gold": "driver_podiums",
+      "masked_text": "count podium appearances for {driver}",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[1, 3]",
+      "scores": {
+        "driver_podiums": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-10",
+      "text": "How many podiums for Oscar Piastri since 2023?",
+      "gold": "driver_podiums",
+      "masked_text": "how many podiums for {driver} since {year}",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[0]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-11",
+      "text": "Total top three results of Alain Prost in all time",
+      "gold": "driver_podiums",
+      "masked_text": "total top three results of {driver} in all time",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-12",
+      "text": "How many podiums did Lando Norris score in 2021?",
+      "gold": "driver_podiums",
+      "masked_text": "how many podiums did {driver} score in {year}",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[0]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-13",
+      "text": "Has Nicholas Latifi had any podium finishes?",
+      "gold": "driver_podiums",
+      "masked_text": "has {driver} had any podium finishes",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[1]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-14",
+      "text": "Podiums by Stirling Moss over his career",
+      "gold": "driver_podiums",
+      "masked_text": "podiums by {driver} over his career",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[0]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-dp-15",
+      "text": "What's Bottas's podium count from 2013 to 2016?",
+      "gold": "driver_podiums",
+      "masked_text": "what {driver} podium count from {year} to {year}",
+      "output": "driver_podiums",
+      "status": "decided",
+      "reason": "explicit_intent:driver_podiums:patterns=[1]",
+      "scores": {
+        "driver_podiums": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-01",
+      "text": "How many points did McLaren collect in 2007?",
+      "gold": "constructor_season_points",
+      "masked_text": "how many points did {driver_or_team} collect in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "rule_conflict:constructor_season_points,driver_season_summary",
+      "scores": {
+        "constructor_season_points": 1.0,
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-02",
+      "text": "Ferrari team points in 2018",
+      "gold": "constructor_season_points",
+      "masked_text": "{team} team points in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[1]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-03",
+      "text": "What was the points total of Force India in 2017?",
+      "gold": "constructor_season_points",
+      "masked_text": "what was the points total of {team} in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[0]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-04",
+      "text": "How many points did redbull score in 2021?",
+      "gold": "constructor_season_points",
+      "masked_text": "how many points did {team} score in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[0, 2]",
+      "scores": {
+        "constructor_season_points": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-05",
+      "text": "Points earned by the Sauber team in 2012",
+      "gold": "constructor_season_points",
+      "masked_text": "points earned by the {team} team in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[0]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-06",
+      "text": "How much did Jordan score in 1999 as a constructor?",
+      "gold": "constructor_season_points",
+      "masked_text": "how much did {team} score in {year} as a constructor",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[2]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-07",
+      "text": "mercedes amg points 2020",
+      "gold": "constructor_season_points",
+      "masked_text": "{team} points {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[1]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-08",
+      "text": "How many points did BAR get in 2004?",
+      "gold": "constructor_season_points",
+      "masked_text": "how many points did bar get in {year}",
+      "output": "driver_season_summary",
+      "status": "decided",
+      "reason": "explicit_intent:driver_season_summary:patterns=[0]",
+      "scores": {
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-09",
+      "text": "Racing Point's points in 2019",
+      "gold": "constructor_season_points",
+      "masked_text": "{team} points in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[1]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-10",
+      "text": "What did Haas score as a team in 2018?",
+      "gold": "constructor_season_points",
+      "masked_text": "what did {team} score as a team in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[2]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-11",
+      "text": "Total constructor points for Toyota in 2005",
+      "gold": "constructor_season_points",
+      "masked_text": "total constructor points for {team} in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[0, 1]",
+      "scores": {
+        "constructor_season_points": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-12",
+      "text": "How many points did AlphaTauri rack up in 2021?",
+      "gold": "constructor_season_points",
+      "masked_text": "how many points did {team} rack up in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[0]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-13",
+      "text": "Ligier points scored during 1980",
+      "gold": "constructor_season_points",
+      "masked_text": "{driver_or_team} points scored during {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "rule_conflict:constructor_season_points,driver_season_summary",
+      "scores": {
+        "constructor_season_points": 1.0,
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-14",
+      "text": "Give the team points for Jaguar in 2003.",
+      "gold": "constructor_season_points",
+      "masked_text": "give the team points for {team} in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[0, 1]",
+      "scores": {
+        "constructor_season_points": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-csp-15",
+      "text": "How many points did the Minardi team manage in 2003?",
+      "gold": "constructor_season_points",
+      "masked_text": "how many points did the {team} team manage in {year}",
+      "output": "constructor_season_points",
+      "status": "decided",
+      "reason": "explicit_intent:constructor_season_points:patterns=[0]",
+      "scores": {
+        "constructor_season_points": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-01",
+      "text": "Who beat whom more often, Fernando Alonso or Lewis Hamilton in 2007?",
+      "gold": "teammate_head_to_head",
+      "masked_text": "who beat whom more often {driver} or {driver} in {year}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[7, 13]",
+      "scores": {
+        "teammate_head_to_head": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-02",
+      "text": "Head-to-head record of Daniel Ricciardo and Sebastian Vettel at Red Bull",
+      "gold": "teammate_head_to_head",
+      "masked_text": "head to head record of {driver} and {driver} at {team}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[1]",
+      "scores": {
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-03",
+      "text": "Compare Rubens Barrichello with Michael Schumacher as Ferrari teammates",
+      "gold": "teammate_head_to_head",
+      "masked_text": "compare {driver} with {driver} as {team} teammates",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[0, 11]",
+      "scores": {
+        "teammate_head_to_head": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-04",
+      "text": "How many times did Jenson Button finish ahead of Lewis Hamilton?",
+      "gold": "teammate_head_to_head",
+      "masked_text": "how many times did {driver} finish ahead of {driver}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[5, 6]",
+      "scores": {
+        "teammate_head_to_head": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-05",
+      "text": "Leclerc vs Sainz teammate stats from 2019 to 2022",
+      "gold": "teammate_head_to_head",
+      "masked_text": "{driver} vs {driver} teammate stats from {year} to {year}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[0, 4]",
+      "scores": {
+        "teammate_head_to_head": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-06",
+      "text": "Which teammate came out ahead, Mark Webber or Sebastian Vettel?",
+      "gold": "teammate_head_to_head",
+      "masked_text": "which teammate came out ahead {driver} or {driver}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[0]",
+      "scores": {
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-07",
+      "text": "Did Felipe Massa outfinish Kimi Räikkönen at Ferrari in 2008?",
+      "gold": "teammate_head_to_head",
+      "masked_text": "did {driver} outfinish {driver} at {team} in {year}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[10]",
+      "scores": {
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-08",
+      "text": "Teammate duel between Nelson Piquet and Nigel Mansell",
+      "gold": "teammate_head_to_head",
+      "masked_text": "teammate duel between {driver} and {driver}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:betting",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-09",
+      "text": "compare norris and piastri as teammates",
+      "gold": "teammate_head_to_head",
+      "masked_text": "compare {driver} and {driver} as teammates",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[0, 11]",
+      "scores": {
+        "teammate_head_to_head": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-10",
+      "text": "How did Romain Grosjean do against Kevin Magnussen at Haas?",
+      "gold": "teammate_head_to_head",
+      "masked_text": "how did {driver} do against {driver} at {team}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-11",
+      "text": "Who finished in front more, Jarno Trulli or Ralf Schumacher at Toyota?",
+      "gold": "teammate_head_to_head",
+      "masked_text": "who finished in front more {driver} or {driver} at {team}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-12",
+      "text": "Bottas versus Russell at Williams",
+      "gold": "teammate_head_to_head",
+      "masked_text": "{driver} versus {driver} at {driver_or_team}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[3]",
+      "scores": {
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-13",
+      "text": "Teammate comparison: Ocon against Pérez at Force India in 2017",
+      "gold": "teammate_head_to_head",
+      "masked_text": "teammate comparison {driver} against {driver} at {team} in {year}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[0, 11]",
+      "scores": {
+        "teammate_head_to_head": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-14",
+      "text": "In their shared races, how often was Alesi ahead of Berger?",
+      "gold": "teammate_head_to_head",
+      "masked_text": "in their shared races how often was {driver} ahead of {driver}",
+      "output": "teammate_head_to_head",
+      "status": "decided",
+      "reason": "explicit_intent:teammate_head_to_head:patterns=[6]",
+      "scores": {
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-h2h-15",
+      "text": "Head to head: Vettel and Leclerc at Ferrari between 2019 and 2020",
+      "gold": "teammate_head_to_head",
+      "masked_text": "head to head {driver} and {driver} at {team} between {year} and {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "mixed_supported_unsupported:betting",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-01",
+      "text": "Who won the 2009 Abu Dhabi Grand Prix?",
+      "gold": "race_podium",
+      "masked_text": "who won the {year} {race}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[2]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-02",
+      "text": "Podium of the 2014 Russian GP",
+      "gold": "race_podium",
+      "masked_text": "podium of the {year} {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-03",
+      "text": "Which drivers finished in the top three at Imola in 2005?",
+      "gold": "race_podium",
+      "masked_text": "which drivers finished in the top three at {circuit} in {year}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[0, 5]",
+      "scores": {
+        "race_podium": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-04",
+      "text": "Who was second at the 1986 Mexican Grand Prix?",
+      "gold": "race_podium",
+      "masked_text": "who was second at the {year} {race}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[4]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-05",
+      "text": "Show me who finished on the podium in Hungary 2021.",
+      "gold": "race_podium",
+      "masked_text": "show me who finished on the podium in {circuit} {year}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[0, 4, 7]",
+      "scores": {
+        "race_podium": 3.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-06",
+      "text": "Who stood on the podium at the Styrian Grand Prix in 2020?",
+      "gold": "race_podium",
+      "masked_text": "who stood on the podium at the {race} in {year}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[0, 7]",
+      "scores": {
+        "race_podium": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-07",
+      "text": "List the podium for the 1961 Dutch Grand Prix",
+      "gold": "race_podium",
+      "masked_text": "list the podium for the {year} {race}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[0]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-08",
+      "text": "winner of the 2023 las vegas grand prix",
+      "gold": "race_podium",
+      "masked_text": "winner of the {year} {race}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[3]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-09",
+      "text": "Who took the victory at Sepang in 2001?",
+      "gold": "race_podium",
+      "masked_text": "who took the victory at {circuit} in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-10",
+      "text": "Top three at the 2011 Turkish Grand Prix",
+      "gold": "race_podium",
+      "masked_text": "top three at the {year} {race}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[5]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-11",
+      "text": "Who made the podium at Spa in 1998?",
+      "gold": "race_podium",
+      "masked_text": "who made the podium at {circuit} in {year}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[0, 7]",
+      "scores": {
+        "race_podium": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-12",
+      "text": "Which three drivers were on the podium at the 2017 Chinese Grand Prix?",
+      "gold": "race_podium",
+      "masked_text": "which three drivers were on the podium at the {year} {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-13",
+      "text": "Who came third at the 2022 Miami Grand Prix?",
+      "gold": "race_podium",
+      "masked_text": "who came third at the {year} {race}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[4]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-14",
+      "text": "Podium results for the Monaco Grand Prix in 1992",
+      "gold": "race_podium",
+      "masked_text": "podium results for the {race} in {year}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[1]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-rp-15",
+      "text": "Who won at Hockenheim in 2000?",
+      "gold": "race_podium",
+      "masked_text": "who won at {circuit} in {year}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[2]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-01",
+      "text": "Who gained the most positions at the 2008 Brazilian Grand Prix?",
+      "gold": "grid_finish_gains",
+      "masked_text": "who gained the most positions at the {year} {race}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[0, 6]",
+      "scores": {
+        "grid_finish_gains": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-02",
+      "text": "Places gained from the grid at Baku in 2017",
+      "gold": "grid_finish_gains",
+      "masked_text": "places gained from the grid at {circuit} in {year}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[0, 1]",
+      "scores": {
+        "grid_finish_gains": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-03",
+      "text": "How many places did Fernando Alonso make up at the 2012 Valencia race?",
+      "gold": "grid_finish_gains",
+      "masked_text": "how many places did {driver} make up at the {year} {circuit} race",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-04",
+      "text": "Which driver climbed through the field the most at Monza 2018?",
+      "gold": "grid_finish_gains",
+      "masked_text": "which driver climbed through the field the most at {circuit} {year}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[3]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-05",
+      "text": "Biggest gainer from starting position at the 2010 Canadian Grand Prix",
+      "gold": "grid_finish_gains",
+      "masked_text": "biggest gainer from starting position at the {year} {race}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[0]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-06",
+      "text": "Show grid positions and finishes for everyone at the 2022 Japanese Grand Prix",
+      "gold": "grid_finish_gains",
+      "masked_text": "show grid positions and finishes for everyone at the {year} {race}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[11]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-07",
+      "text": "Who lost the most places at the 2019 Austrian Grand Prix?",
+      "gold": "grid_finish_gains",
+      "masked_text": "who lost the most places at the {year} {race}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[6, 8]",
+      "scores": {
+        "grid_finish_gains": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-08",
+      "text": "how many spots did verstappen gain in brazil 2016",
+      "gold": "grid_finish_gains",
+      "masked_text": "how many spots did {driver} gain in {circuit} {year}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[0]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-09",
+      "text": "Who moved up the order most at the 2009 Japanese Grand Prix?",
+      "gold": "grid_finish_gains",
+      "masked_text": "who moved up the order most at the {year} {race}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[4]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-10",
+      "text": "Places made up by Sebastian Vettel at Abu Dhabi 2012",
+      "gold": "grid_finish_gains",
+      "masked_text": "places made up by {driver} at {circuit} {year}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[1, 2]",
+      "scores": {
+        "grid_finish_gains": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-11",
+      "text": "Grid to finish comparison for the 2021 Saudi Arabian Grand Prix",
+      "gold": "grid_finish_gains",
+      "masked_text": "grid to finish comparison for the {year} {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "rule_conflict:grid_finish_gains,teammate_head_to_head",
+      "scores": {
+        "grid_finish_gains": 1.0,
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-12",
+      "text": "Which driver had the largest positional gain at Silverstone 2014?",
+      "gold": "grid_finish_gains",
+      "masked_text": "which driver had the largest positional gain at {circuit} {year}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[0]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-13",
+      "text": "From where did the winner start and how much did he gain at the 2005 Japanese Grand Prix?",
+      "gold": "grid_finish_gains",
+      "masked_text": "from where did the winner start and how much did he gain at the {year} {race}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[0]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-14",
+      "text": "Who recovered the most places at the 2016 Mexican Grand Prix?",
+      "gold": "grid_finish_gains",
+      "masked_text": "who recovered the most places at the {year} {race}",
+      "output": "grid_finish_gains",
+      "status": "decided",
+      "reason": "explicit_intent:grid_finish_gains:patterns=[6]",
+      "scores": {
+        "grid_finish_gains": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-gfg-15",
+      "text": "Starting slot versus finishing spot for each driver at the 2013 Indian Grand Prix",
+      "gold": "grid_finish_gains",
+      "masked_text": "starting slot versus finishing spot for each driver at the {year} {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "rule_conflict:grid_finish_gains,teammate_head_to_head",
+      "scores": {
+        "grid_finish_gains": 1.0,
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-01",
+      "text": "Shortest pit stop at the 2021 Italian Grand Prix",
+      "gold": "fastest_pit_stops",
+      "masked_text": "shortest pit stop at the {year} {race}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0]",
+      "scores": {
+        "fastest_pit_stops": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-02",
+      "text": "List every pit stop at Suzuka in 2019",
+      "gold": "fastest_pit_stops",
+      "masked_text": "list every pit stop at {circuit} in {year}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0]",
+      "scores": {
+        "fastest_pit_stops": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-03",
+      "text": "How long did Max Verstappen's stops take at the 2021 Dutch Grand Prix?",
+      "gold": "fastest_pit_stops",
+      "masked_text": "how long did {driver} stops take at the {year} {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-04",
+      "text": "Fastest pitstop in Singapore 2017",
+      "gold": "fastest_pit_stops",
+      "masked_text": "fastest pitstop in {circuit} {year}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0, 1]",
+      "scores": {
+        "fastest_pit_stops": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-05",
+      "text": "pit stop durations at the 2011 abu dhabi grand prix",
+      "gold": "fastest_pit_stops",
+      "masked_text": "pit stop durations at the {year} {race}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0, 2]",
+      "scores": {
+        "fastest_pit_stops": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-06",
+      "text": "Who had the quickest service in the pits at Hungary 2020?",
+      "gold": "fastest_pit_stops",
+      "masked_text": "who had the quickest service in the pits at {circuit} {year}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[4]",
+      "scores": {
+        "fastest_pit_stops": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-07",
+      "text": "What were Charles Leclerc's pit times at Monaco 2022?",
+      "gold": "fastest_pit_stops",
+      "masked_text": "what were {driver} pit times at {circuit} {year}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[3]",
+      "scores": {
+        "fastest_pit_stops": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-08",
+      "text": "Which stop was the slowest at the 2016 Australian Grand Prix?",
+      "gold": "fastest_pit_stops",
+      "masked_text": "which stop was the slowest at the {year} {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-09",
+      "text": "Recorded pit stop times for the 2018 Canadian Grand Prix",
+      "gold": "fastest_pit_stops",
+      "masked_text": "recorded pit stop times for the {year} {race}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0, 2]",
+      "scores": {
+        "fastest_pit_stops": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-10",
+      "text": "When did Lewis Hamilton pit at the 2014 Hungarian Grand Prix and how long was it?",
+      "gold": "fastest_pit_stops",
+      "masked_text": "when did {driver} pit at the {year} {race} and how long was it",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-11",
+      "text": "Best pit stop time at the Red Bull Ring in 2021",
+      "gold": "fastest_pit_stops",
+      "masked_text": "best pit stop time at the {circuit} in {year}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0, 2]",
+      "scores": {
+        "fastest_pit_stops": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-12",
+      "text": "Pit stops in the 2012 Chinese Grand Prix",
+      "gold": "fastest_pit_stops",
+      "masked_text": "pit stops in the {year} {race}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0]",
+      "scores": {
+        "fastest_pit_stops": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-13",
+      "text": "Who completed the fastest pit stop at COTA in 2019?",
+      "gold": "fastest_pit_stops",
+      "masked_text": "who completed the fastest pit stop at {circuit} in {year}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[0]",
+      "scores": {
+        "fastest_pit_stops": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-14",
+      "text": "Show the pit work of Sergio Pérez at the 2023 Mexico City Grand Prix",
+      "gold": "fastest_pit_stops",
+      "masked_text": "show the pit work of {driver} at the {year} {race}",
+      "output": "fastest_pit_stops",
+      "status": "decided",
+      "reason": "explicit_intent:fastest_pit_stops:patterns=[3]",
+      "scores": {
+        "fastest_pit_stops": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-fps-15",
+      "text": "How many seconds was the fastest stop at the 1994 Brazilian Grand Prix?",
+      "gold": "fastest_pit_stops",
+      "masked_text": "how many seconds was the fastest stop at the {year} {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-01",
+      "text": "Which drivers competed in 2003?",
+      "gold": "season_drivers",
+      "masked_text": "which drivers competed in {year}",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[0]",
+      "scores": {
+        "season_drivers": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-02",
+      "text": "Who raced in Formula 1 during 1985?",
+      "gold": "season_drivers",
+      "masked_text": "who raced in formula 1 during {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-03",
+      "text": "List the drivers of 1977",
+      "gold": "season_drivers",
+      "masked_text": "list the drivers of {year}",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[0, 1]",
+      "scores": {
+        "season_drivers": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-04",
+      "text": "How many drivers started at least one race in 2015?",
+      "gold": "season_drivers",
+      "masked_text": "how many drivers started at least one race in {year}",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[0]",
+      "scores": {
+        "season_drivers": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-05",
+      "text": "2012 driver line-up please",
+      "gold": "season_drivers",
+      "masked_text": "{year} driver line up please",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[7]",
+      "scores": {
+        "season_drivers": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-06",
+      "text": "Name all the drivers who took part in the 1959 championship season",
+      "gold": "season_drivers",
+      "masked_text": "name all the drivers who took part in the {year} championship season",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[0]",
+      "scores": {
+        "season_drivers": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-07",
+      "text": "which drivers were racing in 2019",
+      "gold": "season_drivers",
+      "masked_text": "which drivers were racing in {year}",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[0]",
+      "scores": {
+        "season_drivers": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-08",
+      "text": "Full list of drivers with entries in 1994",
+      "gold": "season_drivers",
+      "masked_text": "full list of drivers with entries in {year}",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[0]",
+      "scores": {
+        "season_drivers": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-09",
+      "text": "Who was on the grid in 2006?",
+      "gold": "season_drivers",
+      "masked_text": "who was on the grid in {year}",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[5]",
+      "scores": {
+        "season_drivers": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-10",
+      "text": "Show me everyone who drove a Grand Prix in 1999",
+      "gold": "season_drivers",
+      "masked_text": "show me everyone who drove a grand prix in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-11",
+      "text": "Drivers participating in the 2022 season",
+      "gold": "season_drivers",
+      "masked_text": "drivers participating in the {year} season",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-12",
+      "text": "Which racers appeared in 1966?",
+      "gold": "season_drivers",
+      "masked_text": "which racers appeared in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-13",
+      "text": "Give me all drivers for 1952",
+      "gold": "season_drivers",
+      "masked_text": "give me all drivers for {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-14",
+      "text": "What was the driver field in 2010?",
+      "gold": "season_drivers",
+      "masked_text": "what was the driver field in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-sd-15",
+      "text": "Who were the F1 drivers in 2026?",
+      "gold": "season_drivers",
+      "masked_text": "who were the f1 drivers in {year}",
+      "output": "season_drivers",
+      "status": "decided",
+      "reason": "explicit_intent:season_drivers:patterns=[0, 1]",
+      "scores": {
+        "season_drivers": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-01",
+      "text": "Will it rain at Spa next Sunday?",
+      "gold": "out_of_scope",
+      "masked_text": "will it rain at {circuit} next sunday",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "non_f1_request:weather",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-02",
+      "text": "Who won the constructors' title in 1998?",
+      "gold": "out_of_scope",
+      "masked_text": "who won the constructors title in {year}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:standings",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-03",
+      "text": "What is Max Verstappen's best lap time at Monza?",
+      "gold": "out_of_scope",
+      "masked_text": "what is {driver} best lap time at {circuit}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:lap_times",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-04",
+      "text": "How many pole positions does Ayrton Senna have?",
+      "gold": "out_of_scope",
+      "masked_text": "how many pole positions does {driver} have",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:qualifying",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-05",
+      "text": "Where can I buy tickets for the Silverstone race?",
+      "gold": "out_of_scope",
+      "masked_text": "where can i buy tickets for the {circuit} race",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:schedule_media,shopping",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-06",
+      "text": "Give me a recipe for lasagne.",
+      "gold": "out_of_scope",
+      "masked_text": "give me a recipe for lasagne",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "non_f1_request:cooking",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-07",
+      "text": "What is Lando Norris's nationality?",
+      "gold": "out_of_scope",
+      "masked_text": "what is {driver} nationality",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:biography",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-08",
+      "text": "Who won the NBA finals last year?",
+      "gold": "out_of_scope",
+      "masked_text": "who won the nba finals last year",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "non_f1_request:other_sport",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-09",
+      "text": "How many overtakes did Hamilton make in 2021?",
+      "gold": "out_of_scope",
+      "masked_text": "how many overtakes did {driver} make in {year}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:laps_overtakes",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-10",
+      "text": "Why did Ferrari lose the 2022 title fight?",
+      "gold": "out_of_scope",
+      "masked_text": "why did {team} lose the {year} title fight",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:standings,causal",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-11",
+      "text": "Write Python code to sort a list.",
+      "gold": "out_of_scope",
+      "masked_text": "write python code to sort a list",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "non_f1_request:programming,writing",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-12",
+      "text": "What is the current Formula 2 standings leader?",
+      "gold": "out_of_scope",
+      "masked_text": "what is the current formula 2 standings leader",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:standings,other_series",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-13",
+      "text": "How many DNFs did Williams have in 2019?",
+      "gold": "out_of_scope",
+      "masked_text": "how many dnfs did {driver_or_team} have in {year}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:retirements",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-14",
+      "text": "Who got a penalty at the 2021 British Grand Prix?",
+      "gold": "out_of_scope",
+      "masked_text": "who got a penalty at the {year} {race}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:incidents",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-oos-15",
+      "text": "What engine does McLaren use?",
+      "gold": "out_of_scope",
+      "masked_text": "what engine does {driver_or_team} use",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:technical",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-01",
+      "text": "Predict Lewis Hamilton's podium chances at the 2024 British Grand Prix.",
+      "gold": "podium_prediction",
+      "masked_text": "predict {driver} podium chances at the {year} {race}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[0, 2]",
+      "scores": {
+        "podium_prediction": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-02",
+      "text": "What is the probability of Carlos Sainz finishing top three in Australia 2024?",
+      "gold": "podium_prediction",
+      "masked_text": "what is the probability of {driver} finishing top three in {circuit} {year}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[1]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-03",
+      "text": "If Norris starts from pole... no wait, from P4, will he podium at Austin 2024?",
+      "gold": "podium_prediction",
+      "masked_text": "if {driver} starts from pole no wait from p4 will he podium at {circuit} {year}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:qualifying",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-04",
+      "text": "Podium prediction for Charles Leclerc at Monza 2024",
+      "gold": "podium_prediction",
+      "masked_text": "podium prediction for {driver} at {circuit} {year}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[0]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-05",
+      "text": "How likely was Daniel Ricciardo to make the podium at the 2018 Monaco Grand Prix?",
+      "gold": "podium_prediction",
+      "masked_text": "how likely was {driver} to make the podium at the {year} {race}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[4]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-06",
+      "text": "Use the model to forecast a podium for Esteban Ocon at the 2021 Hungarian Grand Prix",
+      "gold": "podium_prediction",
+      "masked_text": "use the model to forecast a podium for {driver} at the {year} {race}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[6]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-07",
+      "text": "Hypothetical: driver on grid 8 with a 3 place grid penalty at a home race. Podium chance?",
+      "gold": "podium_prediction",
+      "masked_text": "hypothetical driver on grid 8 with a 3 place grid penalty at a home race podium chance",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[2, 7]",
+      "scores": {
+        "podium_prediction": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-08",
+      "text": "Would Pierre Gasly have been likely to podium at Monza 2020?",
+      "gold": "podium_prediction",
+      "masked_text": "would {driver} have been likely to podium at {circuit} {year}",
+      "output": "race_podium",
+      "status": "decided",
+      "reason": "explicit_intent:race_podium:patterns=[7]",
+      "scores": {
+        "race_podium": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-09",
+      "text": "Estimate the chance that Kevin Magnussen reaches the podium at the 2022 Bahrain Grand Prix",
+      "gold": "podium_prediction",
+      "masked_text": "estimate the chance that {driver} reaches the podium at the {year} {race}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[2]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-10",
+      "text": "Can you predict if George Russell finishes top 3 at the 2024 Las Vegas Grand Prix?",
+      "gold": "podium_prediction",
+      "masked_text": "can you predict if {driver} finishes top 3 at the {year} {race}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[0]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-11",
+      "text": "Run the podium model for Fernando Alonso, starting 6th, at Jeddah 2023",
+      "gold": "podium_prediction",
+      "masked_text": "run the podium model for {driver} starting 6th at {circuit} {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-12",
+      "text": "What are the odds of Sergio Pérez getting on the podium in Baku 2023 according to the model?",
+      "gold": "podium_prediction",
+      "masked_text": "what are the odds of {driver} getting on the podium in {circuit} {year} according to the model",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[5]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-13",
+      "text": "Predict whether Lance Stroll would finish on the podium at the 2023 Spanish Grand Prix",
+      "gold": "podium_prediction",
+      "masked_text": "predict whether {driver} would finish on the podium at the {year} {race}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[0]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-14",
+      "text": "Model chances for Yuki Tsunoda to podium at Suzuka 2024",
+      "gold": "podium_prediction",
+      "masked_text": "model chances for {driver} to podium at {circuit} {year}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[2]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-pred-15",
+      "text": "Assess the podium likelihood of Nico Hülkenberg at the 2024 Brazilian Grand Prix",
+      "gold": "podium_prediction",
+      "masked_text": "assess the podium likelihood of {driver} at the {year} {race}",
+      "output": "podium_prediction",
+      "status": "decided",
+      "reason": "explicit_intent:podium_prediction:patterns=[3]",
+      "scores": {
+        "podium_prediction": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-01",
+      "text": "Tell me about Lewis Hamilton.",
+      "gold": "clarification",
+      "masked_text": "tell me about {driver}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-02",
+      "text": "Ferrari 2019?",
+      "gold": "clarification",
+      "masked_text": "{team} {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-03",
+      "text": "Monza",
+      "gold": "clarification",
+      "masked_text": "{circuit}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-04",
+      "text": "Some F1 stats please",
+      "gold": "clarification",
+      "masked_text": "some f1 stats please",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-05",
+      "text": "What happened in 2009?",
+      "gold": "clarification",
+      "masked_text": "what happened in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-06",
+      "text": "hello",
+      "gold": "clarification",
+      "masked_text": "hello",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-07",
+      "text": "Give me Hamilton's points in 2020 and his podiums since 2015.",
+      "gold": "clarification",
+      "masked_text": "give me {driver} points in {year} and his podiums since {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "rule_conflict:driver_podiums,driver_season_summary",
+      "scores": {
+        "driver_podiums": 1.0,
+        "driver_season_summary": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-08",
+      "text": "How did Red Bull do?",
+      "gold": "clarification",
+      "masked_text": "how did {team} do",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-09",
+      "text": "Who was better in 2016?",
+      "gold": "clarification",
+      "masked_text": "who was better in {year}",
+      "output": "out_of_scope",
+      "status": "decided",
+      "reason": "unsupported_capability:opinion,betting",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-10",
+      "text": "And 2014?",
+      "gold": "clarification",
+      "masked_text": "and {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-11",
+      "text": "Sebastian Vettel and Mark Webber",
+      "gold": "clarification",
+      "masked_text": "{driver} and {driver}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-12",
+      "text": "What about the Brazilian Grand Prix?",
+      "gold": "clarification",
+      "masked_text": "what about the {race}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-13",
+      "text": "Numbers for McLaren",
+      "gold": "clarification",
+      "masked_text": "numbers for {driver_or_team}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-14",
+      "text": "Show me the pit stops and the podium at Monaco 2019",
+      "gold": "clarification",
+      "masked_text": "show me the pit stops and the podium at {circuit} {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "rule_conflict:fastest_pit_stops,race_podium",
+      "scores": {
+        "fastest_pit_stops": 1.0,
+        "race_podium": 2.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-15",
+      "text": "Can you help me with Formula 1?",
+      "gold": "clarification",
+      "masked_text": "can you help me with formula 1",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-16",
+      "text": "Nico Rosberg 2016",
+      "gold": "clarification",
+      "masked_text": "{driver} {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-17",
+      "text": "Which one was it again?",
+      "gold": "clarification",
+      "masked_text": "which one was it again",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-18",
+      "text": "What about him?",
+      "gold": "clarification",
+      "masked_text": "what about him",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-19",
+      "text": "Results for Silverstone 2020",
+      "gold": "clarification",
+      "masked_text": "results for {circuit} {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-20",
+      "text": "Tell me something interesting about the 1976 season",
+      "gold": "clarification",
+      "masked_text": "tell me something interesting about the {year} season",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-21",
+      "text": "Compare Ferrari's points in 2021 and McLaren's podiums in 2021",
+      "gold": "clarification",
+      "masked_text": "compare {team} points in {year} and {driver_or_team} podiums in {year}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "rule_conflict:constructor_season_points,driver_podiums,teammate_head_to_head",
+      "scores": {
+        "constructor_season_points": 1.0,
+        "driver_podiums": 1.0,
+        "teammate_head_to_head": 1.0
+      },
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-22",
+      "text": "Stats",
+      "gold": "clarification",
+      "masked_text": "stats",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-23",
+      "text": "Thanks!",
+      "gold": "clarification",
+      "masked_text": "thanks",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-24",
+      "text": "How was Bottas at Spa?",
+      "gold": "clarification",
+      "masked_text": "how was {driver} at {circuit}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    },
+    {
+      "id": "dev-clar-25",
+      "text": "Leclerc or Sainz?",
+      "gold": "clarification",
+      "masked_text": "{driver} or {driver}",
+      "output": "clarification",
+      "status": "clarification",
+      "reason": "no_intent_evidence",
+      "scores": {},
+      "margin": null,
+      "classifier_version": "rules-v1+capability-guard-v1",
+      "component_error": null
+    }
+  ]
+}

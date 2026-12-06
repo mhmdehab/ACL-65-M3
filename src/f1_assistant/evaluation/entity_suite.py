@@ -8,6 +8,7 @@ pure input/output checks, not end-to-end QA or Streamlit session tests.
 from __future__ import annotations
 
 from dataclasses import replace
+from copy import deepcopy
 
 from f1_assistant.contracts import IntentDecision, IntentLabel as L, ResolvedEntities, TimeScope
 from f1_assistant.classification.capabilities import capability_guard
@@ -102,7 +103,7 @@ def run_entity_suite(suite: dict, index, _unused_classifier=None) -> dict:
                 continue
             pending = prior.clarification
         oracle.label = case.get("oracle")
-        snapshot = (context, pending)
+        snapshot = deepcopy((context, pending))
         result = engine.understand(case["message"], context=context, pending=pending)
         if (context, pending) != snapshot:
             raise AssertionError("Caller state was mutated")

@@ -1,0 +1,75 @@
+{
+  "selected": "embeddings",
+  "decided_by": "correct",
+  "ranking": [
+    {
+      "classifier": "embeddings",
+      "correct": 55,
+      "unsupported_acceptances": 0,
+      "unnecessary_clarifications": 3,
+      "accuracy": 0.9166666666666666
+    },
+    {
+      "classifier": "rules",
+      "correct": 51,
+      "unsupported_acceptances": 0,
+      "unnecessary_clarifications": 6,
+      "accuracy": 0.85
+    }
+  ],
+  "rule": "held-out accuracy; ties -> fewer unsupported acceptances -> fewer unnecessary clarifications -> simpler rules",
+  "provenance": {
+    "started_utc": "2026-12-06T18:29:22.647344+00:00",
+    "finished_utc": "2026-12-06T18:29:38.339105+00:00",
+    "dataset_id": "intent-heldout-v1",
+    "frozen_sha256": "cec9c7876f815aad82134554878ced33c17b92dfd1f905758d3ed681908bf309",
+    "artifact_sha256": {
+      "src/f1_assistant/contracts.py": "217912200a4b6672af73a4447916d44372b3477e5d17758ac9c0c56563794e70",
+      "src/f1_assistant/retrieval/templates.py": "777c71d1aad6d1928c21b5b79064a0d1a31d303e5e91f69b7e49d86ad1d72529",
+      "src/f1_assistant/evaluation/entity_suite.py": "d634fa1d4d6a2c774267f2ef3aab03e03f076ab208efe3a9f2c261efa9f39772",
+      "src/f1_assistant/evaluation/qa_gold.py": "16f7a95ed0205dbed10441d02c1e0c409e5dd10974e695fd8e3f1e743d22d2a9",
+      "evaluation/datasets/entity-component-v1.json": "4456d2db5fe95f6b4ee939a070ac19077042468f9a0c1a14eea6937550578ff7",
+      "src/f1_assistant/classification/deployment.py": "088d3ed4279d71d86c3195bc3beffda6ff6c22fd0b2096ba53288dc54803a050",
+      "src/f1_assistant/classification/capabilities.py": "ee6e1faefd0df825d80b26f630e000deff3d095380d254684a32cfbceed1abcf",
+      "src/f1_assistant/classification/rules.py": "afefcecd433378f6e800f0232b9cc518f322a5e015b08c016647e9eace0b2a98",
+      "src/f1_assistant/classification/embeddings.py": "2d5af9ca7329be8fa13507289a3ef6564fc01fe3d3873e5235bd93f9775219ee",
+      "src/f1_assistant/classification/understanding.py": "f3048670d74f47cf7052562d74b079cfa2a4ab14a1507f801742a4ec945961e4",
+      "src/f1_assistant/entities/normalization.py": "52f51c020088ffe424b3dbd037b79689b1416e033947e1f9ea6b2dbf4d9ab5c9",
+      "src/f1_assistant/entities/index.py": "6f7e7012d16d9a453aa9ffc531b453d95c56a76fabad42b75362429e84f832ac",
+      "src/f1_assistant/entities/analysis.py": "548042b044d26c173eec211f3183ed5ea08e5954d99448f07faf264f4c30d327",
+      "src/f1_assistant/entities/temporal.py": "d7d00580e15c352e608128b34a69161a3e7499c27041d23b9fd076009c6d34d4",
+      "src/f1_assistant/entities/catalog.py": "8b0e8d2fdf67557852de96e940adaae0783458fd3c7c8db1ea960d9767497998",
+      "src/f1_assistant/entities/resolver.py": "9067eaddc5dd1e749efa824d1dac8da6f8512f2a46ed31cf52f535b3ef4fbeb5",
+      "src/f1_assistant/entities/parameters.py": "2a695b6d5c022d4c35871344acd1a9297f3bd8ce2a2988c917e0f8a072794fc4",
+      "src/f1_assistant/evaluation/intent.py": "6403c7a700fc91983e6de6e1740851e31c3da65b074b64198f25a28d8a40f970",
+      "config/entity-aliases.json": "a5f7e91d1883b86ec796b98ba65844fc27d026731c8ddf8cf23c252289539731",
+      "config/intent-examples-v1.json": "6667b757fb375ea020564d829c99c891be0e44cf599bfbba0f29acc0921e3e98",
+      "config/embedding-model.json": "113b8992aa53a363db5febcfbee99cad9ac10c0b767a497136770419678a11ac",
+      "evaluation/datasets/intent-development-v1.json": "dc80c8c4c7412e40198440adae1d2386ed31d66a940892f0626a50dd1bc0598a",
+      "evaluation/datasets/intent-heldout-v1.json": "a876c30f51ccf88463b1d23ebac1f25b0c3257ac23e71be8d11bb6579fd60aa2",
+      "scripts/stage4.py": "f4bf6594da3f3378de5a836c605b09f3600385a6a23255014e8f5b4e54d2541b"
+    },
+    "catalog": {
+      "source": "source_csv_snapshot",
+      "content_sha256": "1e4679d36b204b0c4a2fab1e48e5b868194885c3f321c6377ac8519ce3fb4238"
+    },
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "thresholds": {
+      "min_similarity": 0.7,
+      "min_margin": 0.01
+    },
+    "environment": {
+      "python": "3.12.6",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.26.0",
+      "neo4j": "6.4.1"
+    },
+    "embedding_wall_seconds_including_model_load": 15.68,
+    "prototype_cache_hit": true,
+    "first_run": true,
+    "note": "Raw first-run results. Held-out results select deployment (plan section 5); they were not used to tune thresholds, rules, aliases or prototypes."
+  }
+}

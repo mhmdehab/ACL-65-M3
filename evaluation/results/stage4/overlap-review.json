@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-12-06T18:22:19.725907+00:00",
+  "summary": {
+    "development_counts": {
+      "driver_season_summary": 15,
+      "driver_podiums": 15,
+      "constructor_season_points": 15,
+      "teammate_head_to_head": 15,
+      "race_podium": 15,
+      "grid_finish_gains": 15,
+      "fastest_pit_stops": 15,
+      "season_drivers": 15,
+      "out_of_scope": 15,
+      "podium_prediction": 15,
+      "clarification": 25
+    },
+    "heldout_counts": {
+      "driver_season_summary": 6,
+      "driver_podiums": 6,
+      "constructor_season_points": 6,
+      "teammate_head_to_head": 6,
+      "race_podium": 6,
+      "grid_finish_gains": 6,
+      "fastest_pit_stops": 6,
+      "season_drivers": 6,
+      "out_of_scope": 6,
+      "podium_prediction": 6
+    },
+    "prototype_counts": {
+      "driver_season_summary": 12,
+      "driver_podiums": 12,
+      "constructor_season_points": 12,
+      "teammate_head_to_head": 12,
+      "race_podium": 12,
+      "grid_finish_gains": 12,
+      "fastest_pit_stops": 12,
+      "season_drivers": 12,
+      "out_of_scope": 14,
+      "podium_prediction": 12
+    },
+    "overlap": {
+      "exact_overlap": "none",
+      "groups": {
+        "prototypes": 122,
+        "development": 175,
+        "heldout": 60
+      },
+      "qa_reserved_checked": true
+    },
+    "alias_version": "entity-aliases-v1",
+    "catalog_counts": {
+      "drivers": 861,
+      "constructors": 212,
+      "circuits": 77,
+      "races": 1125
+    },
+    "lexical_review_pairs_ge_0.6": 9
+  },
+  "lexical_pairs": [
+    {
+      "a_split": "prototypes",
+      "a": "What was the fastest pit stop at the 2019 Brazilian Grand Prix?",
+      "b_split": "heldout",
+      "b": "What was the quickest pit stop at the 2019 German Grand Prix?",
+      "jaccard": 0.692
+    },
+    {
+      "a_split": "prototypes",
+      "a": "Who gained the most places at the 2006 Hungarian Grand Prix?",
+      "b_split": "heldout",
+      "b": "Who gained the most places at the 2021 Russian Grand Prix?",
+      "jaccard": 0.667
+    },
+    {
+      "a_split": "development",
+      "a": "And 2014?",
+      "b_split": "qa_reserved",
+      "b": "And in 2014?",
+      "jaccard": 0.667
+    },
+    {
+      "a_split": "development",
+      "a": "Which three drivers were on the podium at the 2017 Chinese Grand Prix?",
+      "b_split": "heldout",
+      "b": "Which drivers were on the podium at the 2020 Tuscan Grand Prix?",
+      "jaccard": 0.643
+    },
+    {
+      "a_split": "prototypes",
+      "a": "How many wins did he have that season?",
+      "b_split": "qa_reserved",
+      "b": "How many podiums did he have that year?",
+      "jaccard": 0.6
+    },
+    {
+      "a_split": "prototypes",
+      "a": "How many points did Ferrari score in 2004?",
+      "b_split": "development",
+      "b": "How many points did redbull score in 2021?",
+      "jaccard": 0.6
+    },
+    {
+      "a_split": "prototypes",
+      "a": "How many points did Ferrari score in 2004?",
+      "b_split": "development",
+      "b": "How many points did BAR get in 2004?",
+      "jaccard": 0.6
+    },
+    {
+      "a_split": "prototypes",
+      "a": "How many points did Ferrari score in 2004?",
+      "b_split": "heldout",
+      "b": "How many points did Benetton score in 1994?",
+      "jaccard": 0.6
+    },
+    {
+      "a_split": "development",
+      "a": "How many points did redbull score in 2021?",
+      "b_split": "heldout",
+      "b": "How many points did Benetton score in 1994?",
+      "jaccard": 0.6
+    }
+  ],
+  "method": "Exact normalized overlap is rejected automatically. Token Jaccard >= 0.6 pairs across splits are listed for manual semantic review; the review decision is recorded in docs/stage4.md."
+}

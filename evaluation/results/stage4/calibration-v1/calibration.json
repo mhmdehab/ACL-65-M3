@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-12-06T18:27:42.166145+00:00",
+  "split": "development",
+  "dataset_id": "intent-development-v1",
+  "objective": "maximize development decision accuracy; ties -> fewer wrong acceptances -> fewer unnecessary clarifications -> smaller min_similarity -> smaller min_margin",
+  "grid": {
+    "min_similarity": [
+      0.2,
+      0.9,
+      0.01
+    ],
+    "min_margin": [
+      0.0,
+      0.2,
+      0.005
+    ]
+  },
+  "selected": {
+    "min_similarity": 0.7,
+    "min_margin": 0.01,
+    "correct": 151,
+    "accuracy": 0.8628571428571429,
+    "wrong_acceptances": 17,
+    "unnecessary_clarifications": 7
+  },
+  "equality_semantics": "decided iff top >= min_similarity and margin >= min_margin",
+  "prototype_cache_key": "2ca7eeb03a551595c416d784b7066714696ed2331febf8ba355e8b93c54f8375",
+  "prototype_cache_hit": false,
+  "calibration_wall_seconds_including_model_load_and_search": 26.844,
+  "environment": {
+    "python": "3.12.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.26.0",
+    "neo4j": "6.4.1"
+  },
+  "catalog": "1e4679d36b204b0c4a2fab1e48e5b868194885c3f321c6377ac8519ce3fb4238"
+}
