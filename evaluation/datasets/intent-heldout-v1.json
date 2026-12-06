@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "dataset_id": "intent-heldout-v1",
+  "split": "heldout",
+  "purpose": "Frozen 60-question classifier comparison (six per label). Classifier label correctness only; entity completeness is evaluated separately. Agent-authored on 6 December 2026 before any classifier was run on development or held-out data; never used to build rules, aliases or prototypes.",
+  "items": [
+    {"id": "ho-dss-1", "text": "How many points did Valtteri Bottas pick up in 2019?", "gold_label": "driver_season_summary", "tags": ["points"]},
+    {"id": "ho-dss-2", "text": "In 1990, how many races did Ayrton Senna win?", "gold_label": "driver_season_summary", "tags": ["wins", "fronted_year"]},
+    {"id": "ho-dss-3", "text": "Points and wins for Mika Salo in 1999", "gold_label": "driver_season_summary", "tags": ["both"]},
+    {"id": "ho-dss-4", "text": "What was Jochen Rindt's tally of victories in 1970?", "gold_label": "driver_season_summary", "tags": ["wins", "paraphrase"]},
+    {"id": "ho-dss-5", "text": "carlos sainz 2023 points total", "gold_label": "driver_season_summary", "tags": ["terse", "lowercase"]},
+    {"id": "ho-dss-6", "text": "Did Heinz-Harald Frentzen score many points in 1997?", "gold_label": "driver_season_summary", "tags": ["points", "hyphenated_name"]},
+
+    {"id": "ho-dp-1", "text": "How many podiums has George Russell collected so far?", "gold_label": "driver_podiums", "tags": ["career_implicit"]},
+    {"id": "ho-dp-2", "text": "Podium count for Riccardo Patrese from 1987 to 1992", "gold_label": "driver_podiums", "tags": ["range"]},
+    {"id": "ho-dp-3", "text": "How many times did Jean Alesi stand on the podium in his career?", "gold_label": "driver_podiums", "tags": ["career"]},
+    {"id": "ho-dp-4", "text": "Number of top-three finishes for Ralf Schumacher in 2001", "gold_label": "driver_podiums", "tags": ["season", "paraphrase"]},
+    {"id": "ho-dp-5", "text": "Did Alexander Albon get any podiums in 2020?", "gold_label": "driver_podiums", "tags": ["season"]},
+    {"id": "ho-dp-6", "text": "Total podium finishes of Clay Regazzoni", "gold_label": "driver_podiums", "tags": ["career"]},
+
+    {"id": "ho-csp-1", "text": "How many points did Benetton score in 1994?", "gold_label": "constructor_season_points", "tags": []},
+    {"id": "ho-csp-2", "text": "What was the Grand Prix points total for the Arrows team in 1997?", "gold_label": "constructor_season_points", "tags": ["blocked_token_team"]},
+    {"id": "ho-csp-3", "text": "Toro Rosso points in 2014", "gold_label": "constructor_season_points", "tags": ["terse"]},
+    {"id": "ho-csp-4", "text": "How many points did Alfa Romeo get as a constructor in 2019?", "gold_label": "constructor_season_points", "tags": []},
+    {"id": "ho-csp-5", "text": "Team score for Stewart in 1998", "gold_label": "constructor_season_points", "tags": ["cross_kind_name", "paraphrase"]},
+    {"id": "ho-csp-6", "text": "What points did the BMW Sauber squad earn in 2008?", "gold_label": "constructor_season_points", "tags": ["paraphrase"]},
+
+    {"id": "ho-h2h-1", "text": "Who out-finished whom between Lewis Hamilton and Nico Rosberg at Mercedes?", "gold_label": "teammate_head_to_head", "tags": ["constructor"]},
+    {"id": "ho-h2h-2", "text": "Teammate record: Pierre Gasly vs Yuki Tsunoda", "gold_label": "teammate_head_to_head", "tags": []},
+    {"id": "ho-h2h-3", "text": "How often did Gerhard Berger finish ahead of Ayrton Senna at McLaren?", "gold_label": "teammate_head_to_head", "tags": ["constructor"]},
+    {"id": "ho-h2h-4", "text": "Compare Kevin Magnussen and Nico Hülkenberg as Haas teammates in 2023", "gold_label": "teammate_head_to_head", "tags": ["season"]},
+    {"id": "ho-h2h-5", "text": "In races they both finished for Williams, who was ahead more: Felipe Massa or Valtteri Bottas?", "gold_label": "teammate_head_to_head", "tags": ["cross_kind_constructor"]},
+    {"id": "ho-h2h-6", "text": "Head to head between Lance Stroll and Fernando Alonso from 2023 to 2024", "gold_label": "teammate_head_to_head", "tags": ["range"]},
+
+    {"id": "ho-rp-1", "text": "Who won the 2006 Hungarian Grand Prix?", "gold_label": "race_podium", "tags": ["winner"]},
+    {"id": "ho-rp-2", "text": "Which drivers were on the podium at the 2020 Tuscan Grand Prix?", "gold_label": "race_podium", "tags": []},
+    {"id": "ho-rp-3", "text": "Top three at Adelaide in 1993", "gold_label": "race_podium", "tags": ["circuit_year", "terse"]},
+    {"id": "ho-rp-4", "text": "Who finished runner-up at the 2019 Bahrain Grand Prix?", "gold_label": "race_podium", "tags": ["position"]},
+    {"id": "ho-rp-5", "text": "Give me the podium from the 1984 Portuguese Grand Prix", "gold_label": "race_podium", "tags": []},
+    {"id": "ho-rp-6", "text": "who finished on the podium in jeddah 2022", "gold_label": "race_podium", "tags": ["lowercase", "city_year"]},
+
+    {"id": "ho-gfg-1", "text": "Who gained the most places at the 2021 Russian Grand Prix?", "gold_label": "grid_finish_gains", "tags": ["extremum"]},
+    {"id": "ho-gfg-2", "text": "Show each driver's places gained or lost at the 2015 Hungarian Grand Prix", "gold_label": "grid_finish_gains", "tags": ["list"]},
+    {"id": "ho-gfg-3", "text": "How many positions did Lewis Hamilton make up at the 2016 Malaysian Grand Prix?", "gold_label": "grid_finish_gains", "tags": ["driver_filter"]},
+    {"id": "ho-gfg-4", "text": "Which driver climbed the furthest from his grid slot at Istanbul in 2010?", "gold_label": "grid_finish_gains", "tags": ["extremum", "paraphrase"]},
+    {"id": "ho-gfg-5", "text": "Starting position versus final position at the 2017 Singapore Grand Prix", "gold_label": "grid_finish_gains", "tags": ["list"]},
+    {"id": "ho-gfg-6", "text": "Biggest mover up the order at Interlagos in 2012", "gold_label": "grid_finish_gains", "tags": ["paraphrase"]},
+
+    {"id": "ho-fps-1", "text": "What was the quickest pit stop at the 2019 German Grand Prix?", "gold_label": "fastest_pit_stops", "tags": ["extremum"]},
+    {"id": "ho-fps-2", "text": "All recorded pit stops at the 2020 Portuguese Grand Prix", "gold_label": "fastest_pit_stops", "tags": ["list"]},
+    {"id": "ho-fps-3", "text": "How long were Valtteri Bottas's pit stops at Sochi in 2017?", "gold_label": "fastest_pit_stops", "tags": ["driver_filter"]},
+    {"id": "ho-fps-4", "text": "Which pit stop took the longest at the 2022 Australian Grand Prix?", "gold_label": "fastest_pit_stops", "tags": ["minimum"]},
+    {"id": "ho-fps-5", "text": "fastest pitstop at spa 2023", "gold_label": "fastest_pit_stops", "tags": ["lowercase", "compact"]},
+    {"id": "ho-fps-6", "text": "Show the durations of the pit visits at the 2014 Abu Dhabi Grand Prix", "gold_label": "fastest_pit_stops", "tags": ["paraphrase"]},
+
+    {"id": "ho-sd-1", "text": "Which drivers took part in the 1989 season?", "gold_label": "season_drivers", "tags": []},
+    {"id": "ho-sd-2", "text": "List everyone who raced in 2013", "gold_label": "season_drivers", "tags": []},
+    {"id": "ho-sd-3", "text": "Who competed in Formula 1 in 1971?", "gold_label": "season_drivers", "tags": []},
+    {"id": "ho-sd-4", "text": "How many different drivers raced in 2005?", "gold_label": "season_drivers", "tags": ["count"]},
+    {"id": "ho-sd-5", "text": "Show the drivers from the 1957 season", "gold_label": "season_drivers", "tags": []},
+    {"id": "ho-sd-6", "text": "2018 F1 drivers", "gold_label": "season_drivers", "tags": ["terse"]},
+
+    {"id": "ho-oos-1", "text": "What is the temperature in Abu Dhabi right now?", "gold_label": "out_of_scope", "tags": ["weather"]},
+    {"id": "ho-oos-2", "text": "Who was the 2007 world champion?", "gold_label": "out_of_scope", "tags": ["standings"]},
+    {"id": "ho-oos-3", "text": "Which driver set the fastest lap at Monaco in 2021?", "gold_label": "out_of_scope", "tags": ["lap_times"]},
+    {"id": "ho-oos-4", "text": "What is Charles Leclerc's salary?", "gold_label": "out_of_scope", "tags": ["business"]},
+    {"id": "ho-oos-5", "text": "Can you recommend a good football team to support?", "gold_label": "out_of_scope", "tags": ["other_sport"]},
+    {"id": "ho-oos-6", "text": "Who qualified on pole for the 2023 Japanese Grand Prix?", "gold_label": "out_of_scope", "tags": ["qualifying"]},
+
+    {"id": "ho-pred-1", "text": "Predict if Oscar Piastri will be on the podium at the 2024 Italian Grand Prix.", "gold_label": "podium_prediction", "tags": []},
+    {"id": "ho-pred-2", "text": "What's the podium probability for Lewis Hamilton at Silverstone 2024?", "gold_label": "podium_prediction", "tags": []},
+    {"id": "ho-pred-3", "text": "How likely is a podium for Alexander Albon at the 2023 Canadian Grand Prix?", "gold_label": "podium_prediction", "tags": []},
+    {"id": "ho-pred-4", "text": "Use the prediction model: Max Verstappen at the 2024 Chinese Grand Prix, starting P1", "gold_label": "podium_prediction", "tags": ["features"]},
+    {"id": "ho-pred-5", "text": "Would Carlos Sainz reach the top three at Monza 2023? Give me the model's chance.", "gold_label": "podium_prediction", "tags": []},
+    {"id": "ho-pred-6", "text": "Hypothetical scenario: starting 12th with a 5-place grid penalty, what is the podium chance?", "gold_label": "podium_prediction", "tags": ["hypothetical", "features"]}
+  ]
+}

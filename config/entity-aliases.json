@@ -1,0 +1,73 @@
+{
+  "version": "entity-aliases-v1",
+  "review_note": "Reviewed 6 December 2026 against the M1/M2 source catalog. Aliases map to canonical graph IDs (drivers, constructors, circuits) or exact race names. Multi-target aliases are intentional ambiguities and must produce clarification, never a popularity choice. Built without reference to reserved QA or held-out classifier questions.",
+  "blocked_single_token_mentions": {
+    "reason": "Single-token catalog names that are common English words in F1 questions. Full names still match (e.g. 'Graham Hill', 'Stirling Moss'). Known limitation: constructors such as March or Life cannot be named by that single word.",
+    "tokens": ["driver", "may", "speed", "force", "miles", "rose", "green", "brown", "bell", "march", "life", "era", "re", "bar", "ram", "token", "hall", "spirit", "shadow", "eagle", "ward", "walker", "martin", "fry", "moore", "elder", "rae", "lec", "boro", "pacific", "phillips", "stevens", "turner", "watson", "adams", "sutton", "hill", "hunt", "brooks", "marsh", "moss", "wolf"]
+  },
+  "drivers": {
+    "checo": [815],
+    "checo perez": [815],
+    "schumi": [30],
+    "michael schumacher": [30],
+    "kimi": [8],
+    "nico hulkenberg": [807],
+    "hulk": [807]
+  },
+  "constructors": {
+    "redbull": [9],
+    "red bull racing": [9],
+    "rbr": [9],
+    "mercedes amg": [131],
+    "mercedes amg petronas": [131],
+    "amg": [131],
+    "merc": [131],
+    "scuderia ferrari": [6],
+    "haas": [210],
+    "alpine": [214],
+    "rb": [215],
+    "visa cash app rb": [215],
+    "vcarb": [215],
+    "racing bulls": [215],
+    "alpha tauri": [213],
+    "tororosso": [5],
+    "racingpoint": [211],
+    "aston": [117],
+    "lotus": [32, 205, 208],
+    "kick sauber": [15]
+  },
+  "locations": {
+    "interlagos": [18],
+    "cota": [69],
+    "albert park": [1],
+    "spa francorchamps": [13],
+    "yas marina": [24],
+    "losail": [78],
+    "lusail": [78],
+    "las vegas": [44, 80],
+    "vegas": [44, 80],
+    "catalunya": [4],
+    "barcelona": [4, 49, 67],
+    "paul ricard": [34],
+    "jerez": [26],
+    "sepang": [2],
+    "algarve": [75],
+    "nurburgring": [20],
+    "usa": [19, 33, 37, 42, 43, 44, 46, 60, 63, 69, 79, 80],
+    "united states": [19, 33, 37, 42, 43, 44, 46, 60, 63, 69, 79, 80],
+    "america": [19, 33, 37, 42, 43, 44, 46, 60, 63, 69, 79, 80],
+    "uk": [9, 31, 38, 58],
+    "united kingdom": [9, 31, 38, 58],
+    "britain": [9, 31, 38, 58],
+    "great britain": [9, 31, 38, 58],
+    "england": [9, 31, 38, 58],
+    "holland": [39],
+    "abu dhabi": [24],
+    "monte carlo": [6]
+  },
+  "race_names": {
+    "usgp": "United States Grand Prix",
+    "us grand prix": "United States Grand Prix",
+    "brazil grand prix": "Brazilian Grand Prix"
+  }
+}
