@@ -11,8 +11,8 @@ from f1_assistant.session.controller import Session, chat
 from f1_assistant.session.logging import TurnStore
 from f1_assistant.session.prediction import predict
 from .resources import load_runtime, load_prediction_resources
-from .rendering import answers, trace, prediction_result
-from .style import BRAND, CSS, EMBLEM
+from .rendering import answers, trace, prediction_result, scope_label, turn_context
+from .style import CSS, brand_html, emblem_html, logo_svg
 
 MODELS = [m.value for m in LLMModelId]
 HELP = {
@@ -33,7 +33,7 @@ def reset():
 
 def sidebar(state):
     with st.sidebar:
-        st.markdown(BRAND, unsafe_allow_html=True)
+        st.markdown(brand_html(), unsafe_allow_html=True)
         if st.button("New chat", icon=":material/add:", key="new_chat", width="stretch", disabled=bool(state.unsaved)):
             reset()
             st.rerun()
@@ -57,7 +57,7 @@ def sidebar(state):
                         if ref:
                             st.caption(f"{slot.replace('_', ' ').title()}: {ref.name} · ID {ref.canonical_id} · {ref.source}")
                     if e.scope:
-                        st.caption(f"Scope: {e.scope.season or (str(e.scope.start_year) + '–' + str(e.scope.end_year)) if e.scope.kind == 'year_range' else e.scope.season or e.scope.kind}")
+                        st.caption(f"Scope: {scope_label(e.scope)} · {e.scope.source}")
                 if state.understanding:
                     latest = next(reversed(state.understanding.values()))
                     reused = [k for k, v in latest.slot_provenance.items() if v == "cache"]
@@ -73,7 +73,7 @@ def sidebar(state):
 
 def chat_view(state, runtime, store):
     if not state.turns:
-        st.markdown('<div class="hero">' + EMBLEM + '<p>Welcome to Huksha</p><h1>What’s your race question?</h1></div>', unsafe_allow_html=True)
+        st.markdown('<div class="hero">' + emblem_html() + '<p>Welcome to Huksha</p><h1>What’s your race question?</h1></div>', unsafe_allow_html=True)
         suggestions = [
             ("Driver statistics", "How many points did Hamilton score in 2021?", "How many points did Lewis Hamilton score in 2021?", "bar_chart"),
             ("Race podiums", "Who made the podium at Germany 2019?", "Who was on the 2019 German Grand Prix podium?", "emoji_events"),
@@ -90,7 +90,8 @@ def chat_view(state, runtime, store):
             continue
         with st.chat_message("user"):
             st.write(turn.message)
-        with st.chat_message("assistant"):
+        with st.chat_message("assistant", avatar=logo_svg()):
+            turn_context(turn, state.understanding.get(turn.turn_id))
             answers(turn)
             if turn.retrieval:
                 trace(turn.retrieval, turn=turn)
@@ -245,7 +246,7 @@ def prediction_view(state, runtime, store, root):
 
 
 def main(root):
-    st.set_page_config(page_title="Huksha · Formula 1 assistant", page_icon="🏁", layout="wide", initial_sidebar_state="auto")
+    st.set_page_config(page_title="Huksha · Formula 1 assistant", page_icon=logo_svg(), layout="wide", initial_sidebar_state="auto")
     st.markdown(CSS, unsafe_allow_html=True)
     # Detach values from Streamlit's cleanup when their view is not rendered.
     retained = {"mode", "ml_model", "race_id", "driver_id", "model_a", "model_b",

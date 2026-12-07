@@ -1,4 +1,6 @@
 """Evidence and results, rendered from the exact persisted turn."""
+from html import escape
+
 import matplotlib
 matplotlib.use("Agg")  # Streamlit renders PNGs on worker threads; never initialize Tk.
 import matplotlib.pyplot as plt
@@ -7,6 +9,50 @@ import networkx as nx
 import streamlit as st
 
 from f1_assistant.serialization import to_json_value
+
+
+_SLOTS = (("driver", "Driver"), ("driver_a", "Driver A"), ("driver_b", "Driver B"),
+          ("constructor", "Team"), ("race", "Race"), ("circuit", "Circuit"))
+
+
+def scope_label(scope):
+    if scope is None:
+        return None
+    if scope.kind == "season":
+        return str(scope.season)
+    if scope.kind == "year_range":
+        return f"{scope.start_year}–{scope.end_year}"
+    if scope.kind == "before_date":
+        return f"before {scope.cutoff_date.isoformat()}"
+    return "career / all recorded"
+
+
+def turn_context(turn, understanding=None):
+    """Chips showing what this turn resolved and which slots came from the session cache."""
+    provenance = understanding.slot_provenance if understanding else {}
+    intent = understanding.effective_intent if understanding else None
+    intent = intent or (turn.intent.label if turn.intent else None)
+    chips = []
+    if intent:
+        value = getattr(intent, "value", intent)
+        chips.append(('intent', "Intent", value, False))
+    entities = turn.entities
+    if entities:
+        for slot, label in _SLOTS:
+            ref = getattr(entities, slot)
+            if ref:
+                chips.append(("", label, ref.name, str(provenance.get(slot, ref.source)).startswith("cache")))
+        scope = scope_label(entities.scope)
+        if scope:
+            chips.append(("", "Scope", scope, str(provenance.get("scope", entities.scope.source)).startswith("cache")))
+    if not chips:
+        return
+    parts = []
+    for css, label, value, cached in chips:
+        classes = " ".join(c for c in (css, "cached" if cached else "") if c)
+        suffix = " <i>· from cache</i>" if cached else ""
+        parts.append(f'<span class="{classes}">{escape(label)}: <b>{escape(str(value))}</b>{suffix}</span>')
+    st.markdown('<div class="turn-context">' + "".join(parts) + "</div>", unsafe_allow_html=True)
 
 
 def answers(turn):

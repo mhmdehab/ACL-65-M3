@@ -1,4 +1,7 @@
-"""Huksha's local visual system; user/provider text never enters HTML."""
+"""Huksha's local visual system; user/provider text never enters HTML unescaped."""
+from functools import lru_cache
+from pathlib import Path
+import re
 
 # Native Streamlit widgets retain their labels, focus, and event handling.
 CSS = """
@@ -91,8 +94,16 @@ p,li {line-height:1.6;}
 [data-testid="stVerticalBlockBorderWrapper"] {border-color:var(--huksha-border);}
 [data-testid="stChatMessage"] {background:#20212388;border-radius:14px;padding:1.25rem;}
 [data-testid="stChatMessageAvatarAssistant"] {background:#FF302B;color:#17181A;}
+[data-testid="stChatMessageAvatarCustom"] {background:transparent;filter:drop-shadow(0 0 6px #ff302b55);}
 [data-testid="stMetric"] {border:1px solid var(--huksha-border);background:#202123;padding:18px;border-radius:12px;}
 [data-testid="stMetricValue"] {font-variant-numeric:tabular-nums;font-weight:500;}
+.turn-context {display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .75rem;font-size:.78rem;}
+.turn-context span {border:1px solid var(--huksha-border);border-radius:999px;padding:2px 10px;color:var(--huksha-muted);
+ background:#1B1C1E;font-variant-numeric:tabular-nums;}
+.turn-context span b {color:var(--huksha-text);font-weight:600;}
+.turn-context span.cached {border-style:dashed;border-color:#FF302B99;}
+.turn-context span.cached i {font-style:normal;color:#FF8A86;}
+.turn-context span.intent {border-color:#6B2A28;}
 button[kind="primary"] {background:var(--huksha-red);color:#170A09!important;font-weight:650;border-color:var(--huksha-red);border-radius:10px;}
 button:focus-visible,input:focus-visible,textarea:focus-visible,
 [role="combobox"]:focus-visible,summary:focus-visible,
@@ -115,11 +126,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,
 </style>
 """
 
-MARK = """<svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-<path d="M13 48C11 29 26 12 45 11C56 10 65 15 69 23" stroke="#FF504A" stroke-width="3" stroke-linecap="round"/>
-<path d="M14 48C18 58 45 49 61 36C75 24 69 17 64 16C76 34 31 57 14 48Z" fill="#FF302B"/>
-<path d="M22 59C39 67 61 54 67 40C65 60 43 74 22 63Z" fill="#FF504A"/>
-<path d="M43 23L46 30L53 33L46 36L43 43L40 36L33 33L40 30Z" fill="#FF504A"/>
-</svg>"""
-EMBLEM = '<div class="hero-mark">' + MARK + '</div>'
-BRAND = '<div class="huksha-brand">' + MARK + '<span>Huksha</span></div>'
+LOGO_PATH = Path(__file__).with_name("assets") / "huksha.svg"
+# The supplied artwork sits centred on a 1254px canvas (paths span ~349-904 x 341-912).
+# Cropping the viewBox lets the mark fill its box without editing the source file.
+_LOGO_VIEWBOX = "330 330 594 594"
+
+
+@lru_cache(maxsize=1)
+def logo_svg() -> str:
+    """The approved Huksha logo, cropped and stripped of its standalone title (lazy file read)."""
+    raw = LOGO_PATH.read_text(encoding="utf-8")
+    body = re.sub(r"<title>.*?</title>", "", raw, flags=re.S)
+    tag = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{_LOGO_VIEWBOX}" aria-hidden="true" focusable="false">'
+    body, count = re.subn(r"<svg\b[^>]*>", tag, body, count=1)
+    if count != 1 or "<path" not in body:
+        raise ValueError("Huksha logo asset is not a usable SVG")
+    return body.strip()
+
+
+def emblem_html() -> str:
+    return '<div class="hero-mark">' + logo_svg() + '</div>'
+
+
+def brand_html() -> str:
+    return '<div class="huksha-brand">' + logo_svg() + '<span>Huksha</span></div>'

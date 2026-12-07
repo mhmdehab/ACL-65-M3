@@ -89,3 +89,31 @@ def test_two_columns_and_actual_graph_survive_selector_changes(tmp_path):
         assert not app.exception
         assert next(reversed(app.session_state["session"].turns.values())).llm_results == original
         assert data["retriever"].calls == 1
+
+
+def test_huksha_logo_is_the_supplied_artwork():
+    import re
+    from f1_assistant.ui.style import LOGO_PATH, brand_html, emblem_html, logo_svg
+    supplied = (ROOT / "huksha.svg").read_text(encoding="utf-8")
+    assert LOGO_PATH.read_text(encoding="utf-8") == supplied
+    svg = logo_svg()
+    paths = re.findall(r'<path d="([^"]+)"', svg)
+    assert paths == re.findall(r'<path d="([^"]+)"', supplied) and len(paths) == 6
+    assert 'viewBox="330 330 594 594"' in svg and "<title>" not in svg and 'aria-hidden="true"' in svg
+    assert svg in brand_html() and "Huksha" in brand_html() and svg in emblem_html()
+
+
+def test_turn_context_marks_cached_slots_and_escapes_names():
+    from types import SimpleNamespace
+    from f1_assistant.contracts import EntityRef, ResolvedEntities, TimeScope
+    from f1_assistant.ui import rendering
+    entities = ResolvedEntities(driver=EntityRef(canonical_id=1, name="Lewis <Hamilton>", source="cache"),
+                                scope=TimeScope(kind="season", source="message", season=2020))
+    turn = SimpleNamespace(intent=None, entities=entities)
+    understanding = SimpleNamespace(effective_intent="driver_season_summary",
+                                    slot_provenance={"driver": "cache", "scope": "message"})
+    with patch.object(rendering.st, "markdown") as markdown:
+        rendering.turn_context(turn, understanding)
+    html = markdown.call_args.args[0]
+    assert "driver_season_summary" in html and "&lt;Hamilton&gt;" in html and "<Hamilton>" not in html
+    assert html.count("from cache") == 1 and 'class="cached"' in html and "<b>2020</b>" in html
