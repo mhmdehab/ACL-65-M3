@@ -16,6 +16,7 @@ Input validation that consumes these values is Stage 6 work.
 from __future__ import annotations
 
 import json
+import hashlib
 import math
 from pathlib import Path
 
@@ -173,10 +174,21 @@ def load_metadata(path: str | Path) -> dict:
     return metadata
 
 
-def check_provenance(metadata: dict, source_hashes: dict[str, str], bundle_sha256: str) -> None:
+def check_provenance(metadata: dict, source_hashes: dict[str, str], bundle_sha256: str,
+                     *, data_dir: str | Path | None = None) -> None:
     """Refuse metadata generated from different source CSVs or a different model bundle."""
     if metadata["sources"]["sha256"] != dict(sorted(source_hashes.items())):
-        raise ValueError("M1 metadata was generated from different source CSVs")
+        if data_dir is None or set(source_hashes) != set(metadata["sources"]["sha256"]):
+            raise ValueError("M1 metadata was generated from different source CSVs")
+        # Optional explicit checkout verification: accept LF/CRLF only, never
+        # changed CSV contents or hashes unrelated to the files actually loaded.
+        for name, expected in metadata["sources"]["sha256"].items():
+            raw = (Path(data_dir) / name).read_bytes()
+            lf = raw.replace(b"\r\n", b"\n")
+            variants = (raw, lf, lf.replace(b"\n", b"\r\n"))
+            if (hashlib.sha256(raw).hexdigest() != source_hashes[name] or
+                    expected not in {hashlib.sha256(b).hexdigest() for b in variants}):
+                raise ValueError("M1 metadata was generated from different source CSV contents")
     if metadata["model_bundle"]["sha256"] != bundle_sha256:
         raise ValueError("M1 metadata was generated from a different model bundle")
     if metadata["feature_builder_version"] != FEATURE_BUILDER_VERSION:

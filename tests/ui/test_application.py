@@ -1,0 +1,91 @@
+from pathlib import Path
+from unittest.mock import patch
+import json
+
+from streamlit.testing.v1 import AppTest
+
+from f1_assistant.classification.rules import RuleClassifier
+from f1_assistant.classification.understanding import InputUnderstanding
+from f1_assistant.config import load_settings
+from f1_assistant.entities.catalog import load_catalog_from_source_csv
+from f1_assistant.entities.index import CatalogIndex, load_alias_config
+from f1_assistant.llm.groq_adapter import GroqAdapter
+from f1_assistant.retrieval.adapter import GraphRetriever
+from f1_assistant.retrieval.support import PredictionSupportRetriever
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def runtime(tmp_path):
+    catalog = load_catalog_from_source_csv(ROOT / "Milestone 1/data")
+    index = CatalogIndex(catalog, load_alias_config(ROOT / "config/entity-aliases.json"))
+    return dict(settings=load_settings(project_root=ROOT, environ={"F1_LOG_DIR": str(tmp_path)}), catalog=catalog,
+        index=index, understanding=InputUnderstanding(index, RuleClassifier()),
+        retriever=GraphRetriever(None), support=PredictionSupportRetriever(None), adapter=GroqAdapter())
+
+
+def test_chat_handoff_edit_invalidation_reset(tmp_path):
+    with patch("f1_assistant.ui.application.load_runtime", return_value=runtime(tmp_path)):
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+        assert not app.exception
+        app.chat_input[0].set_value("Predict Norris at the 2024 Miami Grand Prix.").run()
+        assert not app.exception
+        assert app.radio(key="view").value == "Podium Prediction"
+        assert len(app.number_input) == 17
+        assert not app.session_state["session"].turns[next(reversed(app.session_state["session"].turns))].prediction
+        next(b for b in app.button if b.label == "Predict").click().run()
+        assert not app.exception
+        assert len(app.metric) == 3
+        probability = app.metric[0].value
+        app.run()
+        assert app.metric[0].value == probability
+        count = len(app.session_state["session"].turns)
+        app.number_input(key="feature_grid_position").set_value(999).run()
+        assert len(app.metric) == 0
+        app.radio(key="view").set_value("Chat").run()
+        app.radio(key="view").set_value("Podium Prediction").run()
+        assert not app.exception and app.number_input(key="feature_grid_position").value == 999
+        next(b for b in app.button if b.label == "Predict").click().run()
+        assert not app.exception and app.error and len(app.metric) == 0
+        assert len(app.session_state["session"].turns) == count + 1
+        app.button(key="new_chat").click().run()
+        assert not app.exception and not app.session_state["session"].turns
+        assert app.radio(key="view").value == "Chat"
+
+
+def test_refusal_and_database_outage_are_distinct(tmp_path):
+    with patch("f1_assistant.ui.application.load_runtime", return_value=runtime(tmp_path)):
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+        app.chat_input[0].set_value("What is the weather forecast?").run()
+        assert not app.exception
+        assert next(reversed(app.session_state["session"].turns.values())).status == "refused"
+        app.chat_input[0].set_value("How many points did Lewis Hamilton score in 2021?").run()
+        assert not app.exception
+        assert next(reversed(app.session_state["session"].turns.values())).status == "database_error"
+
+
+def test_two_columns_and_actual_graph_survive_selector_changes(tmp_path):
+    from f1_assistant.contracts import LLMModelId
+    from f1_assistant.session.controller import Session, chat
+    from f1_assistant.session.logging import TurnStore
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("check_stage6", ROOT / "scripts/check_stage6.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    data = runtime(tmp_path)
+    data["retriever"] = module.SnapshotRetriever(json.loads((ROOT / "evaluation/results/qa-gold-v1.json").read_text()))
+    case = json.loads((ROOT / "evaluation/datasets/qa-integration-v1.json").read_text(encoding="utf-8"))["cases"]
+    message = next(c["turns"][0]["message"] for c in case if c["case_id"] == "race_podium-01")
+    with patch("f1_assistant.ui.application.load_runtime", return_value=data):
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+        app.chat_input[0].set_value(message).run()
+        assert not app.exception
+        turn = next(reversed(app.session_state["session"].turns.values()))
+        assert turn.retrieval.graph and len(turn.llm_results) == 2
+        assert len(app.error) == 2 and all(e.value == "API connection error" for e in app.error)
+        assert len(app.dataframe) >= 3
+        original = turn.llm_results
+        app.selectbox(key="model_a").set_value(LLMModelId.QWEN.value).run()
+        assert not app.exception
+        assert next(reversed(app.session_state["session"].turns.values())).llm_results == original
+        assert data["retriever"].calls == 1

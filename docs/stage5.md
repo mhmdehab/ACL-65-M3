@@ -13,11 +13,11 @@ A simulated HTTP 200 with body `{"choices": {}}` previously reached `reply.choic
 
 ### Stage 6 — persist deterministic turn outcomes (Member 4)
 
-`GenerationOutput` can return `prompt_too_large` or `component_error`. The shared `TurnLog` currently rejects both. Implement the following when wiring session JSONL persistence.
+`GenerationOutput` can return `prompt_too_large` or `component_error`. Stage 6 now persists both using the version-2 application record described below. The frozen base record remains unchanged for deployment-hash compatibility. See [Stage 6 verification](stage6-verification.json).
 
-- [ ] Add both status values to the `TurnLog.status` type and its runtime validator in `src/f1_assistant/contracts.py`. Persist the original status and the exact displayed `deterministic_answer`. Both paths skip the provider, so store `llm_results` as null.
-- [ ] For `prompt_too_large`, preserve the completed retrieval or scored prediction and its evidence reference. For `component_error` during input understanding, record the message and available decision information, with retrieval and prediction null.
-- [ ] Exercise both outcomes through the Stage 6 turn writer and reload its JSONL. Assert one record per turn, with the session and turn IDs, status, displayed answer and expected evidence. Verify that existing turn records still load.
+- [x] Add both status values to the `TurnLog.status` type and validator through the version-2 subclass in `src/f1_assistant/session/records.py`. Persist the original status and exact displayed `deterministic_answer`, with null `llm_results`. This additive extension preserves the original `contracts.py` hash checked by the frozen classifier.
+- [x] For `prompt_too_large`, preserve completed retrieval or scored prediction and its evidence reference. For input-understanding `component_error`, retain available decision information with retrieval and prediction null.
+- [x] Exercise both outcomes through the Stage 6 writer and JSONL reload, including overflow after scoring with all three models. Verify idempotent records and schema-1 record reload.
 
 ## Application interface
 

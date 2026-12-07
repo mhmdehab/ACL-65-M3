@@ -1,0 +1,99 @@
+{
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": null,
+  "horizontal_overflow": false,
+  "streamlit_exceptions": 0,
+  "provider_calls": 0,
+  "keyboard_navigation_focus": true,
+  "checks": [
+    {
+      "step": "welcome",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "horizontal_overflow": false,
+      "streamlit_exceptions": 0,
+      "composer_within_viewport": true,
+      "suggestions_above_composer": true
+    },
+    {
+      "step": "laptop welcome",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontal_overflow": false,
+      "streamlit_exceptions": 0,
+      "composer_within_viewport": true,
+      "suggestions_above_composer": true
+    },
+    {
+      "step": "collapsed sidebar",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "horizontal_overflow": false,
+      "streamlit_exceptions": 0,
+      "composer_within_viewport": true,
+      "suggestions_above_composer": true
+    },
+    {
+      "step": "paired answers",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "horizontal_overflow": false,
+      "streamlit_exceptions": 0,
+      "composer_within_viewport": true
+    },
+    {
+      "step": "prediction form",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "horizontal_overflow": false,
+      "streamlit_exceptions": 0
+    },
+    {
+      "step": "prediction results",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "horizontal_overflow": false,
+      "streamlit_exceptions": 0
+    }
+  ],
+  "steps": [
+    "welcome",
+    "race podium evidence",
+    "chat handoff",
+    "reviewed prediction"
+  ],
+  "screenshots": [
+    "desktop-answers.png",
+    "desktop-chat.png",
+    "desktop-collapsed.png",
+    "desktop-form.png",
+    "desktop-home.png",
+    "desktop-laptop.png",
+    "desktop-prediction.png"
+  ],
+  "date": "2026-12-07",
+  "application": "Huksha",
+  "ui_tests": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/ui/test_application.py -q",
+    "passed": 3,
+    "seconds": 14.56
+  },
+  "screenshot_directory": ".cache/stage6/visual-huksha",
+  "mobile_note": "Skipped at the user request",
+  "browser_command": "python scripts/check_stage6_visual.py --desktop-only"
+}

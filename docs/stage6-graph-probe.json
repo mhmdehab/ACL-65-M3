@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-07T14:29:07.204929+00:00",
+  "status": "database_error",
+  "query": "driver_season_summary",
+  "parameters": {
+    "driver_id": 1,
+    "season": 2021
+  },
+  "provider_calls": 0,
+  "note": "Read-only connectivity probe; full live QA not claimed if unavailable."
+}

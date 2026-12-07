@@ -392,7 +392,8 @@ class ExplanationTests(M1Fixture):
 class MetadataTests(M1Fixture):
     def test_committed_metadata_provenance_and_contents(self):
         metadata = load_metadata(ROOT / METADATA_PATH)
-        check_provenance(metadata, self.sources.file_hashes, next(iter(self.models.values())).bundle_sha256)
+        check_provenance(metadata, self.sources.file_hashes, next(iter(self.models.values())).bundle_sha256,
+                         data_dir=ROOT / "Milestone 1/data")
         self.assertEqual(metadata["population"]["rows"], 7893)
         ranges = {f["name"]: f for f in metadata["feature_ranges"]["features"]}
         self.assertEqual(list(ranges), list(FEATURE_NAMES))

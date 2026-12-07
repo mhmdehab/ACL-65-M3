@@ -1,0 +1,75 @@
+{
+  "verified_at_utc": "2026-12-07T14:35:54.555441+00:00",
+  "stage": 6,
+  "implementation": "delivered",
+  "acceptance": "remaining classifier/entity QA failures and final stable visual review",
+  "regression": {
+    "command": ".venv/Scripts/python.exe -m pytest -q --junitxml=.cache/stage6/tests-final.xml",
+    "exit_code": 0,
+    "tests_passed": 268,
+    "subtests_passed": 72,
+    "seconds": 54.12,
+    "warnings": [
+      "Existing Sentence Transformers dimension-method deprecation"
+    ],
+    "junit_sha256": "85e212dbc7778f229a3cfac28f167461a6fcdf2e0f6580fe1a29db4ada9c2fb5"
+  },
+  "qa": {
+    "offline": {
+      "cases": 44,
+      "passed": 39,
+      "artifact": "docs/stage6-qa-offline.json",
+      "sha256": "408d9e02f96df80ead546b5a509bee872503b8e7c200e9fe0b842831636d8d0a"
+    },
+    "live": {
+      "cases": 44,
+      "passed": 39,
+      "artifact": "docs/stage6-qa-live.json",
+      "sha256": "60092919bcb459f894ddf7db2b278a079a56cd6e7584bbb541256757cf7f6449"
+    },
+    "failed_case_ids": [
+      "constructor_season_points-04",
+      "season_drivers-01",
+      "season_drivers-02",
+      "season_drivers-03",
+      "season_drivers-04"
+    ],
+    "live_provider_calls": 0,
+    "rerun_and_reload_checks": "All 49 turns replayed by the same action ID without extra execution or records",
+    "frozen_classifier_modified": false
+  },
+  "visual": {
+    "earlier_headless_walkthroughs": 2,
+    "reported_streamlit_exceptions": 0,
+    "reported_horizontal_overflow_at_390px": false,
+    "final_visual_acceptance": false,
+    "limitation": "Earlier screenshots included rerender transitions and an open mobile sidebar. Revised capture waits and sidebar action were not rerun: automatic approval review usage limit.",
+    "local_artifacts": ".cache/stage6/visual/"
+  },
+  "preservation": {
+    "source_csvs_modified": false,
+    "saved_models_modified": false,
+    "graph_writes": 0,
+    "model_fits": 0,
+    "frozen_evaluation_artifacts_modified": false,
+    "dependency_lock_modified": false
+  },
+  "source_sha256": {
+    "app.py": "ac1ca768f4c22df9fd994471ec85314d3b222a7aefc169c33d76800099205972",
+    ".streamlit/config.toml": "0b40bd47ac2bb1fda7e1e86119f3930d9b72aa0bc91dd9e2eb3578d66e7cdab7",
+    "src/f1_assistant/prediction/forms.py": "d0020f90fd4dbc137764d32a9be491fa2d34d4e4edc3e1a586f85fa63885fa8f",
+    "src/f1_assistant/prediction/metadata.py": "0f003f3d939f00db3f9d6ca268c3ca6eebbbd36ddf62877977a9720515dc5e5e",
+    "src/f1_assistant/session/__init__.py": "31b8e5b2811dde9c28cf64bd48102ddecb8f6bb0aa0eaae4cdd5c5c990ec672a",
+    "src/f1_assistant/session/controller.py": "eaa5e36b24008818a41b991147ddf00683c9c361f79e3badf9eb017fb2b291c9",
+    "src/f1_assistant/session/logging.py": "87394644094a5dc0bc6ad3487c7f12a8b1340f19e412929a7825941b7f30a34a",
+    "src/f1_assistant/session/prediction.py": "bb2332a9614b32aa5c1641e4dfc515c6e0c993655328fedc46b9de3bd03b4c03",
+    "src/f1_assistant/session/records.py": "ec508711af1232b594e2909d4ca24724480817c13f1f1d3ee2823cb5cc40e11e",
+    "src/f1_assistant/ui/__init__.py": "ec6a16bf66e01b05b6d68e3441d2304180f4a09381687eb7795a6f47365cfc4d",
+    "src/f1_assistant/ui/application.py": "d443916b8f91df746169e7bac579a23e143dcd170ccddc71302efb291a13a12d",
+    "src/f1_assistant/ui/rendering.py": "51508d0462bde3e316fc0a15febe31a989e4f7aa788e37796bab21adb2941974",
+    "src/f1_assistant/ui/resources.py": "9e65f5e9b84b80b83b1b2230ed9d4f2ab3f3417853cac5bd343dbf05f7df995e",
+    "src/f1_assistant/ui/style.py": "dbea5642387ed926a05c233baa989e1a51e565e4dd41148c40abf6b244f8a1fc",
+    "scripts/check_stage6.py": "1c4b8fdff6880027ff87b5f19c11b8ccef860540977d627d7040a3f4ef67653f",
+    "scripts/check_stage6_visual.py": "3d59c5c990343d9495b4f42417597f56907506bc4b18805146e5de797bd55825"
+  }
+}

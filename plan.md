@@ -1,5 +1,9 @@
 # Milestone 3 implementation plan
 
+**UI redesign, 7 December 2026:** the user approved the reference-based **Huksha** design. The former Pit Wall AI name is superseded. The implementation uses charcoal surfaces and red accents, compact navigation, and a bottom composer with both answer-model selectors. Desktop verification is in scope; mobile checks were explicitly skipped by the user. Functional requirements below remain unchanged.
+
+**Stage 6 update, 7 December 2026:** the Streamlit application, session orchestration, validation and JSONL persistence are implemented. Offline and live application QA each pass 39/44 cases; five existing classifier/entity failures remain documented for Stage 7. The approved Huksha redesign passes desktop browser checks and three UI regression tests; mobile checks were skipped by request. See [Stage 6 handoff](docs/stage6.md), [integration verification](docs/stage6-verification.json), and [redesign verification](docs/huksha-ui-verification.json). Stages 7–8 remain outstanding; no human ratings or live LLM benchmark results were fabricated.
+
 **Stages 1–5 are complete for their planned scope.** The malformed Groq `choices` fix preserves both chat columns and validated usage; both column orders pass real-SDK regression tests. Member 4 owns persistence of `prompt_too_large` and `component_error` during Stage 6. The six live smoke responses and earlier verification results remain preserved. [Review items and acceptance tests](docs/stage5.md#open-review-items) · [V3 verification](docs/stage5-verification-v3.json)
 
 Stages 6–8 cover application integration, the full benchmark, the measured improvement experiment and submission. Prior stage records preserve the original classifier results and limitations. [Stage 1](docs/stage1.md) · [Stage 2](docs/stage2.md) · [Stage 3](docs/stage3.md) · [Stage 4](docs/stage4.md)

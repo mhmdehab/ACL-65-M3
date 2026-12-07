@@ -1,6 +1,10 @@
 # Local Python environment
 .venv/
 
+# Project-local agent skills and configuration
+/.agents/
+/.codex/
+
 # Local credentials and configuration (including the misspelled variant)
 config.txt
 cofig.txt
