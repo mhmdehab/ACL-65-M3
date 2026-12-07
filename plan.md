@@ -1,6 +1,6 @@
 # Milestone 3 implementation plan
 
-**Stages 1–4 are complete for their planned scope. Stage 5 sign-off has one open fix.** Member 3 must handle a malformed Groq `choices` object without losing either chat column. Member 4 owns persistence of `prompt_too_large` and `component_error` during Stage 6. The six live smoke responses and v2 offline results remain recorded. [Fixes and acceptance tests](docs/stage5.md#open-review-items) · [V2 verification](docs/stage5-verification-v2.json)
+**Stages 1–5 are complete for their planned scope.** The malformed Groq `choices` fix preserves both chat columns and validated usage; both column orders pass real-SDK regression tests. Member 4 owns persistence of `prompt_too_large` and `component_error` during Stage 6. The six live smoke responses and earlier verification results remain preserved. [Review items and acceptance tests](docs/stage5.md#open-review-items) · [V3 verification](docs/stage5-verification-v3.json)
 
 Stages 6–8 cover application integration, the full benchmark, the measured improvement experiment and submission. Prior stage records preserve the original classifier results and limitations. [Stage 1](docs/stage1.md) · [Stage 2](docs/stage2.md) · [Stage 3](docs/stage3.md) · [Stage 4](docs/stage4.md)
 

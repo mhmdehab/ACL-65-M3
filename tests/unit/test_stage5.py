@@ -105,6 +105,43 @@ def test_sdk_invalid_json_preserves_both_qa_columns(bad_column):
     assert kept.result.status == "generated" and kept.result.answer == "Kept model answer."
 
 
+@pytest.mark.parametrize("bad_column", [0, 1])
+@pytest.mark.parametrize("choices", [{}, {"private": "provider body"}, [], None, "invalid"])
+def test_sdk_malformed_choices_preserves_both_qa_columns(bad_column, choices):
+    understanding, retrieval = ready()
+    requested_models = []
+
+    def respond(request):
+        model = json.loads(request.content)["model"]
+        requested_models.append(model)
+        if model == MODELS[bad_column]:
+            return httpx.Response(200, json={"choices": choices, "private": "provider body",
+                "usage": {"prompt_tokens": 12, "completion_tokens": 8, "total_tokens": 20,
+                          "completion_tokens_details": {"reasoning_tokens": 3}}})
+        return httpx.Response(200, json={"choices": [{"index": 0, "finish_reason": "stop",
+            "message": {"role": "assistant", "content": "Kept model answer."}}]})
+
+    with Groq(api_key="fixture", max_retries=0, http_client=httpx.Client(
+            transport=httpx.MockTransport(respond))) as client:
+        out = answer_question("Wins?", understanding, retrieval, MODELS[:2], adapter=GroqAdapter(client))
+
+    assert requested_models == [model.value for model in MODELS[:2]]
+    failed, kept = out.calls[bad_column], out.calls[1 - bad_column]
+    assert failed.result.status == "fallback"
+    assert failed.result.error_message == "API connection error"
+    assert failed.result.answer == qa_answer(out.snapshot)
+    assert [attempt.category for attempt in failed.attempts] == ["malformed_response"]
+    assert failed.result.usage.input_tokens == 12
+    assert failed.result.usage.output_tokens == 8
+    assert failed.result.usage.total_tokens == 20
+    assert failed.result.usage.reasoning_tokens == 3
+    assert failed.attempts[0].usage == failed.result.usage
+    assert "provider body" not in repr(out)
+    assert kept.result.status == "generated" and kept.result.answer == "Kept model answer."
+    assert out.llm_results[bad_column] == failed.result
+    assert out.llm_results[1 - bad_column] == kept.result
+
+
 @pytest.mark.parametrize("use_http_date", [False, True])
 def test_matrix_cooldown_survives_resume(tmp_path, monkeypatch, use_http_date):
     now = [1_800_000_000.0]

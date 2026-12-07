@@ -1,10 +1,10 @@
 # Project context for a new chat
 
-Last updated: **6 December 2026**, Africa/Cairo.
+Last updated: **7 December 2026**, Africa/Cairo.
 
 ## Start here
 
-**Stage 5 generation is implemented.** The six authorized Groq smoke calls succeeded. The v2 dataset contains 15 scored prediction forms with 27 populated pre-race graph results and three verified empty histories. Its matching two-rater template contains 240 rows. The full live comparison and human ratings belong to Stage 7. [Stage 5 handoff](docs/stage5.md) · [V2 verification](docs/stage5-verification-v2.json)
+**Stage 5 generation is complete.** Malformed Groq choices now produce a sanitized factual fallback without losing either chat column or validated usage. V3 offline verification passes 225 tests and 60 subtests, all 372 synthetic generation cells and their cached replay. The six authorized Groq smoke calls remain preserved; no new live provider calls were needed for this fix. The v2 dataset contains 15 scored prediction forms with 27 populated pre-race graph results and three verified empty histories. Its matching two-rater template contains 240 rows. Stage 6 owns session/UI integration and persistence of `prompt_too_large` and `component_error`; the full live comparison and human ratings belong to Stage 7. [Stage 5 handoff](docs/stage5.md) · [V3 verification](docs/stage5-verification-v3.json)
 
 This repository implements a Formula 1 Graph-RAG assistant with Streamlit views for grounded question answering and podium prediction with live SHAP explanations. The application itself is not implemented yet.
 

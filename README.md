@@ -1,6 +1,6 @@
 # Formula 1 Graph-RAG assistant
 
-**Stage 5 grounded generation is available for integration.** All three approved Groq models answered the live smoke case in both prompt styles. The comparison runner, frozen prediction forms and blank human-rating sheet are ready. [Stage 5 interfaces, commands and verification](docs/stage5.md)
+**Stage 5 grounded generation is complete and available for integration.** All three approved Groq models answered the live smoke case in both prompt styles. Malformed provider choices now preserve both chat columns, with passing regression tests. The comparison runner, frozen prediction forms and blank human-rating sheet are ready. [Stage 5 interfaces, commands and verification](docs/stage5.md)
 
 Milestone 3 combines grounded graph question answering with podium prediction and live SHAP explanations. [plan.md](plan.md) defines the requirements and implementation sequence.
 

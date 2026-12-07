@@ -1,15 +1,15 @@
 # Stage 5 grounded generation
 
-The generation layer accepts one resolved graph request or one scored prediction. The three-model Groq smoke run succeeded on 6 December 2026. The v2 verifier checks the full offline comparison, the saved rating template, and the regression tests for malformed provider responses and rate-limited runs. [V2 verification](stage5-verification-v2.json)
+**Stage 5 is complete for its planned scope as of 7 December 2026.** The generation layer accepts one resolved graph request or one scored prediction. The three-model Groq smoke run succeeded on 6 December 2026. V3 verification passes 225 tests and 60 subtests, generates 372 synthetic comparison cells (36 skipped), replays all 372 from cache, and validates the 240-row blank rating template. Earlier verification and live smoke evidence remain unchanged. [V3 verification](stage5-verification-v3.json)
 
 ## Open review items
 
-### Stage 5 — isolate malformed Groq replies (Member 3)
+### Stage 5 — isolate malformed Groq replies (Member 3, complete)
 
-A simulated HTTP 200 with body `{"choices": {}}` reaches `reply.choices[0]` in `GroqAdapter.generate` and raises `KeyError`. In the first column this prevents the second call. In the second column it prevents the caller from receiving the successful first answer.
+A simulated HTTP 200 with body `{"choices": {}}` previously reached `reply.choices[0]` in `GroqAdapter.generate` and raised `KeyError`. Regression tests reproduced the loss of either chat column before the fix. The adapter now validates the choices shape before indexing it.
 
-- [ ] In `src/f1_assistant/llm/groq_adapter.py`, validate that the SDK returned a nonempty list of choices before accessing index zero. Route an invalid shape through the existing `malformed_response` branch. Preserve any validated usage, return the factual fallback with exactly `API connection error`, and keep the provider body out of the result.
-- [ ] Add a regression beside the invalid-JSON test in `tests/unit/test_stage5.py`. Use the real SDK with `httpx.MockTransport`, return the malformed object for one selected model and a valid completion for the other, then swap them. In both orders assert that both calls ran, the failed column contains the fallback and sanitized error, and the successful column retains its answer.
+- [x] Validate that the SDK returned a nonempty list of choices before accessing index zero in `src/f1_assistant/llm/groq_adapter.py`. Invalid shapes use the existing `malformed_response` branch, preserve validated usage, and return the factual fallback with exactly `API connection error`, without exposing the provider body.
+- [x] Add real-SDK regressions using `httpx.MockTransport` in `tests/unit/test_stage5.py`. Empty/nonempty objects, an empty list, null and a string are tested in both column orders. All ten cases verify both calls ran, the failed column contains the exact fallback and sanitized error, usage is retained, and the successful column retains its answer.
 
 ### Stage 6 — persist deterministic turn outcomes (Member 4)
 
@@ -58,7 +58,7 @@ The user confirmed the free tier. Account preflight found all three exact IDs an
 | Timing | Monotonic wall time around each call, measured sleep time, and total elapsed generation time including retries. Missing credentials have no inference latency. |
 | Usage | Provider prompt, completion, total and optional reasoning counts. Reasoning counts are part of completions. Missing measurements remain null. |
 
-Invalid JSON from the SDK gives the affected column its factual fallback and the public message `API connection error`. A valid JSON reply with an object in the `choices` field still needs the Stage 5 fix above.
+Invalid JSON or an invalid `choices` shape from the SDK gives the affected column its factual fallback and the public message `API connection error`. Validated usage is retained and the other column can still return its successful answer.
 
 If a rate limit exhausts retries or a transient failure requests a longer wait, the comparison runner saves the attempted cell and a cooldown deadline in the same SQLite transaction. It pauses the entire run because the limit may apply to the account. The CLI prints the remaining seconds and exits with status 2. Resume the same file with `--resume` after that delay. An early resume checks the stored deadline before issuing a request. Completed responses remain available for replay during the cooldown.
 

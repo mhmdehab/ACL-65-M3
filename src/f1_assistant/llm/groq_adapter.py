@@ -125,7 +125,10 @@ class GroqAdapter:
                 elapsed = (self.clock() - start) * 1000
                 try:
                     usage = _usage(reply)
-                    choice = reply.choices[0]
+                    choices = reply.choices
+                    if not isinstance(choices, list) or not choices:
+                        raise ValueError("Expected a nonempty choices list")
+                    choice = choices[0]
                     answer = choice.message.content
                     if (not isinstance(answer, str) or not answer.strip()
                             or choice.finish_reason != "stop" or getattr(choice.message, "tool_calls", None)):
