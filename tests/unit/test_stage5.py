@@ -70,6 +70,23 @@ def test_qa_share_messages_keep_partial_success_and_snapshot_immutable():
     assert client.chat.completions.create.call_count == 2
 
 
+def test_output_limit_uses_factual_fallback_and_records_reason():
+    understanding, retrieval = ready()
+    client = Mock()
+    limited = reply("")
+    limited.choices[0].finish_reason = "length"
+    client.chat.completions.create.return_value = limited
+    output = answer_question("Wins?", understanding, retrieval, MODELS[:2], adapter=GroqAdapter(client))
+
+    assert output.status == "api_fallback"
+    assert all(call.attempts[0].category == "output_limit" for call in output.calls)
+    assert all(call.result.answer == qa_answer(output.snapshot) for call in output.calls)
+    assert all(call.result.error_message == "API connection error" for call in output.calls)
+    assert all(call.result.usage.output_tokens == 8 for call in output.calls)
+    assert all(call.kwargs["max_completion_tokens"] == 4096
+               for call in client.chat.completions.create.call_args_list)
+
+
 @pytest.mark.parametrize("status", ["refused","clarification","prediction_handoff","component_error","no_data","database_error"])
 def test_gating(status):
     u, result = ready()

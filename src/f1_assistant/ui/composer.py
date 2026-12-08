@@ -8,19 +8,21 @@ from streamlit.components.v2 import component
 from f1_assistant.contracts import LLMModelId
 
 ASSETS = Path(__file__).with_name('assets')
-_composer = component(
-    'race_composer',
-    html='<div class="composer-root"></div>',
-    css=(ASSETS / 'composer.css').read_text(encoding='utf-8'),
-    js=(ASSETS / 'composer-template.js').read_text(encoding='utf-8').replace('export function', 'function')
-       + (ASSETS / 'composer.js').read_text(encoding='utf-8'),
-)
 
 
-def chat_composer():
+def chat_composer(*, latest_reply_id=None):
+    # Read assets on reruns so a running server does not retain import-time JS.
+    _composer = component(
+        'race_composer',
+        html='<div class="composer-root"></div>',
+        css=(ASSETS / 'composer.css').read_text(encoding='utf-8'),
+        js=(ASSETS / 'composer-template.js').read_text(encoding='utf-8').replace('export function', 'function')
+           + (ASSETS / 'composer.js').read_text(encoding='utf-8'),
+    )
     models = [m.value for m in LLMModelId]
     result = _composer(key='race_input', data={
         'instance': st.session_state.setdefault('composer_instance', str(uuid4())),
+        'latest_reply_id': latest_reply_id,
         'a': st.session_state.get('model_a', models[0]),
         'b': st.session_state.get('model_b', models[1]),
         'mode': st.session_state.get('chat_style', 'zero_shot'),

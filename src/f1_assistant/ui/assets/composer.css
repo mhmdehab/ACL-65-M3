@@ -2,6 +2,7 @@
 
 a{color:#ff6b6b}a:hover{color:#ff9a9a}
 textarea::placeholder{color:#9a9ca1}
+textarea{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
 .box:focus-within{border-color:#76787e !important}
 .hov:hover{border-color:#76787e !important}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}

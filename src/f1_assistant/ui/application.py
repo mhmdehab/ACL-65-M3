@@ -1,5 +1,6 @@
 """Huksha's two Streamlit views. Mutable state belongs to this browser session."""
 from uuid import uuid4
+from html import escape
 
 import streamlit as st
 
@@ -30,6 +31,17 @@ def reset():
     for key in list(st.session_state):
         if key not in ("runtime", "prediction_resources"):
             del st.session_state[key]
+    st.session_state["sidebar_mode"] = "Chat"
+    st.session_state["view"] = "Chat"
+
+
+def _context_card(label, value, detail):
+    st.markdown(
+        '<div class="sidebar-context-card">'
+        f'<div class="sidebar-context-label">{escape(label)}</div>'
+        f'<div class="sidebar-context-value">{escape(str(value))}</div>'
+        f'<div class="sidebar-context-detail">{escape(detail)}</div>'
+        '</div>', unsafe_allow_html=True)
 
 
 def sidebar(state):
@@ -38,38 +50,39 @@ def sidebar(state):
         if st.button("New chat", icon=":material/add:", key="new_chat", width="stretch", disabled=bool(state.unsaved)):
             reset()
             st.rerun()
-        st.radio("Workspace", ["Chat", "Podium Prediction"], key="view", label_visibility="collapsed")
-        st.divider()
-        with st.container(key="history"):
-            st.markdown('<p class="sidebar-heading">This conversation</p>', unsafe_allow_html=True)
-            if not state.turns:
-                st.caption("Your questions will appear here")
-            for turn in list(state.turns.values())[-12:]:
-                if st.button(turn.message[:45], key=f"history_{turn.turn_id}", width="stretch"):
-                    st.session_state["inspect_turn"] = turn.turn_id
-        with st.container(key="session_context"):
-            with st.expander("Session context", expanded=bool(state.pending), icon=":material/layers:"):
+        st.radio("Sidebar mode", ["Chat", "Context"], key="sidebar_mode",
+                 horizontal=True, label_visibility="collapsed")
+        with st.container(key="sidebar_middle"):
+            if st.session_state["sidebar_mode"] == "Chat":
+                st.radio("Workspace", ["Chat", "Podium Prediction"], key="view", label_visibility="collapsed")
+                st.divider()
+                with st.container(key="history"):
+                    st.markdown('<p class="sidebar-heading">This conversation</p>', unsafe_allow_html=True)
+                    if not state.turns:
+                        st.caption("Your questions will appear here")
+                    for turn in list(state.turns.values())[-12:]:
+                        if st.button(turn.message, key=f"history_{turn.turn_id}", width="stretch"):
+                            st.session_state["inspect_turn"] = turn.turn_id
+            else:
                 context = state.context
-                st.caption(f"Intent: {context.intent or 'None yet'}")
-                if context.entities:
-                    e = context.entities
-                    for slot in ("driver", "driver_a", "driver_b", "constructor", "race", "circuit"):
-                        ref = getattr(e, slot)
-                        if ref:
-                            st.caption(f"{slot.replace('_', ' ').title()}: {ref.name} · ID {ref.canonical_id} · {ref.source}")
-                    if e.scope:
-                        st.caption(f"Scope: {scope_label(e.scope)} · {e.scope.source}")
-                if state.understanding:
-                    latest = next(reversed(state.understanding.values()))
-                    reused = [k for k, v in latest.slot_provenance.items() if v == "cache"]
-                    st.caption("Reused fields: " + (", ".join(reused) or "None"))
-                if state.pending:
-                    st.caption("Awaiting clarification: " + state.pending.question)
+                intent = context.intent.value if context.intent else "None yet"
+                st.markdown('<div class="sidebar-context-heading"><h2>Session context</h2>'
+                            f'<span>{escape(intent)}</span></div>', unsafe_allow_html=True)
+                entities = context.entities
+                _context_card("Intent", intent, "Current session")
+                for label, slot in (("Driver", "driver"), ("Race", "race"), ("Circuit", "circuit")):
+                    ref = getattr(entities, slot) if entities else None
+                    _context_card(label, ref.name if ref else "None yet",
+                                  f"ID {ref.canonical_id} ? {ref.source}" if ref else "No value in session")
+                scope = entities.scope if entities else None
+                _context_card("Scope", scope_label(scope) if scope else "None yet",
+                              scope.source if scope else "No value in session")
+                latest = next(reversed(state.understanding.values())) if state.understanding else None
+                reused = [k.replace("_", " ") for k, v in latest.slot_provenance.items() if v == "cache"] if latest else []
+                _context_card("Reused fields", ", ".join(reused) or "None", "From latest turn")
                 st.json(to_json_value(context), expanded=False)
                 st.caption("Names from the source dataset. Answers query the race graph.")
-            if not state.turns:
-                st.caption("No active context")
-        st.markdown('<div class="sidebar-footer"><span>⚑</span> Formula 1 assistant</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sidebar-footer"><span>&#9873;</span> Formula 1 assistant</div>', unsafe_allow_html=True)
 
 
 def chat_view(state, runtime, store):
@@ -84,6 +97,8 @@ def chat_view(state, runtime, store):
             with st.chat_message("user"):
                 st.write(turn.message)
             with st.chat_message("assistant", avatar=logo_svg()):
+                st.markdown(f'<span class="chat-answer-start" data-turn-id="{turn.turn_id}"></span>',
+                            unsafe_allow_html=True)
                 turn_context(turn, state.understanding.get(turn.turn_id))
                 answers(turn)
                 if turn.retrieval:
@@ -95,7 +110,10 @@ def chat_view(state, runtime, store):
                         st.rerun()
         pending_message = st.container()
     with st.container(key="composer"):
-        message, model_a, model_b, prompt_style = chat_composer()
+        completed = [turn.turn_id for turn in state.turns.values()
+                     if turn.prediction is None and turn.status != "validation_error"]
+        message, model_a, model_b, prompt_style = chat_composer(
+            latest_reply_id=completed[-1] if completed else None)
     if message:
         if not state.turns:
             welcome.empty()
@@ -244,7 +262,7 @@ def main(root):
     st.set_page_config(page_title="Huksha · Formula 1 assistant", page_icon=logo_svg(), layout="wide", initial_sidebar_state="auto")
     st.markdown(CSS, unsafe_allow_html=True)
     # Detach values from Streamlit's cleanup when their view is not rendered.
-    retained = {"mode", "ml_model", "race_id", "driver_id", "model_a", "model_b",
+    retained = {"mode", "view", "ml_model", "race_id", "driver_id", "model_a", "model_b",
                 "explanation_model", "chat_style", "prediction_style"}
     for key in list(st.session_state):
         if key in retained or key.startswith("feature_"):

@@ -130,6 +130,10 @@ class GroqAdapter:
                         raise ValueError("Expected a nonempty choices list")
                     choice = choices[0]
                     answer = choice.message.content
+                    if choice.finish_reason == "length":
+                        category = "output_limit"
+                        attempts.append(Attempt(category, elapsed, usage=usage))
+                        break
                     if (not isinstance(answer, str) or not answer.strip()
                             or choice.finish_reason != "stop" or getattr(choice.message, "tool_calls", None)):
                         raise ValueError("Incomplete final answer")

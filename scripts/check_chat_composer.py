@@ -57,6 +57,33 @@ def main():
                 print("Welcome screenshot saved", flush=True)
                 setup = page.get_by_role("button", name="Race setup", exact=True)
                 area = page.get_by_role("textbox", name="Your question")
+                one_line = area.bounding_box()['height']
+                area.fill('fefv' * 40)
+                page.wait_for_timeout(200)
+                assert area.bounding_box()['height'] > one_line
+                assert area.evaluate('e => e.scrollWidth <= e.clientWidth')
+                area.fill('')
+                page.wait_for_timeout(200)
+                composer_bottom = page.locator('.st-key-composer').bounding_box()
+                area.fill('\n'.join(['A line of text'] * 5))
+                page.wait_for_timeout(200)
+                assert abs(area.bounding_box()['height'] - one_line * 5) < 2
+                grown = page.locator('.st-key-composer').bounding_box()
+                assert abs(composer_bottom['y'] - grown['y'] - one_line * 4) < 2
+                assert area.evaluate('e => getComputedStyle(e).overflowY') == 'hidden'
+                area.fill('\n'.join(['A line of text'] * 12))
+                page.wait_for_timeout(200)
+                assert abs(area.bounding_box()['height'] - one_line * 5) < 2
+                assert area.evaluate('e => getComputedStyle(e).overflowY') == 'auto'
+                assert area.evaluate('e => e.scrollHeight > e.clientHeight')
+                area.fill('A long wrapped question ' * 100)
+                page.wait_for_timeout(200)
+                assert abs(area.bounding_box()['height'] - one_line * 5) < 2
+                area.fill('Short')
+                page.wait_for_timeout(200)
+                assert abs(area.bounding_box()['height'] - one_line) < 2
+                area.fill('')
+                print('PASS: input grows to five lines, scrolls beyond the cap, and shrinks', flush=True)
                 assert page.get_by_role("button", name="Send", exact=True).is_disabled()
                 assert page.get_by_role("button", name="Compare two drivers", exact=True).count() == 0
                 area.fill("Compare two drivers")
@@ -121,6 +148,15 @@ def main():
                 assert main.evaluate('e => e.getBoundingClientRect().bottom') <= fixed['y'] + 1
                 assert page.locator('[data-testid="stChatMessage"]').last.evaluate(
                     'e => e.getBoundingClientRect().bottom') <= fixed['y']
+                area.fill('\n'.join(['Draft line'] * 5))
+                page.wait_for_timeout(300)
+                raised = page.locator('.st-key-composer').bounding_box()
+                assert raised['y'] < fixed['y'] - 90
+                assert main.evaluate('e => e.getBoundingClientRect().bottom') <= raised['y'] + 1
+                assert page.locator('[data-testid="stChatMessage"]').last.evaluate(
+                    'e => e.getBoundingClientRect().bottom') <= raised['y']
+                area.fill('')
+                page.wait_for_timeout(300)
                 main.evaluate('e => e.scrollTop = 0')
                 page.wait_for_timeout(300)
                 assert abs(page.locator('.st-key-composer').bounding_box()['y'] - fixed['y']) < 2
@@ -138,6 +174,9 @@ def main():
                 page.screenshot(path=str(destination / 'chat-scroll.png'))
                 # Simulate a long arriving reply without requiring a live provider.
                 latest = page.locator('[data-testid="stChatMessage"]').last
+                reply_id = latest.locator('.chat-answer-start').get_attribute('data-turn-id')
+                assert page.locator('.composer-root').evaluate(
+                    'e => e.composerState.targetTurnId') == reply_id
                 latest.evaluate("""e => {
                     const content = document.createElement('div');
                     content.style.height = '1800px';
@@ -145,7 +184,9 @@ def main():
                     e.appendChild(content);
                 }""")
                 page.wait_for_timeout(500)
-                assert abs(latest.bounding_box()['y'] - main.bounding_box()['y'] - 64) < 5
+                assert abs(latest.bounding_box()['y'] - main.bounding_box()['y'] - 64) < 5, {
+                    'answer': latest.bounding_box(), 'main': main.bounding_box(),
+                    'scroll': main.evaluate('e => e.scrollTop')}
                 assert main.evaluate('e => e.scrollHeight - e.clientHeight - e.scrollTop > 500')
                 main.hover()
                 page.mouse.wheel(0, 300)

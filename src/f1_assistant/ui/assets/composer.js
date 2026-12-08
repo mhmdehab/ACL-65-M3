@@ -1,14 +1,36 @@
 export default function({parentElement, data, setTriggerValue}) {
   const host = parentElement.querySelector('.composer-root');
   if (host.instance !== data.instance) {host.composerState=null; host.instance=data.instance;}
-  const s = host.composerState ||= {a:data.a, b:data.b, mode:data.mode, text:'', open:false, menu:null};
+  const s = host.composerState ||= {a:data.a, b:data.b, mode:data.mode, text:'', open:false, menu:null,
+    lastReplyId:data.latest_reply_id, targetTurnId:data.latest_reply_id, follow:!!data.latest_reply_id};
+  // A completed answer is a separate scroll event from sending the question.
+  // This also survives Streamlit replacing the pending spinner on a rerun.
+  if (data.latest_reply_id && data.latest_reply_id !== s.lastReplyId) {
+    s.lastReplyId = data.latest_reply_id;
+    s.targetTurnId = data.latest_reply_id;
+    s.follow = true;
+  }
   const models = data.models;
   const workspace = document.querySelector('.st-key-chat_workspace');
   const messages = document.querySelector('.st-key-chat_messages');
   const composer = document.querySelector('.st-key-composer');
   const main = document.querySelector('[data-testid="stMain"]');
-  const replies = () => messages?.querySelectorAll(
-    '[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarCustom"])') || [];
+  const replies = () => messages?.querySelectorAll('.chat-answer-start') || [];
+  let measuredInput, measuredText, measuredWidth;
+  const resizeInput = () => {
+    const input = host.querySelector('textarea');
+    if (!input) return;
+    const width = input.getBoundingClientRect().width;
+    if (input === measuredInput && input.value === measuredText && width === measuredWidth) return;
+    measuredInput = input; measuredText = input.value; measuredWidth = width;
+    const lineHeight = parseFloat(getComputedStyle(input).lineHeight);
+    const scrollTop = input.scrollTop;
+    input.style.height = '0px';
+    const height = Math.max(lineHeight, input.scrollHeight);
+    input.style.height = `${Math.min(height, lineHeight * 5)}px`;
+    input.style.overflowY = height > lineHeight * 5 ? 'auto' : 'hidden';
+    input.scrollTop = scrollTop;
+  };
   let frame;
   const layout = () => {
     cancelAnimationFrame(frame);
@@ -18,13 +40,21 @@ export default function({parentElement, data, setTriggerValue}) {
       const width = Math.min(760, bounds.width);
       composer.style.setProperty('--composer-left', `${bounds.left + (bounds.width-width)/2}px`);
       composer.style.setProperty('--composer-width', `${width}px`);
+      resizeInput();
+      const atBottom = main.scrollHeight - main.clientHeight - main.scrollTop < 5;
+      const composerHeight = `${composer.offsetHeight}px`;
+      const heightChanged = main.style.getPropertyValue('--composer-height') !== composerHeight;
       // Reserve a separate viewport region for the composer. The main page
       // remains the only scroll owner and clips messages above this region.
-      main.style.setProperty('--composer-height', `${composer.offsetHeight}px`);
+      main.style.setProperty('--composer-height', composerHeight);
+      if (heightChanged && atBottom && !s.follow) main.scrollTop = main.scrollHeight;
       if (s.follow) {
         const answers = replies();
-        if (answers.length >= s.targetReply) {
-          const answer = answers[answers.length - 1];
+        const marker = s.targetTurnId
+          ? Array.from(answers).find(el => el.dataset.turnId === s.targetTurnId)
+          : answers.length >= s.targetReply ? answers[answers.length - 1] : null;
+        if (marker) {
+          const answer = marker.closest('[data-testid="stChatMessage"]');
           // Keep the beginning of the new answer below the app header as it
           // grows, rather than chasing its bottom through a long response.
           main.scrollTop += answer.getBoundingClientRect().top - main.getBoundingClientRect().top - 64;
@@ -73,6 +103,8 @@ export default function({parentElement, data, setTriggerValue}) {
       trigBorder:s.open ? '#d91a1a' : '#45474d',trigBg:s.open ? '#d91a1a' : '#202124',
       sendBg:empty ? '#55575d' : '#ff2d2d',sendCursor:empty ? 'default' : 'pointer'});
     host.querySelector('textarea').value = s.text;
+    resizeInput();
+    layout();
     if (focus) host.querySelector(focus)?.focus();
   };
   const send = () => {
@@ -80,6 +112,7 @@ export default function({parentElement, data, setTriggerValue}) {
     const submission = {text:s.text,a:s.a,b:s.b,mode:s.mode};
     s.text=''; s.open=false; s.menu=null;
     s.follow=true;
+    s.targetTurnId=null;
     s.targetReply=replies().length + 1;
     draw('textarea');
     layout();
@@ -104,6 +137,8 @@ export default function({parentElement, data, setTriggerValue}) {
   host.oninput = e => {
     if (e.target.tagName !== 'TEXTAREA') return;
     s.text=e.target.value;
+    resizeInput();
+    layout();
     const button=host.querySelector('[aria-label="Send"]'), empty=!s.text.trim();
     button.disabled=empty; button.style.background=empty ? '#55575d' : '#ff2d2d';
     button.style.cursor=empty ? 'default' : 'pointer';

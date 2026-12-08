@@ -28,6 +28,8 @@ Historical fields come from M1 CSVs using prior-race standings and the previous 
 
 Conversation state is isolated per browser session. **New Chat** clears its context and draft; existing JSONL logs remain in ignored `logs/`. A page reload can start a new session; logs are audit records, not automatic session restoration. Save failures are displayed with a retry action.
 
+Input and output token usage appears directly beneath each model's answer in Chat and beneath prediction explanations. Select a message under **This conversation** to review its saved counts. Counts come from the provider and include the full prompt, not just the user's text. Responses that skip the LLM display zero; missing provider counts display **unavailable**. Usage is also retained in each model result's `usage` field in the existing session JSONL logs.
+
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe scripts/check_stage6.py --output .cache/stage6/qa-new.json

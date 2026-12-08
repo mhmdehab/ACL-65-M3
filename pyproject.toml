@@ -19,6 +19,7 @@ dependencies = [
     "matplotlib==3.11.2",
     "networkx==3.7",
     "streamlit",
+    "markdown-it-py==4.3.0",
     "sentence-transformers",
     "torch==2.15.0+cpu",
     "groq",

@@ -1,5 +1,7 @@
 """Evidence and results, rendered from the exact persisted turn."""
 from html import escape
+from base64 import b64encode
+from io import BytesIO
 
 import matplotlib
 matplotlib.use("Agg")  # Streamlit renders PNGs on worker threads; never initialize Tk.
@@ -7,6 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import networkx as nx
 import streamlit as st
+from markdown_it import MarkdownIt
 
 from f1_assistant.serialization import to_json_value
 
@@ -63,10 +66,17 @@ def answers(turn):
                 if result.error_message:
                     st.error(result.error_message)
                 st.markdown(result.answer)
+                usage = result.usage
+                input_tokens = usage.input_tokens if usage else None
+                output_tokens = usage.output_tokens if usage else None
+                input_label = f"{input_tokens:,}" if input_tokens is not None else "unavailable"
+                output_label = f"{output_tokens:,}" if output_tokens is not None else "unavailable"
+                st.caption(f"Tokens · Input: {input_label} · Output: {output_label}")
                 latency = f"{result.latency_ms:.0f} ms" if result.latency_ms is not None else "latency unavailable"
                 st.caption(f"{result.status} · {latency}")
     elif turn.deterministic_answer:
         st.markdown(turn.deterministic_answer)
+        st.caption("Tokens · Input: 0 · Output: 0 · No LLM call")
 
 
 def trace(result, *, turn=None):
@@ -142,19 +152,77 @@ def prediction_result(turn):
         answers(turn)
         return
     st.caption(f"{result.request.scenario.upper()} · {result.request.model_id.value}")
-    a, b, c = st.columns(3)
-    a.metric("Podium probability", f"{result.probability:.1%}")
-    b.metric("Predicted class", "Podium" if result.predicted_podium else "Not podium")
-    c.metric("Saved threshold", f"{result.threshold:.3f}")
-    plot, explanation = st.columns(2)
-    with plot:
-        fig = waterfall(result.explanation)
-        st.pyplot(fig)
+    probability_pct = max(0.0, min(100.0, result.probability * 100))
+    threshold_pct = max(0.0, min(100.0, result.threshold * 100))
+    gap = abs(result.probability - result.threshold) * 100
+    position = "above" if result.probability >= result.threshold else "below"
+    class_label = "Podium" if result.predicted_podium else "Not podium"
+    class_style = "positive" if result.predicted_podium else "negative"
+    summary_html = (
+        '<div class="prediction-summary">'
+        '<div class="prediction-summary-row">'
+        '<div class="prediction-summary-label"><span aria-hidden="true">◉</span> Podium probability</div>'
+        f'<div class="prediction-summary-main"><strong>{result.probability:.1%}</strong>'
+        '<div class="prediction-progress" role="img" '
+        f'aria-label="Probability {result.probability:.1%}; threshold {result.threshold:.1%}">'
+        f'<span class="prediction-progress-fill" style="width:{probability_pct:.2f}%"></span>'
+        f'<span class="prediction-progress-marker" style="left:{threshold_pct:.2f}%"></span>'
+        '</div></div>'
+        '<p class="prediction-summary-helper">Yellow tick marks the decision threshold</p></div>'
+        '<div class="prediction-summary-row">'
+        '<div class="prediction-summary-label"><span aria-hidden="true">●</span> Predicted class</div>'
+        f'<div class="prediction-summary-main"><span class="prediction-class {class_style}">'
+        f'<span class="prediction-class-dot" aria-hidden="true"></span>{class_label}</span></div>'
+        f'<p class="prediction-summary-helper">{gap:.1f} percentage points {position} threshold</p></div>'
+        '<div class="prediction-summary-row">'
+        '<div class="prediction-summary-label"><span aria-hidden="true">│</span> Saved threshold</div>'
+        f'<div class="prediction-summary-main"><strong>{result.threshold:.3f}</strong></div>'
+        '<p class="prediction-summary-helper">Predict podium when probability ≥ threshold</p></div>'
+        '</div>')
+    fig = waterfall(result.explanation)
+    buffer = BytesIO()
+    try:
+        fig.savefig(buffer, format="png", dpi=130, facecolor=fig.get_facecolor())
+    finally:
         plt.close(fig)
-    with explanation:
-        st.subheader("What the model relied on")
-        answers(turn)
-        st.caption("Contributions describe model behavior, not causes. Units are log-odds, not percentage points.")
+    chart = b64encode(buffer.getvalue()).decode("ascii")
+    renderer = MarkdownIt("commonmark", {"html": False}).enable("table")
+    if turn.llm_results:
+        response = turn.llm_results[0]
+        label = f'<div class="prediction-model">{escape(response.model_id.value)}</div>'
+        error = (f'<div class="prediction-error">{escape(response.error_message)}</div>'
+                 if response.error_message else "")
+        body = renderer.render(response.answer)
+        usage = response.usage
+        input_tokens = f"{usage.input_tokens:,}" if usage and usage.input_tokens is not None else "unavailable"
+        output_tokens = f"{usage.output_tokens:,}" if usage and usage.output_tokens is not None else "unavailable"
+        latency = f"{response.latency_ms:.0f} ms" if response.latency_ms is not None else "latency unavailable"
+        details = (f'<p class="prediction-meta">Tokens · Input: {input_tokens} · Output: {output_tokens}'
+                   f'<br>{escape(response.status)} · {latency}</p>')
+    else:
+        label = error = ""
+        body = renderer.render(turn.deterministic_answer or "")
+        details = '<p class="prediction-meta">Tokens · Input: 0 · Output: 0 · No LLM call</p>'
+    st.markdown(
+        '<section class="prediction-flow">'
+        '<div class="prediction-overview">'
+        f'{summary_html}'
+        '<a class="prediction-chart" href="#prediction-chart-modal" '
+        'aria-label="Open SHAP chart in a larger view" title="Expand chart">'
+        f'<img src="data:image/png;base64,{chart}" '
+        'alt="SHAP contributions for the scored prediction"></a></div>'
+        '<div id="prediction-chart-modal" class="prediction-chart-modal" role="dialog" '
+        'aria-modal="true" aria-label="Expanded SHAP chart">'
+        '<a class="prediction-modal-backdrop" href="#" aria-label="Close chart"></a>'
+        '<div class="prediction-modal-panel"><a class="prediction-modal-close" href="#" '
+        'aria-label="Close chart">Close ×</a>'
+        f'<img src="data:image/png;base64,{chart}" '
+        'alt="Expanded SHAP contributions for the scored prediction"></div></div>'
+        '<h2>What the model relied on</h2>'
+        f'<div class="prediction-answer">{label}{error}{body}{details}</div>'
+        '<p class="prediction-note">Contributions describe model behavior, not causes. '
+        'Units are log-odds, not percentage points.</p>'
+        '</section>', unsafe_allow_html=True)
     if turn.supporting_retrievals:
         st.subheader("Pre-race supporting facts")
         for support in turn.supporting_retrievals:

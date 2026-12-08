@@ -1,13 +1,14 @@
 from pathlib import Path
 from unittest.mock import patch
 import json
+import pytest
 
 from streamlit.testing.v1 import AppTest
 
 
 def submit(app, message):
     messages = iter([message])
-    def composer():
+    def composer(**kwargs):
         return next(messages, None), "openai/gpt-oss-20b", "openai/gpt-oss-120b", "zero_shot"
     with patch("f1_assistant.ui.application.chat_composer", side_effect=composer):
         app.run()
@@ -25,12 +26,64 @@ from f1_assistant.retrieval.support import PredictionSupportRetriever
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.parametrize("counts, expected", [
+    ((1234, 56), "Tokens · Input: 1,234 · Output: 56"),
+    ((0, 0), "Tokens · Input: 0 · Output: 0"),
+    ((12, None), "Tokens · Input: 12 · Output: unavailable"),
+    (None, "Tokens · Input: unavailable · Output: unavailable"),
+])
+def test_answer_token_usage_visible_and_preserved_on_rerun(counts, expected):
+    def render(counts):
+        from types import SimpleNamespace as NS
+        from f1_assistant.ui.rendering import answers
+        usage = NS(input_tokens=counts[0], output_tokens=counts[1]) if counts else None
+        result = NS(model_id=NS(value="test-model"), error_message=None,
+                    answer="Answer", latency_ms=10, status="generated", usage=usage)
+        answers(NS(llm_results=(result, result), deterministic_answer=None))
+
+    app = AppTest.from_function(render, args=(counts,)).run()
+    assert not app.exception
+    assert [c.value for c in app.caption].count(expected) == 2
+    app.run()
+    assert not app.exception
+    assert [c.value for c in app.caption].count(expected) == 2
+
+
+def test_deterministic_answer_shows_no_llm_usage():
+    def render():
+        from types import SimpleNamespace as NS
+        from f1_assistant.ui.rendering import answers
+        answers(NS(llm_results=None, deterministic_answer="Which driver?"))
+
+    app = AppTest.from_function(render).run()
+    assert not app.exception
+    assert app.caption[0].value == "Tokens · Input: 0 · Output: 0 · No LLM call"
+
+
 def runtime(tmp_path):
     catalog = load_catalog_from_source_csv(ROOT / "Milestone 1/data")
     index = CatalogIndex(catalog, load_alias_config(ROOT / "config/entity-aliases.json"))
     return dict(settings=load_settings(project_root=ROOT, environ={"F1_LOG_DIR": str(tmp_path)}), catalog=catalog,
         index=index, understanding=InputUnderstanding(index, RuleClassifier()),
         retriever=GraphRetriever(None), support=PredictionSupportRetriever(None), adapter=GroqAdapter())
+
+
+def test_sidebar_modes_keep_view_and_show_live_context(tmp_path):
+    with patch("f1_assistant.ui.application.load_runtime", return_value=runtime(tmp_path)):
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+        assert app.radio(key="sidebar_mode").value == "Chat"
+        submit(app, "Predict Norris at the 2024 Miami Grand Prix.")
+        assert app.radio(key="view").value == "Podium Prediction"
+        app.radio(key="sidebar_mode").set_value("Context").run()
+        assert not app.exception and app.session_state["view"] == "Podium Prediction"
+        context_html = " ".join(item.value for item in app.markdown)
+        assert "Session context" in context_html and "podium_prediction" in context_html
+        assert "Lando Norris" in context_html and "Miami Grand Prix" in context_html
+        assert "Names from the source dataset" in " ".join(item.value for item in app.caption)
+        app.run()
+        assert app.radio(key="sidebar_mode").value == "Context"
+        app.radio(key="sidebar_mode").set_value("Chat").run()
+        assert not app.exception and app.radio(key="view").value == "Podium Prediction"
 
 
 def test_chat_handoff_edit_invalidation_reset(tmp_path):
@@ -44,21 +97,24 @@ def test_chat_handoff_edit_invalidation_reset(tmp_path):
         assert not app.session_state["session"].turns[next(reversed(app.session_state["session"].turns))].prediction
         next(b for b in app.button if b.label == "Predict").click().run()
         assert not app.exception
-        assert len(app.metric) == 3
-        probability = app.metric[0].value
+        assert any('class="prediction-summary"' in item.value for item in app.markdown)
+        probability = app.session_state["session"].turns[app.session_state["prediction_turn"]].prediction.probability
         app.run()
-        assert app.metric[0].value == probability
+        assert app.session_state["session"].turns[app.session_state["prediction_turn"]].prediction.probability == probability
         count = len(app.session_state["session"].turns)
         app.number_input(key="feature_grid_position").set_value(999).run()
-        assert len(app.metric) == 0
+        assert not any('class="prediction-summary"' in item.value for item in app.markdown)
         app.radio(key="view").set_value("Chat").run()
         app.radio(key="view").set_value("Podium Prediction").run()
         assert not app.exception and app.number_input(key="feature_grid_position").value == 999
         next(b for b in app.button if b.label == "Predict").click().run()
-        assert not app.exception and app.error and len(app.metric) == 0
+        assert not app.exception and app.error
+        assert not any('class="prediction-summary"' in item.value for item in app.markdown)
         assert len(app.session_state["session"].turns) == count + 1
+        app.radio(key="sidebar_mode").set_value("Context").run()
         app.button(key="new_chat").click().run()
         assert not app.exception and not app.session_state["session"].turns
+        assert app.radio(key="sidebar_mode").value == "Chat"
         assert app.radio(key="view").value == "Chat"
 
 
