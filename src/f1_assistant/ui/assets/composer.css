@@ -1,0 +1,9 @@
+
+
+a{color:#ff6b6b}a:hover{color:#ff9a9a}
+textarea::placeholder{color:#9a9ca1}
+.box:focus-within{border-color:#76787e !important}
+.hov:hover{border-color:#76787e !important}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+:host{display:block}button,textarea{font-family:inherit}button{min-height:44px}svg{flex-shrink:0} .race-composer{line-height:normal} .pop{max-height:calc(100dvh - 250px);overflow:visible} @media(max-height:650px){.pop{max-height:none;position:fixed!important;top:8px;bottom:auto!important;left:0!important}}

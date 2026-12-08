@@ -46,7 +46,7 @@ def main():
                 page = browser.new_page(viewport={"width": 1440, "height": 1000})
                 page.set_default_timeout(30000)
                 page.goto(url)
-                page.get_by_text("Welcome to Huksha", exact=True).wait_for()
+                page.locator(".hero h1").wait_for()
                 page.locator('[data-testid="stApp"][data-test-script-state="notRunning"]').wait_for(timeout=90000)
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(500)

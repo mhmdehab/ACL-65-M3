@@ -10,6 +10,7 @@ from f1_assistant.serialization import to_json_value
 from f1_assistant.session.controller import Session, chat
 from f1_assistant.session.logging import TurnStore
 from f1_assistant.session.prediction import predict
+from .composer import chat_composer
 from .resources import load_runtime, load_prediction_resources
 from .rendering import answers, trace, prediction_result, scope_label, turn_context
 from .style import CSS, brand_html, emblem_html, logo_svg
@@ -72,48 +73,42 @@ def sidebar(state):
 
 
 def chat_view(state, runtime, store):
-    if not state.turns:
-        st.markdown('<div class="hero">' + emblem_html() + '<p>Welcome to Huksha</p><h1>What’s your race question?</h1></div>', unsafe_allow_html=True)
-        suggestions = [
-            ("Driver statistics", "How many points did Hamilton score in 2021?", "How many points did Lewis Hamilton score in 2021?", "bar_chart"),
-            ("Race podiums", "Who made the podium at Germany 2019?", "Who was on the 2019 German Grand Prix podium?", "emoji_events"),
-            ("Podium prediction", "Predict Norris at Miami 2024.", "Predict Norris at the 2024 Miami Grand Prix.", "trending_up"),
-        ]
-        with st.container(key="suggestions"):
-            for col, (label, preview, question, icon) in zip(st.columns(3), suggestions):
-                if col.button(f"**{label}**\n\n{preview}", icon=f":material/{icon}:", key=label, width="stretch", wrap=True):
-                    st.session_state["suggestion"] = question
-    else:
-        st.title("Race conversation")
-    for turn in state.turns.values():
-        if turn.prediction is not None or turn.status == "validation_error":
-            continue
-        with st.chat_message("user"):
-            st.write(turn.message)
-        with st.chat_message("assistant", avatar=logo_svg()):
-            turn_context(turn, state.understanding.get(turn.turn_id))
-            answers(turn)
-            if turn.retrieval:
-                trace(turn.retrieval, turn=turn)
-            if turn.status == "prediction_handoff":
-                if st.button("Review prediction form →", key="open_" + turn.turn_id):
-                    state.prediction_handoff = state.understanding[turn.turn_id].prediction
-                    st.session_state["open_prediction"] = True
-                    st.rerun()
+    with st.container(key="chat_messages"):
+        welcome = st.empty()
+        with welcome.container():
+            if not state.turns:
+                st.markdown('<div class="hero">' + emblem_html() + '<h1>What’s your race question?</h1></div>', unsafe_allow_html=True)
+        for turn in state.turns.values():
+            if turn.prediction is not None or turn.status == "validation_error":
+                continue
+            with st.chat_message("user"):
+                st.write(turn.message)
+            with st.chat_message("assistant", avatar=logo_svg()):
+                turn_context(turn, state.understanding.get(turn.turn_id))
+                answers(turn)
+                if turn.retrieval:
+                    trace(turn.retrieval, turn=turn)
+                if turn.status == "prediction_handoff":
+                    if st.button("Review prediction form →", key="open_" + turn.turn_id):
+                        state.prediction_handoff = state.understanding[turn.turn_id].prediction
+                        st.session_state["open_prediction"] = True
+                        st.rerun()
+        pending_message = st.container()
     with st.container(key="composer"):
-        message = st.chat_input("Ask about drivers, teams, races...", key="chat_message")
-        left, right, style = st.columns([2, 2, 1.25])
-        model_a = left.selectbox("Answer model A", MODELS, key="model_a", format_func=lambda m: m.split("/", 1)[-1])
-        model_b = right.selectbox("Answer model B", [m for m in MODELS if m != model_a], key="model_b", format_func=lambda m: m.split("/", 1)[-1])
-        prompt_style = style.selectbox("Prompt style", ["zero_shot", "few_shot"], key="chat_style",
-                                      format_func=lambda s: {"zero_shot": "Zero-shot", "few_shot": "Few-shot"}[s])
-    st.markdown('<div class="composer-note">Compare two answers grounded in the same race data.</div>', unsafe_allow_html=True)
-    message = message or st.session_state.pop("suggestion", None)
+        message, model_a, model_b, prompt_style = chat_composer()
     if message:
-        with st.spinner("Checking the race record…"):
-            turn = chat(state, message, str(uuid4()), (model_a, model_b),
-                understanding=runtime["understanding"], retriever=runtime["retriever"],
-                adapter=runtime["adapter"], store=store, style=prompt_style)
+        if not state.turns:
+            welcome.empty()
+        # Display the submitted message before retrieval and provider calls.
+        # The persisted turn replaces this temporary pair on the next rerun.
+        with pending_message:
+            with st.chat_message("user"):
+                st.write(message)
+            with st.chat_message("assistant", avatar=logo_svg()):
+                with st.spinner("Preparing your answers…", show_time=True):
+                    turn = chat(state, message, str(uuid4()), (model_a, model_b),
+                        understanding=runtime["understanding"], retriever=runtime["retriever"],
+                        adapter=runtime["adapter"], store=store, style=prompt_style)
         if turn.status == "prediction_handoff":
             st.session_state["open_prediction"] = True
         st.rerun()

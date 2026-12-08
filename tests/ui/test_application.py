@@ -4,6 +4,15 @@ import json
 
 from streamlit.testing.v1 import AppTest
 
+
+def submit(app, message):
+    messages = iter([message])
+    def composer():
+        return next(messages, None), "openai/gpt-oss-20b", "openai/gpt-oss-120b", "zero_shot"
+    with patch("f1_assistant.ui.application.chat_composer", side_effect=composer):
+        app.run()
+    return app
+
 from f1_assistant.classification.rules import RuleClassifier
 from f1_assistant.classification.understanding import InputUnderstanding
 from f1_assistant.config import load_settings
@@ -28,7 +37,7 @@ def test_chat_handoff_edit_invalidation_reset(tmp_path):
     with patch("f1_assistant.ui.application.load_runtime", return_value=runtime(tmp_path)):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
         assert not app.exception
-        app.chat_input[0].set_value("Predict Norris at the 2024 Miami Grand Prix.").run()
+        submit(app, "Predict Norris at the 2024 Miami Grand Prix.")
         assert not app.exception
         assert app.radio(key="view").value == "Podium Prediction"
         assert len(app.number_input) == 17
@@ -56,10 +65,10 @@ def test_chat_handoff_edit_invalidation_reset(tmp_path):
 def test_refusal_and_database_outage_are_distinct(tmp_path):
     with patch("f1_assistant.ui.application.load_runtime", return_value=runtime(tmp_path)):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-        app.chat_input[0].set_value("What is the weather forecast?").run()
+        submit(app, "What is the weather forecast?")
         assert not app.exception
         assert next(reversed(app.session_state["session"].turns.values())).status == "refused"
-        app.chat_input[0].set_value("How many points did Lewis Hamilton score in 2021?").run()
+        submit(app, "How many points did Lewis Hamilton score in 2021?")
         assert not app.exception
         assert next(reversed(app.session_state["session"].turns.values())).status == "database_error"
 
@@ -78,14 +87,15 @@ def test_two_columns_and_actual_graph_survive_selector_changes(tmp_path):
     message = next(c["turns"][0]["message"] for c in case if c["case_id"] == "race_podium-01")
     with patch("f1_assistant.ui.application.load_runtime", return_value=data):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-        app.chat_input[0].set_value(message).run()
+        submit(app, message)
         assert not app.exception
         turn = next(reversed(app.session_state["session"].turns.values()))
         assert turn.retrieval.graph and len(turn.llm_results) == 2
         assert len(app.error) == 2 and all(e.value == "API connection error" for e in app.error)
         assert len(app.dataframe) >= 3
         original = turn.llm_results
-        app.selectbox(key="model_a").set_value(LLMModelId.QWEN.value).run()
+        app.session_state["model_a"] = LLMModelId.QWEN.value
+        app.run()
         assert not app.exception
         assert next(reversed(app.session_state["session"].turns.values())).llm_results == original
         assert data["retriever"].calls == 1

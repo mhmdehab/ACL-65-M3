@@ -37,7 +37,7 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-"f1_assistant.ui" = ["assets/*.svg"]
+"f1_assistant.ui" = ["assets/*.svg", "assets/*.css", "assets/*.js", "assets/*.ttf", "assets/*OFL.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
