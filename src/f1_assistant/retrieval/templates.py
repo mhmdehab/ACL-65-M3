@@ -131,6 +131,9 @@ ORDER BY Driver, Driver_ID LIMIT 101
 ''', ('season',)),
 })
 
+from .extended_templates import build_templates
+TEMPLATES = MappingProxyType({**TEMPLATES, **build_templates(Template, _RANGE, _GP)})
+
 
 def bind_template(template_id: str, **parameters) -> tuple[str, dict]:
     """Reject unknown parameters and unsafe types before a database call."""
@@ -148,7 +151,7 @@ def bind_template(template_id: str, **parameters) -> tuple[str, dict]:
             continue
         elif type(value) is not int or value < 1:
             raise ValueError(f'{name} must be a positive integer')
-        elif name in ('season', 'start_year', 'end_year') and value > 9999:
+        elif name in ('season', 'season_a', 'season_b', 'start_year', 'end_year') and value > 9999:
             raise ValueError('Invalid calendar year')
     if ('start_year' in bound and (bound['start_year'] is None) != (bound['end_year'] is None)):
         raise ValueError('Supply both year bounds or neither')
@@ -156,4 +159,6 @@ def bind_template(template_id: str, **parameters) -> tuple[str, dict]:
         raise ValueError('Year range must be ordered')
     if 'driver_a_id' in bound and bound['driver_a_id'] == bound['driver_b_id']:
         raise ValueError('Head-to-head requires distinct drivers')
+    if 'season_a' in bound and bound['season_a'] == bound['season_b']:
+        raise ValueError('Team changes require two distinct seasons')
     return template.query, bound

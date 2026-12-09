@@ -1,0 +1,1059 @@
+{
+  "captured_utc": "2026-12-09T18:52:01.518845+00:00",
+  "access": "READ",
+  "results": {
+    "nodes": {
+      "query": "MATCH (n) UNWIND labels(n) AS label RETURN label, count(*) AS count, collect(DISTINCT keys(n)) AS property_sets ORDER BY label",
+      "parameters": {},
+      "rows": [
+        {
+          "label": "Circuit",
+          "count": 77,
+          "property_sets": [
+            [
+              "circuitId",
+              "circuitRef",
+              "circuit_name",
+              "lng",
+              "alt",
+              "circuit_loc",
+              "circuit_country",
+              "lat"
+            ]
+          ]
+        },
+        {
+          "label": "Constructor",
+          "count": 212,
+          "property_sets": [
+            [
+              "constructorId",
+              "constructorRef",
+              "constructor_name",
+              "constructor_nationality"
+            ]
+          ]
+        },
+        {
+          "label": "Driver",
+          "count": 861,
+          "property_sets": [
+            [
+              "driverId",
+              "number",
+              "forename",
+              "code",
+              "driverRef",
+              "nationality",
+              "surname",
+              "dob"
+            ],
+            [
+              "driverId",
+              "forename",
+              "code",
+              "driverRef",
+              "nationality",
+              "surname",
+              "dob"
+            ],
+            [
+              "driverId",
+              "forename",
+              "driverRef",
+              "nationality",
+              "surname",
+              "dob"
+            ]
+          ]
+        },
+        {
+          "label": "PitStop",
+          "count": 11371,
+          "property_sets": [
+            [
+              "eventId",
+              "time",
+              "milliseconds",
+              "duration",
+              "lap",
+              "stop"
+            ]
+          ]
+        },
+        {
+          "label": "Qualifying",
+          "count": 10494,
+          "property_sets": [
+            [
+              "qualifyId",
+              "number",
+              "position",
+              "q1",
+              "q2",
+              "q3"
+            ],
+            [
+              "qualifyId",
+              "number",
+              "position",
+              "q1",
+              "q2"
+            ],
+            [
+              "qualifyId",
+              "number",
+              "position",
+              "q1"
+            ],
+            [
+              "qualifyId",
+              "number",
+              "position"
+            ]
+          ]
+        },
+        {
+          "label": "Race",
+          "count": 1125,
+          "property_sets": [
+            [
+              "year",
+              "raceId",
+              "date",
+              "name",
+              "time",
+              "round"
+            ],
+            [
+              "year",
+              "raceId",
+              "date",
+              "name",
+              "round"
+            ]
+          ]
+        },
+        {
+          "label": "Result",
+          "count": 26759,
+          "property_sets": [
+            [
+              "resultId",
+              "number",
+              "time",
+              "milliseconds",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "fastestLapSpeed",
+              "grid",
+              "rank",
+              "position",
+              "fastestLapTime",
+              "fastestLap"
+            ],
+            [
+              "resultId",
+              "number",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "fastestLapSpeed",
+              "grid",
+              "rank",
+              "position",
+              "fastestLapTime",
+              "fastestLap"
+            ],
+            [
+              "resultId",
+              "number",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "fastestLapSpeed",
+              "grid",
+              "rank",
+              "fastestLapTime",
+              "fastestLap"
+            ],
+            [
+              "resultId",
+              "number",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid"
+            ],
+            [
+              "resultId",
+              "number",
+              "time",
+              "milliseconds",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "fastestLapSpeed",
+              "grid",
+              "rank",
+              "fastestLapTime",
+              "fastestLap"
+            ],
+            [
+              "resultId",
+              "number",
+              "time",
+              "milliseconds",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid",
+              "position"
+            ],
+            [
+              "resultId",
+              "number",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid",
+              "position"
+            ],
+            [
+              "resultId",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid"
+            ],
+            [
+              "resultId",
+              "number",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid",
+              "rank"
+            ],
+            [
+              "resultId",
+              "number",
+              "time",
+              "milliseconds",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid",
+              "rank"
+            ],
+            [
+              "resultId",
+              "number",
+              "time",
+              "milliseconds",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid",
+              "rank",
+              "position"
+            ],
+            [
+              "resultId",
+              "number",
+              "laps",
+              "positionOrder",
+              "points",
+              "positionText",
+              "grid",
+              "rank",
+              "position"
+            ]
+          ]
+        },
+        {
+          "label": "Season",
+          "count": 75,
+          "property_sets": [
+            [
+              "year"
+            ]
+          ]
+        },
+        {
+          "label": "Status",
+          "count": 139,
+          "property_sets": [
+            [
+              "statusId",
+              "status"
+            ]
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "query": "MATCH (a)-[r]->(b) RETURN labels(a) AS source, type(r) AS relationship, labels(b) AS target, count(*) AS count ORDER BY source, relationship, target",
+      "parameters": {},
+      "rows": [
+        {
+          "source": [
+            "PitStop"
+          ],
+          "relationship": "BY_DRIVER",
+          "target": [
+            "Driver"
+          ],
+          "count": 11371
+        },
+        {
+          "source": [
+            "PitStop"
+          ],
+          "relationship": "FOR_RACE",
+          "target": [
+            "Race"
+          ],
+          "count": 11371
+        },
+        {
+          "source": [
+            "Qualifying"
+          ],
+          "relationship": "BY_DRIVER",
+          "target": [
+            "Driver"
+          ],
+          "count": 10494
+        },
+        {
+          "source": [
+            "Qualifying"
+          ],
+          "relationship": "FOR_CONSTRUCTOR",
+          "target": [
+            "Constructor"
+          ],
+          "count": 10494
+        },
+        {
+          "source": [
+            "Qualifying"
+          ],
+          "relationship": "FOR_RACE",
+          "target": [
+            "Race"
+          ],
+          "count": 10494
+        },
+        {
+          "source": [
+            "Race"
+          ],
+          "relationship": "AT_CIRCUIT",
+          "target": [
+            "Circuit"
+          ],
+          "count": 1125
+        },
+        {
+          "source": [
+            "Race"
+          ],
+          "relationship": "IN_SEASON",
+          "target": [
+            "Season"
+          ],
+          "count": 1125
+        },
+        {
+          "source": [
+            "Result"
+          ],
+          "relationship": "BY_DRIVER",
+          "target": [
+            "Driver"
+          ],
+          "count": 26759
+        },
+        {
+          "source": [
+            "Result"
+          ],
+          "relationship": "FOR_CONSTRUCTOR",
+          "target": [
+            "Constructor"
+          ],
+          "count": 26759
+        },
+        {
+          "source": [
+            "Result"
+          ],
+          "relationship": "FOR_RACE",
+          "target": [
+            "Race"
+          ],
+          "count": 26759
+        },
+        {
+          "source": [
+            "Result"
+          ],
+          "relationship": "HAS_STATUS",
+          "target": [
+            "Status"
+          ],
+          "count": 26759
+        }
+      ]
+    },
+    "results": {
+      "query": "MATCH (r:Result)-[:FOR_RACE]->(race:Race) RETURN count(r) AS entries, count(r.grid) AS grid, count(r.positionOrder) AS finishing_order, count(r.points) AS points, min(race.year) AS first_year, max(race.year) AS last_year",
+      "parameters": {},
+      "rows": [
+        {
+          "entries": 26759,
+          "grid": 26759,
+          "finishing_order": 26759,
+          "points": 26759,
+          "first_year": 1950,
+          "last_year": 2024
+        }
+      ]
+    },
+    "qualifying": {
+      "query": "MATCH (q:Qualifying)-[:FOR_RACE]->(race:Race) RETURN count(q) AS entries, count(q.position) AS position, count(q.q3) AS recorded_q3_times, min(race.year) AS first_year, max(race.year) AS last_year, count(DISTINCT race) AS races",
+      "parameters": {},
+      "rows": [
+        {
+          "entries": 10494,
+          "position": 10494,
+          "recorded_q3_times": 3629,
+          "first_year": 1994,
+          "last_year": 2024,
+          "races": 494
+        }
+      ]
+    },
+    "pit_stops": {
+      "query": "MATCH (p:PitStop)-[:FOR_RACE]->(race:Race) RETURN count(p) AS stops, count(p.milliseconds) AS durations, min(p.milliseconds) AS min_ms, max(p.milliseconds) AS max_ms, min(race.year) AS first_year, max(race.year) AS last_year",
+      "parameters": {},
+      "rows": [
+        {
+          "stops": 11371,
+          "durations": 11371,
+          "min_ms": 12897,
+          "max_ms": 3069017,
+          "first_year": 2011,
+          "last_year": 2024
+        }
+      ]
+    },
+    "status": {
+      "query": "MATCH (r:Result)-[:HAS_STATUS]->(s:Status) RETURN s.status AS status, count(r) AS entries ORDER BY entries DESC",
+      "parameters": {},
+      "rows": [
+        {
+          "status": "Finished",
+          "entries": 7674
+        },
+        {
+          "status": "+1 Lap",
+          "entries": 4037
+        },
+        {
+          "status": "Engine",
+          "entries": 2026
+        },
+        {
+          "status": "+2 Laps",
+          "entries": 1613
+        },
+        {
+          "status": "Accident",
+          "entries": 1062
+        },
+        {
+          "status": "Did not qualify",
+          "entries": 1025
+        },
+        {
+          "status": "Collision",
+          "entries": 854
+        },
+        {
+          "status": "Gearbox",
+          "entries": 810
+        },
+        {
+          "status": "Spun off",
+          "entries": 795
+        },
+        {
+          "status": "+3 Laps",
+          "entries": 731
+        },
+        {
+          "status": "Suspension",
+          "entries": 431
+        },
+        {
+          "status": "+4 Laps",
+          "entries": 405
+        },
+        {
+          "status": "Did not prequalify",
+          "entries": 331
+        },
+        {
+          "status": "Transmission",
+          "entries": 321
+        },
+        {
+          "status": "Electrical",
+          "entries": 316
+        },
+        {
+          "status": "Brakes",
+          "entries": 254
+        },
+        {
+          "status": "Withdrew",
+          "entries": 248
+        },
+        {
+          "status": "+5 Laps",
+          "entries": 221
+        },
+        {
+          "status": "Clutch",
+          "entries": 214
+        },
+        {
+          "status": "Not classified",
+          "entries": 172
+        },
+        {
+          "status": "Fuel system",
+          "entries": 155
+        },
+        {
+          "status": "+6 Laps",
+          "entries": 153
+        },
+        {
+          "status": "Disqualified",
+          "entries": 147
+        },
+        {
+          "status": "Turbo",
+          "entries": 146
+        },
+        {
+          "status": "Hydraulics",
+          "entries": 139
+        },
+        {
+          "status": "Overheating",
+          "entries": 133
+        },
+        {
+          "status": "Ignition",
+          "entries": 128
+        },
+        {
+          "status": "Oil leak",
+          "entries": 124
+        },
+        {
+          "status": "Throttle",
+          "entries": 111
+        },
+        {
+          "status": "Retired",
+          "entries": 107
+        },
+        {
+          "status": "+7 Laps",
+          "entries": 100
+        },
+        {
+          "status": "Out of fuel",
+          "entries": 100
+        },
+        {
+          "status": "Halfshaft",
+          "entries": 99
+        },
+        {
+          "status": "Wheel",
+          "entries": 88
+        },
+        {
+          "status": "Oil pressure",
+          "entries": 87
+        },
+        {
+          "status": "Fuel pump",
+          "entries": 66
+        },
+        {
+          "status": "Differential",
+          "entries": 61
+        },
+        {
+          "status": "Collision damage",
+          "entries": 60
+        },
+        {
+          "status": "Tyre",
+          "entries": 55
+        },
+        {
+          "status": "Handling",
+          "entries": 54
+        },
+        {
+          "status": "+8 Laps",
+          "entries": 52
+        },
+        {
+          "status": "Fuel leak",
+          "entries": 51
+        },
+        {
+          "status": "Steering",
+          "entries": 48
+        },
+        {
+          "status": "Radiator",
+          "entries": 44
+        },
+        {
+          "status": "Power Unit",
+          "entries": 42
+        },
+        {
+          "status": "Puncture",
+          "entries": 41
+        },
+        {
+          "status": "+9 Laps",
+          "entries": 38
+        },
+        {
+          "status": "Wheel bearing",
+          "entries": 37
+        },
+        {
+          "status": "Injection",
+          "entries": 36
+        },
+        {
+          "status": "Fuel pressure",
+          "entries": 35
+        },
+        {
+          "status": "Water leak",
+          "entries": 32
+        },
+        {
+          "status": "+10 Laps",
+          "entries": 32
+        },
+        {
+          "status": "Physical",
+          "entries": 31
+        },
+        {
+          "status": "Alternator",
+          "entries": 31
+        },
+        {
+          "status": "Exhaust",
+          "entries": 30
+        },
+        {
+          "status": "Mechanical",
+          "entries": 29
+        },
+        {
+          "status": "Chassis",
+          "entries": 29
+        },
+        {
+          "status": "Magneto",
+          "entries": 26
+        },
+        {
+          "status": "Driveshaft",
+          "entries": 25
+        },
+        {
+          "status": "Axle",
+          "entries": 22
+        },
+        {
+          "status": "Heat shield fire",
+          "entries": 19
+        },
+        {
+          "status": "+11 Laps",
+          "entries": 17
+        },
+        {
+          "status": "Battery",
+          "entries": 17
+        },
+        {
+          "status": "Power loss",
+          "entries": 15
+        },
+        {
+          "status": "Oil pump",
+          "entries": 14
+        },
+        {
+          "status": "Distributor",
+          "entries": 14
+        },
+        {
+          "status": "+13 Laps",
+          "entries": 13
+        },
+        {
+          "status": "Injury",
+          "entries": 13
+        },
+        {
+          "status": "+12 Laps",
+          "entries": 12
+        },
+        {
+          "status": "Oil pipe",
+          "entries": 12
+        },
+        {
+          "status": "+14 Laps",
+          "entries": 12
+        },
+        {
+          "status": "Electronics",
+          "entries": 11
+        },
+        {
+          "status": "Broken wing",
+          "entries": 11
+        },
+        {
+          "status": "Rear wing",
+          "entries": 10
+        },
+        {
+          "status": "Vibrations",
+          "entries": 10
+        },
+        {
+          "status": "Driver unwell",
+          "entries": 10
+        },
+        {
+          "status": "Water pressure",
+          "entries": 9
+        },
+        {
+          "status": "Wheel nut",
+          "entries": 9
+        },
+        {
+          "status": "107% Rule",
+          "entries": 9
+        },
+        {
+          "status": "+15 Laps",
+          "entries": 9
+        },
+        {
+          "status": "Excluded",
+          "entries": 8
+        },
+        {
+          "status": "+17 Laps",
+          "entries": 7
+        },
+        {
+          "status": "Injured",
+          "entries": 7
+        },
+        {
+          "status": "Water pump",
+          "entries": 7
+        },
+        {
+          "status": "+16 Laps",
+          "entries": 7
+        },
+        {
+          "status": "Front wing",
+          "entries": 5
+        },
+        {
+          "status": "Technical",
+          "entries": 5
+        },
+        {
+          "status": "Supercharger",
+          "entries": 5
+        },
+        {
+          "status": "ERS",
+          "entries": 5
+        },
+        {
+          "status": "Pneumatics",
+          "entries": 4
+        },
+        {
+          "status": "Fuel",
+          "entries": 4
+        },
+        {
+          "status": "+18 Laps",
+          "entries": 4
+        },
+        {
+          "status": "+22 Laps",
+          "entries": 4
+        },
+        {
+          "status": "+24 Laps",
+          "entries": 4
+        },
+        {
+          "status": "+19 Laps",
+          "entries": 4
+        },
+        {
+          "status": "Undertray",
+          "entries": 4
+        },
+        {
+          "status": "Wheel rim",
+          "entries": 3
+        },
+        {
+          "status": "Fire",
+          "entries": 3
+        },
+        {
+          "status": "Fatal accident",
+          "entries": 3
+        },
+        {
+          "status": "Spark plugs",
+          "entries": 3
+        },
+        {
+          "status": "Fuel pipe",
+          "entries": 3
+        },
+        {
+          "status": "Water pipe",
+          "entries": 3
+        },
+        {
+          "status": "+25 Laps",
+          "entries": 3
+        },
+        {
+          "status": "Illness",
+          "entries": 3
+        },
+        {
+          "status": "Track rod",
+          "entries": 2
+        },
+        {
+          "status": "Oil line",
+          "entries": 2
+        },
+        {
+          "status": "Fuel rig",
+          "entries": 2
+        },
+        {
+          "status": "Safety",
+          "entries": 2
+        },
+        {
+          "status": "Drivetrain",
+          "entries": 2
+        },
+        {
+          "status": "Stalled",
+          "entries": 2
+        },
+        {
+          "status": "Safety concerns",
+          "entries": 2
+        },
+        {
+          "status": "Damage",
+          "entries": 2
+        },
+        {
+          "status": "Driver Seat",
+          "entries": 1
+        },
+        {
+          "status": "Refuelling",
+          "entries": 1
+        },
+        {
+          "status": "+42 Laps",
+          "entries": 1
+        },
+        {
+          "status": "Engine fire",
+          "entries": 1
+        },
+        {
+          "status": "Engine misfire",
+          "entries": 1
+        },
+        {
+          "status": "+26 Laps",
+          "entries": 1
+        },
+        {
+          "status": "Tyre puncture",
+          "entries": 1
+        },
+        {
+          "status": "Launch control",
+          "entries": 1
+        },
+        {
+          "status": "Crankshaft",
+          "entries": 1
+        },
+        {
+          "status": "Not restarted",
+          "entries": 1
+        },
+        {
+          "status": "Underweight",
+          "entries": 1
+        },
+        {
+          "status": "Safety belt",
+          "entries": 1
+        },
+        {
+          "status": "CV joint",
+          "entries": 1
+        },
+        {
+          "status": "Eye injury",
+          "entries": 1
+        },
+        {
+          "status": "+29 Laps",
+          "entries": 1
+        },
+        {
+          "status": "+23 Laps",
+          "entries": 1
+        },
+        {
+          "status": "+21 Laps",
+          "entries": 1
+        },
+        {
+          "status": "+44 Laps",
+          "entries": 1
+        },
+        {
+          "status": "+30 Laps",
+          "entries": 1
+        },
+        {
+          "status": "+46 Laps",
+          "entries": 1
+        },
+        {
+          "status": "+20 Laps",
+          "entries": 1
+        },
+        {
+          "status": "Brake duct",
+          "entries": 1
+        },
+        {
+          "status": "Seat",
+          "entries": 1
+        },
+        {
+          "status": "Debris",
+          "entries": 1
+        },
+        {
+          "status": "Cooling system",
+          "entries": 1
+        }
+      ]
+    },
+    "circuit": {
+      "query": "MATCH (c:Circuit) RETURN count(c) AS circuits, count(c.circuit_loc) AS locations, count(c.circuit_country) AS countries",
+      "parameters": {},
+      "rows": [
+        {
+          "circuits": 77,
+          "locations": 77,
+          "countries": 77
+        }
+      ]
+    },
+    "driver_team_season": {
+      "query": "MATCH (r:Result)-[:BY_DRIVER]->(d:Driver), (r)-[:FOR_CONSTRUCTOR]->(c:Constructor), (r)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season) RETURN count(r) AS linked_entries, count(DISTINCT d) AS drivers, count(DISTINCT c) AS teams, min(s.year) AS first_year, max(s.year) AS last_year",
+      "parameters": {},
+      "rows": [
+        {
+          "linked_entries": 26759,
+          "drivers": 861,
+          "teams": 211,
+          "first_year": 1950,
+          "last_year": 2024
+        }
+      ]
+    },
+    "course_example": {
+      "query": "MATCH (d:Driver {driverId:$driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:AT_CIRCUIT]->(c:Circuit {circuitId:$circuit_id}) WHERE race.year < $before_year RETURN d.forename+' '+d.surname AS driver, c.circuit_name AS circuit, count(DISTINCT CASE WHEN r.positionOrder=1 THEN race END) AS wins",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 9,
+        "before_year": 2020
+      },
+      "rows": [
+        {
+          "driver": "Lewis Hamilton",
+          "circuit": "Silverstone Circuit",
+          "wins": 6
+        }
+      ]
+    }
+  }
+}

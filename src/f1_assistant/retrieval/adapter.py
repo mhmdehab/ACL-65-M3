@@ -30,6 +30,10 @@ _COUNTS = {'constructor_performance': 'Entries', 'driver_statistics': 'Entries',
            'constructor_season_points': 'Entries', 'teammate_head_to_head': 'Shared_Races',
            'season_drivers': 'GP_Entries'}
 
+from .extended_templates import COLUMNS, COUNTS
+_COLUMNS.update(COLUMNS)
+_COUNTS.update(COUNTS)
+
 
 def execution_query(template_id):
     """Count all output groups/observations before the 100-row display slice.
@@ -76,6 +80,9 @@ def evidence_graph(records):
 
 
 def requested_scope(parameters):
+    if 'season_a' in parameters:
+        return TimeScope(kind='year_range', source='message', start_year=min(parameters['season_a'], parameters['season_b']),
+                         end_year=max(parameters['season_a'], parameters['season_b']))
     if 'season' in parameters:
         return TimeScope(kind='season', source='message', season=parameters['season'])
     if 'start_year' in parameters:
