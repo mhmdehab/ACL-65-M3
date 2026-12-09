@@ -21,7 +21,7 @@ type QueryValue = JSONValue | date | list[QueryValue] | dict[str, QueryValue]
 class IntentLabel(StrEnum):
     DRIVER_SEASON_SUMMARY = "driver_season_summary"
     DRIVER_PODIUMS = "driver_podiums"
-    CONSTRUCTOR_SEASON_POINTS = "constructor_season_points"
+    CONSTRUCTOR_PERFORMANCE = "constructor_performance"
     TEAMMATE_HEAD_TO_HEAD = "teammate_head_to_head"
     RACE_PODIUM = "race_podium"
     GRID_FINISH_GAINS = "grid_finish_gains"
@@ -29,6 +29,12 @@ class IntentLabel(StrEnum):
     SEASON_DRIVERS = "season_drivers"
     OUT_OF_SCOPE = "out_of_scope"
     PODIUM_PREDICTION = "podium_prediction"
+
+    @classmethod
+    def _missing_(cls, value):
+        # Read historical logs/evaluations without adding an eleventh label.
+        if value == "constructor_season_points":
+            return cls.CONSTRUCTOR_PERFORMANCE
 
 
 class MLModelId(StrEnum):

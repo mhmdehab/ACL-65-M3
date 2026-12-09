@@ -1,8 +1,8 @@
 {
-  "version": "entity-aliases-v1",
-  "review_note": "Reviewed 6 December 2026 against the M1/M2 source catalog. Aliases map to canonical graph IDs (drivers, constructors, circuits) or exact race names. Multi-target aliases are intentional ambiguities and must produce clarification, never a popularity choice. Built without reference to reserved QA or held-out classifier questions.",
+  "version": "entity-aliases-v2",
+  "review_note": "Reviewed 6 December 2026 against the M1/M2 source catalog. Aliases map to canonical graph IDs (drivers, constructors, circuits) or exact race names. Multi-target aliases are intentional ambiguities and must produce clarification, never a popularity choice. Built without reference to reserved QA or held-out classifier questions. Constructor spaced names and aliases also supply compact keys; all collisions are retained.",
   "blocked_single_token_mentions": {
-    "reason": "Single-token catalog names that are common English words in F1 questions. Full names still match (e.g. 'Graham Hill', 'Stirling Moss'). Known limitation: constructors such as March or Life cannot be named by that single word.",
+    "reason": "Common-word single-token names require entity wording or a subject position. Full names remain available. Contextual matching recovers surnames such as Hill and constructor names such as March without interpreting ordinary calendar mentions as teams.",
     "tokens": ["driver", "may", "speed", "force", "miles", "rose", "green", "brown", "bell", "march", "life", "era", "re", "bar", "ram", "token", "hall", "spirit", "shadow", "eagle", "ward", "walker", "martin", "fry", "moore", "elder", "rae", "lec", "boro", "pacific", "phillips", "stevens", "turner", "watson", "adams", "sutton", "hill", "hunt", "brooks", "marsh", "moss", "wolf"]
   },
   "drivers": {

@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 import hashlib
 import json
 import math
@@ -22,7 +23,7 @@ from f1_assistant.entities.index import CatalogIndex, mask_message
 from f1_assistant.entities.normalization import NORMALIZATION_VERSION
 from .capabilities import GUARD_VERSION, capability_guard
 
-EMBEDDING_CLASSIFIER_VERSION = "embeddings-v1"
+EMBEDDING_CLASSIFIER_VERSION = "embeddings-v2"
 # Placeholders are rendered as plain words before encoding.
 PLACEHOLDER_WORDS = {
     "{driver}": "driver", "{team}": "team", "{driver_or_team}": "driver or team",
@@ -235,6 +236,15 @@ class EmbeddingClassifier:
         if self.thresholds is None:
             raise EmbeddingUnavailable("Embedding thresholds have not been calibrated")
         verdict = capability_guard(masked_text)
+        # Explicit statistics preserve their subject type. Both classifiers use
+        # the same patterns; ambiguous driver/team identities are resolved later.
+        from .rules import RuleClassifier
+        rule = RuleClassifier().classify(masked_text)
+        if (verdict.status == "pass" and rule.label in
+                (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.CONSTRUCTOR_PERFORMANCE, L.SEASON_DRIVERS)):
+            return IntentDecision(status="decided", label=rule.label,
+                                  classifier_id=self.classifier_id, classifier_version=self.version,
+                                  reason=f"explicit_intent:{rule.label}:operation_rule")
         scores = self.scores([masked_text])[0]
         reason = None if verdict.reason is None else f"{verdict.reason}:{','.join(verdict.categories)}"
         return decide(scores, self.thresholds, guard_status=verdict.status, guard_reason=reason,

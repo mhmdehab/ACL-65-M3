@@ -14,6 +14,9 @@ from f1_assistant.serialization import to_json_value
 from .templates import TEMPLATES, bind_template
 
 _COLUMNS = {
+    'constructor_performance': ('Constructor', 'GP_Points', 'Wins', 'Podium_Finishes', 'Podium_Races',
+                                'Entries', 'Races_With_Data', '_coverage_start', '_coverage_end'),
+    'driver_statistics': ('Driver', 'GP_Points', 'Wins', 'Entries'),
     'driver_season_summary': ('Driver', 'Season', 'GP_Points', 'Wins', 'Entries'),
     'driver_podiums': ('Driver', 'Podium_Races', 'Races_With_Data', 'Scope'),
     'constructor_season_points': ('Constructor', 'Season', 'GP_Points', 'Entries'),
@@ -23,7 +26,7 @@ _COLUMNS = {
     'fastest_pit_stops': ('Driver', 'Stop', 'Lap', 'Recorded_Duration_ms'),
     'season_drivers': ('Driver_ID', 'Driver', 'GP_Entries'),
 }
-_COUNTS = {'driver_season_summary': 'Entries', 'driver_podiums': 'Races_With_Data',
+_COUNTS = {'constructor_performance': 'Entries', 'driver_statistics': 'Entries', 'driver_season_summary': 'Entries', 'driver_podiums': 'Races_With_Data',
            'constructor_season_points': 'Entries', 'teammate_head_to_head': 'Shared_Races',
            'season_drivers': 'GP_Entries'}
 

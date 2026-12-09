@@ -40,20 +40,20 @@ from f1_assistant.evaluation import intent as ev  # noqa: E402
 
 DATA_DIR = ROOT / "Milestone 1/data"
 ALIASES = ROOT / "config/entity-aliases.json"
-PROTOTYPES = ROOT / "config/intent-examples-v1.json"
+PROTOTYPES = ROOT / "config/intent-examples-v2.json"
 ENCODER = ROOT / "config/embedding-model.json"
 CLASSIFIER_CONFIG = ROOT / "config/intent-classifier.json"
 DEV = ROOT / "evaluation/datasets/intent-development-v1.json"
 HELDOUT = ROOT / "evaluation/datasets/intent-heldout-v1.json"
 QA = ROOT / "evaluation/datasets/qa-integration-v1.json"
-ENTITY_SUITE = ROOT / "evaluation/datasets/entity-component-v1.json"
+ENTITY_SUITE = ROOT / "evaluation/datasets/entity-component-v2.json"
 HF_CACHE = ROOT / ".cache/huggingface/hub"
 PROTO_CACHE = ROOT / ".cache/stage4"
 
 FROZEN_FILES = [
     "src/f1_assistant/contracts.py", "src/f1_assistant/retrieval/templates.py",
     "src/f1_assistant/evaluation/entity_suite.py", "src/f1_assistant/evaluation/qa_gold.py",
-    "evaluation/datasets/entity-component-v1.json",
+    "evaluation/datasets/entity-component-v2.json",
     "src/f1_assistant/classification/deployment.py",
     "src/f1_assistant/classification/capabilities.py", "src/f1_assistant/classification/rules.py",
     "src/f1_assistant/classification/embeddings.py", "src/f1_assistant/classification/understanding.py",
@@ -61,7 +61,7 @@ FROZEN_FILES = [
     "src/f1_assistant/entities/analysis.py", "src/f1_assistant/entities/temporal.py",
     "src/f1_assistant/entities/catalog.py", "src/f1_assistant/entities/resolver.py",
     "src/f1_assistant/entities/parameters.py", "src/f1_assistant/evaluation/intent.py",
-    "config/entity-aliases.json", "config/intent-examples-v1.json", "config/embedding-model.json",
+    "config/entity-aliases.json", "config/intent-examples-v2.json", "config/embedding-model.json",
     "evaluation/datasets/intent-development-v1.json", "evaluation/datasets/intent-heldout-v1.json",
     "scripts/stage4.py",
 ]
@@ -243,7 +243,7 @@ def cmd_calibrate(args):
         "embedding": {"model_id": settings.model_id, "revision": settings.revision,
                       "min_similarity": thresholds.min_similarity, "min_margin": thresholds.min_margin,
                       "equality": "inclusive: decided iff top >= min_similarity and margin >= min_margin",
-                      "prototypes": "config/intent-examples-v1.json",
+                      "prototypes": "config/intent-examples-v2.json",
                       "classifier_version": EMBEDDING_CLASSIFIER_VERSION},
         "rules_version": RULES_VERSION, "guard_version": GUARD_VERSION,
         "normalization_version": NORMALIZATION_VERSION,
@@ -327,6 +327,29 @@ def cmd_replay(args):
     print(f"Replayed metrics and deployment for {run} from saved predictions: identical.")
 
 
+def cmd_regression(args):
+    """Measure the current version on known v1 questions without relabeling history."""
+    out = Path(args.output).resolve()
+    ensure_new_dir(out)
+    config = load_json(CLASSIFIER_CONFIG)
+    _verify_frozen(config)
+    index = build_index()
+    emb = config["frozen"]["embedding"]
+    classifiers = {"rules": RuleClassifier(), "embeddings": embedding_classifier(
+        index, Thresholds(emb["min_similarity"], emb["min_margin"]))}
+    heldout = load_json(HELDOUT)
+    results = {}
+    for name, classifier in classifiers.items():
+        predictions = _run(classifier, index, heldout["items"], "gold_label")
+        results[name] = ev.compute_metrics(predictions)
+        ev.write_new_json(out / f"{name}-predictions.json", {"predictions": predictions})
+    ev.write_new_json(out / "metrics.json", {"results": results,
+        "note": "Regression on previously seen v1 questions with the constructor label migrated. Not an independent held-out evaluation of v2.",
+        "frozen_sha256": config["frozen_sha256"]})
+    print(json.dumps({name: {k: metrics[k] for k in ("correct", "n", "accuracy", "component_errors")}
+                      for name, metrics in results.items()}, indent=2))
+
+
 def cmd_entity_suite(args):
     from f1_assistant.evaluation.entity_suite import run_entity_suite
     index = build_index()
@@ -356,6 +379,7 @@ def main():
     p = sub.add_parser("calibrate"); p.add_argument("--output", required=True); p.set_defaults(fn=cmd_calibrate)
     p = sub.add_parser("evaluate"); p.add_argument("--output", required=True); p.set_defaults(fn=cmd_evaluate)
     p = sub.add_parser("replay"); p.add_argument("--run", required=True); p.set_defaults(fn=cmd_replay)
+    p = sub.add_parser("regression"); p.add_argument("--output", required=True); p.set_defaults(fn=cmd_regression)
     p = sub.add_parser("entity-suite"); p.add_argument("--output", required=True); p.set_defaults(fn=cmd_entity_suite)
     args = parser.parse_args()
     args.fn(args)

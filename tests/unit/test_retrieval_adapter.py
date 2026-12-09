@@ -75,3 +75,17 @@ def test_normalize_date_and_reject_nonfinite():
 def test_partial_range_rejected_before_database():
     with pytest.raises(ValueError):
         GraphRetriever(None).retrieve('driver_podiums', driver_id=1, start_year=2020)
+
+
+@pytest.mark.parametrize("wins", [0, 6])
+def test_driver_statistics_preserves_observed_counts(wins):
+    payload = dict(rows=[dict(Driver="Lewis Hamilton", GP_Points=206.0, Wins=wins, Entries=13)],
+                   total=1, observations=13)
+    driver, _, tx = driver_returning(payload)
+    result = GraphRetriever(driver).retrieve("driver_statistics", driver_id=1, circuit_id=9,
+                                             start_year=1950, end_year=2019)
+    assert result.status == "success" and result.rows[0]["Wins"] == wins
+    assert result.scope.observation_count == 13
+    assert result.scope.requested.end_year == 2019
+    assert tx.run.call_args.args[1]["circuit_id"] == 9
+    assert "AT_CIRCUIT" in result.query and "count(DISTINCT CASE" in result.query

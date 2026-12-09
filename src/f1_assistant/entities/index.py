@@ -16,7 +16,7 @@ from types import MappingProxyType
 from typing import Literal, Mapping
 
 from .catalog import EntityCatalog
-from .normalization import NORMALIZATION_VERSION, Span, longest_matches, normalize_text, tokenize
+from .normalization import NORMALIZATION_VERSION, Span, compact, longest_matches, normalize_text, tokenize
 
 TargetKind = Literal["driver", "constructor", "location", "race_name"]
 PLACEHOLDERS = {
@@ -136,9 +136,18 @@ class CatalogIndex:
                 raise ValueError(f"Alias '{phrase}' targets unknown race name")
             add(phrase, Target("race_name", key), alias=True)
 
+        # Compact forms preserve all collisions just like the spaced phrases.
+        # They are indexed only from constructor names/aliases, never substrings.
+        for key, targets in list(phrases.items()):
+            teams = {t for t in targets if t.kind == "constructor"}
+            if len(key) > 1 and teams:
+                phrases[(compact(" ".join(key)),)].update(teams)
+        contextual = {}
         for key in list(phrases):
             if len(key) == 1 and key[0] in aliases.blocked and key not in explicit:
+                contextual[key] = tuple(sorted(phrases[key]))
                 del phrases[key]
+        self.contextual_phrases = MappingProxyType(contextual)
         self.phrases = MappingProxyType({k: tuple(sorted(v)) for k, v in phrases.items()})
         self._keys = frozenset(self.phrases)
         self.max_len = max(len(k) for k in self.phrases)
@@ -148,8 +157,22 @@ class CatalogIndex:
 
     def find(self, text: str) -> tuple[tuple[str, ...], list[Mention]]:
         tokens = tokenize(text)
+        keys = set(self._keys)
+        # Recover blocked names in entity positions, without matching dates or
+        # ordinary language such as "in March", "top speed", or "a driver".
+        before = {"did", "does", "has", "for", "of", "by", "driver", "constructor", "team", "about"}
+        after = {"points", "wins", "podiums", "score", "scored", "earn", "earned", "have", "win", "won",
+                 "team", "constructor", "driver"}
+        generic = {"driver", "may"}
+        for i, token in enumerate(tokens):
+            key = (token,)
+            if key in self.contextual_phrases and token not in generic and (
+                    len(tokens) == 1 or i > 0 and tokens[i - 1] in before or i + 1 < len(tokens) and tokens[i + 1] in after):
+                keys.add(key)
         mentions = [Mention(" ".join(s.phrase), s.start, s.end, self.phrases[s.phrase])
-                    for s in longest_matches(tokens, self._keys, self.max_len)]
+                    if s.phrase in self.phrases else
+                    Mention(" ".join(s.phrase), s.start, s.end, self.contextual_phrases[s.phrase])
+                    for s in longest_matches(tokens, keys, self.max_len)]
         return tokens, mentions
 
     def lookup(self, phrase: str) -> tuple[Target, ...]:

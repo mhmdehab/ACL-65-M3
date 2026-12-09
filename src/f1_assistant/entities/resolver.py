@@ -18,17 +18,18 @@ from .index import CatalogIndex, Mention
 from .normalization import normalize_text
 from .temporal import close_open_range
 
-SEASON_INTENTS = frozenset({L.DRIVER_SEASON_SUMMARY, L.CONSTRUCTOR_SEASON_POINTS, L.SEASON_DRIVERS})
-RANGE_INTENTS = frozenset({L.DRIVER_PODIUMS, L.TEAMMATE_HEAD_TO_HEAD})
+SEASON_INTENTS = frozenset({L.SEASON_DRIVERS})
+RANGE_INTENTS = frozenset({L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.TEAMMATE_HEAD_TO_HEAD,
+                           L.CONSTRUCTOR_PERFORMANCE})
 RACE_INTENTS = frozenset({L.RACE_PODIUM, L.GRID_FINISH_GAINS, L.FASTEST_PIT_STOPS})
 SINGLE_DRIVER_INTENTS = frozenset({L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS,
                                    L.GRID_FINISH_GAINS, L.FASTEST_PIT_STOPS, L.PODIUM_PREDICTION})
 
 # Slots each intent may use; "required" drives clarification.
 REQUIRED = {
-    L.DRIVER_SEASON_SUMMARY: ("driver", "season"),
+    L.DRIVER_SEASON_SUMMARY: ("driver",),
     L.DRIVER_PODIUMS: ("driver",),
-    L.CONSTRUCTOR_SEASON_POINTS: ("constructor", "season"),
+    L.CONSTRUCTOR_PERFORMANCE: ("constructor",),
     L.TEAMMATE_HEAD_TO_HEAD: ("driver_a", "driver_b"),
     L.RACE_PODIUM: ("race",),
     L.GRID_FINISH_GAINS: ("race",),
@@ -38,9 +39,9 @@ REQUIRED = {
     L.OUT_OF_SCOPE: (),
 }
 ACCEPTS = {
-    L.DRIVER_SEASON_SUMMARY: {"driver", "scope"},
+    L.DRIVER_SEASON_SUMMARY: {"driver", "scope", "circuit"},
     L.DRIVER_PODIUMS: {"driver", "scope"},
-    L.CONSTRUCTOR_SEASON_POINTS: {"constructor", "scope"},
+    L.CONSTRUCTOR_PERFORMANCE: {"constructor", "scope", "circuit"},
     L.TEAMMATE_HEAD_TO_HEAD: {"driver_a", "driver_b", "constructor", "scope"},
     L.RACE_PODIUM: {"race", "circuit"},
     L.GRID_FINISH_GAINS: {"race", "circuit", "driver"},
@@ -56,11 +57,12 @@ ACCEPTS = {
 # "that year" or a pronoun is required for those.
 COMPATIBLE_CACHE = {
     "driver": frozenset({L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.PODIUM_PREDICTION}),
-    "constructor": frozenset({L.CONSTRUCTOR_SEASON_POINTS, L.PODIUM_PREDICTION}),
+    "constructor": frozenset({L.CONSTRUCTOR_PERFORMANCE, L.PODIUM_PREDICTION}),
     "driver_a": frozenset({L.TEAMMATE_HEAD_TO_HEAD}),
     "driver_b": frozenset({L.TEAMMATE_HEAD_TO_HEAD}),
     "race": frozenset({L.RACE_PODIUM, L.GRID_FINISH_GAINS, L.FASTEST_PIT_STOPS, L.PODIUM_PREDICTION}),
-    "circuit": frozenset({L.RACE_PODIUM, L.GRID_FINISH_GAINS, L.FASTEST_PIT_STOPS, L.PODIUM_PREDICTION}),
+    "circuit": frozenset({L.RACE_PODIUM, L.GRID_FINISH_GAINS, L.FASTEST_PIT_STOPS, L.PODIUM_PREDICTION,
+                           L.CONSTRUCTOR_PERFORMANCE}),
     "season": frozenset(SEASON_INTENTS | RACE_INTENTS),
 }
 
@@ -203,11 +205,19 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
     wants_driver = bool(accepts & {"driver", "driver_a"})
     wants_team = "constructor" in accepts
     for m in cross:
-        if wants_driver and not wants_team:
-            driver_mentions.append(m)
-        elif wants_team and not wants_driver:
+        hint = analysis.subject_kind
+        if not hint and reuse != "none":
+            if base.constructor is not None and intent == L.CONSTRUCTOR_PERFORMANCE:
+                hint = "constructor"
+            elif base.driver is not None and intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS):
+                hint = "driver"
+        if "constructor" in forced or "driver" in forced:
+            continue
+        if hint == "constructor":
             team_mentions.append(m)
-        elif wants_team and wants_driver:
+        elif hint == "driver":
+            driver_mentions.append(m)
+        elif wants_team and wants_driver and intent == L.TEAMMATE_HEAD_TO_HEAD:
             need_drivers = 2 if intent == L.TEAMMATE_HEAD_TO_HEAD else 1
             if len(driver_mentions) >= need_drivers:
                 team_mentions.append(m)
@@ -219,17 +229,29 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
                     + tuple(constructor_ref(index, i) for i in m.ids("constructor"))))
                 s.issue("ambiguous_identity", "constructor", f"'{m.text}' is a driver and a constructor")
         else:
-            driver_mentions.append(m)  # unsupported filter handled below
+            for slot in ("driver", "constructor"):
+                s.slots.pop(slot, None)
+                s.provenance.pop(slot, None)
+            s.unresolved.append(UnresolvedEntity(
+                mention=m.text, slots=("driver", "constructor"), reason="ambiguous",
+                candidates=tuple(driver_ref(index, i) for i in m.ids("driver"))
+                + tuple(constructor_ref(index, i) for i in m.ids("constructor"))))
+            s.issue("ambiguous_identity", "driver", f"'{m.text}' is a driver and a constructor")
 
     _assign_drivers(index, intent, analysis, driver_mentions, s, base, reuse, forced)
-    _assign_constructor(index, intent, team_mentions, s, analysis, base)
+    if "constructor" not in forced:
+        _assign_constructor(index, intent, team_mentions, s, analysis, base)
     _assign_scope(index, intent, analysis, s, base, base_season, reuse)
     _assign_race(index, intent, analysis, loc_mentions, race_mentions, s, base, base_season, forced)
 
     # 4. Unknown explicit names when a required person/team slot is still empty.
     required = REQUIRED[intent]
     for name in analysis.unknown_names:
-        if any(slot not in s.slots for slot in required if slot in ("driver", "driver_a", "driver_b", "constructor")):
+        if any(slot in ("driver", "driver_a", "driver_b", "constructor") for slot in required):
+            for slot in required:
+                if slot in ("driver", "driver_a", "driver_b", "constructor"):
+                    s.slots.pop(slot, None)
+                    s.provenance.pop(slot, None)
             s.issue("unknown_entity", "entity", f"'{name}' is not in the catalog")
 
     # 5. Required-slot check.
@@ -241,7 +263,7 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
                 s.issue("missing_scope", "season")
             continue
         if slot not in s.slots and not any(u for u in s.unresolved if slot in u.slots) \
-                and not any(i.field == slot for i in s.issues):
+                and not any(i.field == slot or i.code == "unknown_entity" for i in s.issues):
             s.issue("missing_entity", slot)
 
     entities = ResolvedEntities(
@@ -412,7 +434,8 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
             else:
                 s.issue("unsupported_scope", "season", "this question type covers one season")
             return
-        s.scope = TimeScope(kind="year_range", source="message", start_year=start, end_year=end)
+        s.scope = (season_scope(start) if start == end else
+                   TimeScope(kind="year_range", source="message", start_year=start, end_year=end))
         s.provenance["scope"] = "message"
         return
     if t.kind == "career":
@@ -434,7 +457,7 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
                     "'that year' has no cached year")
         return
     # No explicit time in this message.
-    inherit = reuse == "followup" or (reuse == "new_intent" and intent in SEASON_INTENTS)
+    inherit = reuse == "followup" or (reuse == "new_intent" and intent in SEASON_INTENTS | {L.CONSTRUCTOR_PERFORMANCE})
     if inherit and base.scope is not None:
         if intent in SEASON_INTENTS and _scope_season(base.scope) is None:
             return  # incompatible cached range/career; required-slot check asks
@@ -455,6 +478,26 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
 def _assign_race(index, intent, analysis, loc_mentions, race_mentions, s: _State, base,
                  base_season, forced):
     accepts = ACCEPTS[intent]
+    if intent in (L.DRIVER_SEASON_SUMMARY, L.CONSTRUCTOR_PERFORMANCE):
+        if race_mentions:
+            s.issue("unsupported_filter", "race", "use a circuit name for performance totals")
+        if loc_mentions:
+            circuits = set(loc_mentions[0].ids("location"))
+            for mention in loc_mentions[1:]:
+                circuits &= set(mention.ids("location"))
+            if "circuit" in forced:
+                return
+            s.slots.pop("circuit", None)
+            if len(circuits) == 1:
+                s.slots["circuit"] = circuit_ref(index, next(iter(circuits)))
+                s.provenance["circuit"] = "message"
+            else:
+                s.unresolved.append(UnresolvedEntity(
+                    mention=loc_mentions[0].text, slots=("circuit",), reason="ambiguous",
+                    candidates=tuple(circuit_ref(index, cid) for cid in sorted(circuits))))
+                s.issue("ambiguous_identity" if circuits else "no_matching_race", "circuit",
+                        "specify one unambiguous circuit")
+        return
     if "race" not in accepts:
         if loc_mentions or race_mentions:
             s.issue("unsupported_filter", "race", "this question type does not filter by race or circuit")

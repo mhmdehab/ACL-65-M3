@@ -48,11 +48,12 @@ def validate_development(dataset: dict, *, min_per_label: int = 10, min_clarific
     _unique_ids(items)
     counts = Counter()
     for item in items:
-        if item["gold"] not in LABELS + (CLARIFICATION,):
+        gold = str(L(item["gold"])) if item["gold"] != CLARIFICATION else CLARIFICATION
+        if gold not in LABELS + (CLARIFICATION,):
             raise ValueError(f"Invalid development gold for {item['id']}")
         if not item["text"].strip() or not isinstance(item.get("tags"), list):
             raise ValueError(f"Malformed development item {item['id']}")
-        counts[item["gold"]] += 1
+        counts[gold] += 1
     if any(counts[label] < min_per_label for label in LABELS):
         raise ValueError("Every label needs development coverage")
     if counts[CLARIFICATION] < min_clarification:
@@ -65,7 +66,7 @@ def validate_heldout(dataset: dict) -> Counter:
         raise ValueError("Unsupported held-out dataset schema")
     items = dataset["items"]
     _unique_ids(items)
-    counts = Counter(item["gold_label"] for item in items)
+    counts = Counter(str(L(item["gold_label"])) for item in items)
     if len(items) != 60 or set(counts) != set(LABELS) or any(v != 6 for v in counts.values()):
         raise ValueError("Held-out set must contain exactly 60 items, six per label")
     for item in items:
@@ -120,6 +121,7 @@ def lexical_similarity_review(groups: dict[str, list[str]], threshold: float = 0
 # ------------------------------------------------------------------ metrics
 def prediction_record(item_id: str, text: str, gold: str, masked: str | None,
                       decision: IntentDecision | None, error: str | None) -> dict:
+    gold = str(L(gold)) if gold != CLARIFICATION else CLARIFICATION
     if decision is None:
         output = "component_error"
     else:
@@ -136,21 +138,24 @@ def prediction_record(item_id: str, text: str, gold: str, masked: str | None,
 
 
 def compute_metrics(predictions: list[dict]) -> dict:
+    # Retain the label names of immutable v1 experiments when replaying them.
+    labels = tuple('constructor_season_points' if label == 'constructor_performance' else label
+                   for label in LABELS) if any(p['gold'] == 'constructor_season_points' for p in predictions) else LABELS
     n = len(predictions)
     correct = sum(p["output"] == p["gold"] for p in predictions)
     errors = sum(p["output"] == "component_error" for p in predictions)
     clar = sum(p["output"] == CLARIFICATION for p in predictions)
-    gold_labels = [g for g in LABELS if any(p["gold"] == g for p in predictions)]
-    matrix = {g: {c: 0 for c in LABELS + (CLARIFICATION,)} for g in LABELS}
+    gold_labels = [g for g in labels if any(p["gold"] == g for p in predictions)]
+    matrix = {g: {c: 0 for c in labels + (CLARIFICATION,)} for g in labels}
     for p in predictions:
         if p["gold"] in matrix and p["output"] in matrix[p["gold"]]:
             matrix[p["gold"]][p["output"]] += 1
-    unsupported = sum(p["gold"] == "out_of_scope" and p["output"] in LABELS and p["output"] != "out_of_scope"
+    unsupported = sum(p["gold"] == "out_of_scope" and p["output"] in labels and p["output"] != "out_of_scope"
                       for p in predictions)
-    unnecessary = sum(p["gold"] in LABELS and p["output"] == CLARIFICATION for p in predictions)
-    wrong = sum(p["output"] in LABELS and p["output"] != p["gold"] for p in predictions)
+    unnecessary = sum(p["gold"] in labels and p["output"] == CLARIFICATION for p in predictions)
+    wrong = sum(p["output"] in labels and p["output"] != p["gold"] for p in predictions)
     per_label = {}
-    for label in LABELS:
+    for label in labels:
         tp = sum(p["gold"] == label and p["output"] == label for p in predictions)
         fp = sum(p["gold"] != label and p["output"] == label for p in predictions)
         fn = sum(p["gold"] == label and p["output"] != label for p in predictions)
@@ -163,8 +168,8 @@ def compute_metrics(predictions: list[dict]) -> dict:
         "component_errors": errors, "unsupported_acceptances": unsupported,
         "out_of_scope_items": sum(p["gold"] == "out_of_scope" for p in predictions),
         "unnecessary_clarifications": unnecessary, "wrong_acceptances": wrong,
-        "confusion_matrix": {"rows": list(LABELS), "columns": list(LABELS) + [CLARIFICATION],
-                             "counts": matrix, "row_totals": {g: sum(matrix[g].values()) for g in LABELS}},
+        "confusion_matrix": {"rows": list(labels), "columns": list(labels) + [CLARIFICATION],
+                             "counts": matrix, "row_totals": {g: sum(matrix[g].values()) for g in labels}},
         "gold_labels_present": gold_labels, "per_label": per_label,
     }
 
@@ -190,7 +195,8 @@ def search_thresholds(scored: list[dict], decide_fn, sims, margins) -> tuple[dic
                 d = decide_fn({L(k): v for k, v in item["scores"].items()}, th,
                               guard_status=item["guard_status"], guard_reason=item["guard_reason"])
                 out = str(d.label) if d.status == "decided" else CLARIFICATION
-                preds.append({"gold": item["gold"], "output": out})
+                gold = str(L(item["gold"])) if item["gold"] != CLARIFICATION else CLARIFICATION
+                preds.append({"gold": gold, "output": out})
             correct = sum(p["gold"] == p["output"] for p in preds)
             wrong = sum(p["output"] in LABELS and p["output"] != p["gold"] for p in preds)
             unnecessary = sum(p["gold"] in LABELS and p["output"] == CLARIFICATION for p in preds)

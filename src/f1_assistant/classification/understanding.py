@@ -13,6 +13,7 @@ from dataclasses import dataclass, field, replace
 from enum import StrEnum
 import hashlib
 import json
+import re
 from typing import Literal, Protocol
 
 from f1_assistant.contracts import (
@@ -123,7 +124,7 @@ _ISSUE_ORDER = ("unknown_entity", "ambiguous_identity", "ambiguous_slot", "confl
                 "unsupported_scope", "unsupported_filter", "too_many_entities", "no_matching_race",
                 "missing_entity", "missing_scope")
 
-CAPABILITY_MENU = ("driver season points/wins, driver podium counts, constructor season points, "
+CAPABILITY_MENU = ("driver points/wins, driver podium counts, constructor points/wins/podiums, "
                    "teammate head-to-heads, race podiums, grid-to-finish gains, pit-stop durations, "
                    "drivers in a season, or a podium prediction")
 _FIELD_QUESTIONS = {
@@ -131,7 +132,7 @@ _FIELD_QUESTIONS = {
     "scope": "Which season or year range?", "race": "Which Grand Prix (name or circuit) and year?",
     "driver_a": "Which two drivers should I compare?", "driver_b": "Which two drivers should I compare?",
     "intent": f"What would you like to know? I can answer about {CAPABILITY_MENU}.",
-    "entity": "Which driver or constructor did you mean?",
+    "entity": "Which driver or constructor did you mean?", "circuit": "Which circuit?",
 }
 
 
@@ -140,14 +141,20 @@ def _candidate_label(ref) -> str:
     return f"{ref.name} ({date.isoformat()})" if date else ref.name
 
 
-def clarification_question(issues: tuple[Issue, ...], entities: ResolvedEntities) -> str:
+def clarification_question(issues: tuple[Issue, ...], entities: ResolvedEntities, index=None,
+                           intent=None, subject_kind=None) -> str:
     parts = []
     by_code = sorted(issues, key=lambda i: _ISSUE_ORDER.index(i.code))
     for issue in by_code:
         if issue.code == "ambiguous_identity":
             unresolved = next((u for u in entities.unresolved if issue.field in u.slots), None)
             if unresolved is not None and unresolved.candidates:
-                names = ", ".join(_candidate_label(c) for c in unresolved.candidates)
+                names = ", ".join(
+                    _candidate_label(c) + (" (constructor)" if index and
+                        c.canonical_id in index.catalog.constructors and
+                        index.catalog.constructors[c.canonical_id].name == c.name else " (driver)")
+                    if set(unresolved.slots) == {"driver", "constructor"} else _candidate_label(c)
+                    for c in unresolved.candidates)
                 subject = "That" if unresolved.mention == "pronoun" else f"'{unresolved.mention}'"
                 parts.append(f"{subject} could mean: {names}. Which one?")
                 continue
@@ -158,6 +165,13 @@ def clarification_question(issues: tuple[Issue, ...], entities: ResolvedEntities
             if len(current) == 2:
                 parts.append(f"Should {newcomer} replace {current[0]} or {current[1]}?")
                 continue
+        if issue.code == "unsupported_filter":
+            parts.append(f"I can't apply that filter ({issue.detail.replace('_', ' ')}). Please rephrase the requested statistic or filter.")
+            continue
+        if issue.code == "missing_entity" and issue.field == "driver" and subject_kind is None \
+                and intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS):
+            parts.append("Which driver or constructor?")
+            continue
         if issue.code in ("unknown_entity", "conflicting_scope", "unsupported_scope",
                           "unsupported_filter", "too_many_entities", "no_matching_race"):
             parts.append(f"I can't use that as asked ({issue.detail.replace('_', ' ')}). "
@@ -180,6 +194,57 @@ class InputUnderstanding:
     def __init__(self, index: CatalogIndex | None, classifier: Classifier):
         self.index = index
         self.classifier = classifier
+
+    @staticmethod
+    def _statistical_intent(intent, analysis, base=None, base_intent=None, forced=None, base_statistics=()):
+        """Select subject type using evidence, never the model's popularity choice."""
+        stats = {L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.CONSTRUCTOR_PERFORMANCE}
+        if intent not in stats:
+            return intent
+        forced = forced or {}
+        kind = analysis.subject_kind
+        if "constructor" in forced:
+            kind = "constructor"
+        elif "driver" in forced:
+            kind = "driver"
+        if not kind:
+            kinds = set().union(*(m.kinds & {"driver", "constructor"} for m in analysis.mentions))
+            if kinds == {"constructor"}:
+                kind = "constructor"
+            elif kinds == {"driver"}:
+                kind = "driver"
+            elif base is not None and base_intent in stats:
+                kind = "constructor" if base_intent == L.CONSTRUCTOR_PERFORMANCE else "driver"
+        if kind == "constructor":
+            return L.CONSTRUCTOR_PERFORMANCE
+        if kind == "driver":
+            if re.search(r"\bpodiums?\b|\btop (?:3|three) finishes\b", analysis.message.casefold()):
+                return L.DRIVER_PODIUMS
+            if not re.search(r"\b(?:points?|score\w*|wins?|won|victor\w*)\b", analysis.message.casefold()):
+                if "podiums" in base_statistics or "podium_races" in base_statistics:
+                    return L.DRIVER_PODIUMS
+                if intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS):
+                    return intent
+                if base_intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS):
+                    return base_intent
+            return L.DRIVER_SEASON_SUMMARY
+        return intent
+
+    def _type_correction(self, analysis, context):
+        """Recover a cross-kind name when a user says 'the constructor/driver'."""
+        if not analysis.is_fragment or not analysis.subject_kind or not context or not context.entities:
+            return analysis
+        if any(m.kinds & {"driver", "constructor"} for m in analysis.mentions):
+            return analysis
+        base = context.entities
+        ref = base.driver if analysis.subject_kind == "constructor" else base.constructor
+        if ref is None:
+            return analysis
+        name = (self.index.catalog.drivers[ref.canonical_id].surname
+                if analysis.subject_kind == "constructor" else ref.name)
+        candidates = analyze(self.index, name).mentions
+        cross = tuple(m for m in candidates if m.kinds == {"driver", "constructor"})
+        return replace(analysis, mentions=analysis.mentions + cross)
 
     # ------------------------------------------------------------------ public
     def understand(self, message: str, *, context: ConversationContext | None = None,
@@ -220,8 +285,23 @@ class InputUnderstanding:
         if ctx_intent == L.OUT_OF_SCOPE:
             ctx_intent = None
 
+        if pending is None:
+            analysis = self._type_correction(analysis, context)
+        routed = self._statistical_intent(decision.label, analysis,
+                                          context.entities if context else None, ctx_intent,
+                                          base_statistics=context.semantics.statistics if context and context.semantics else ())
+        if routed != decision.label:
+            decision = replace(decision, label=routed, reason=f"explicit_intent:{routed}:subject_context")
+
         if pending is not None:
             pend_label = pending.decision.label
+            reply_kinds = set().union(*(m.kinds & {"driver", "constructor"} for m in analysis.mentions))
+            if analysis.subject_kind is None and reply_kinds not in ({"driver"}, {"constructor"}):
+                original = analyze(self.index, pending.original_message)
+                analysis = replace(analysis, subject_kind=original.subject_kind)
+            routed = self._statistical_intent(decision.label, analysis, pending.entities, pend_label)
+            if routed != decision.label:
+                decision = replace(decision, label=routed, reason=f"explicit_intent:{routed}:pending_subject")
             if explicit and pend_label is not None and decision.label != pend_label:
                 return self._resolve_and_finish(
                     decision.label, decision, analysis, masked, message, message, request_id,
@@ -236,6 +316,8 @@ class InputUnderstanding:
                                                   else Reason.NO_INTENT_EVIDENCE, "still_pending",
                                                   base=pending.entities)
             forced, carried = self._choose_from_pending(pending, analysis)
+            intent = self._statistical_intent(intent, analysis, pending.entities, pend_label, forced,
+                requested_semantics(intent, pending.original_message).statistics)
             # A race name without a year has no RaceRef yet. Preserve its
             # constraints until the reply supplies the missing year.
             if "season" in pending.missing_fields and not any(
@@ -262,14 +344,18 @@ class InputUnderstanding:
                 pending_disposition="none", reason=Reason.EXPLICIT_INTENT)
 
         if analysis.is_fragment and ctx_intent is not None:
+            intent = self._statistical_intent(ctx_intent, analysis, context.entities, ctx_intent,
+                base_statistics=context.semantics.statistics if context.semantics else ())
             effective = IntentDecision(classifier_id=decision.classifier_id,
                                        classifier_version=decision.classifier_version, status="decided",
-                                       label=ctx_intent, reason=f"{Reason.CONTEXT_FOLLOWUP}:{ctx_intent}")
+                                       label=intent, reason=f"{Reason.CONTEXT_FOLLOWUP}:{intent}")
             return self._resolve_and_finish(
-                ctx_intent, effective, analysis, masked, message, message, request_id,
+                intent, effective, analysis, masked, message, message, request_id,
                 base=context.entities, reuse="followup", mode="followup", pending_disposition="none",
                 reason=Reason.CONTEXT_FOLLOWUP, raw_decision=decision,
-                inherited_semantics=context.semantics)
+                inherited_semantics=(RequestedSemantics(statistics=("podiums",))
+                    if ctx_intent == L.DRIVER_PODIUMS and intent == L.CONSTRUCTOR_PERFORMANCE
+                    else context.semantics))
 
         reason = Reason(base_reason) if base_reason in Reason._value2member_map_ else Reason.UNCERTAIN_CLASSIFICATION
         if decision.status == "decided" and analysis.is_fragment:
@@ -287,6 +373,7 @@ class InputUnderstanding:
         """Keep unambiguous mentions when the intent itself is unclear, for later resumption."""
         values = {} if base is None else {k: getattr(base, k) for k in
                                           ("driver", "constructor", "circuit", "race", "scope")}
+        unresolved = list(base.unresolved) if base else []
         for m in analysis.mentions:
             if m.kinds == {"driver"} and len(m.ids("driver")) == 1:
                 values["driver"] = driver_ref(self.index, m.ids("driver")[0])
@@ -294,10 +381,15 @@ class InputUnderstanding:
                 values["constructor"] = constructor_ref(self.index, m.ids("constructor")[0])
             elif m.kinds == {"location"} and len(m.ids("location")) == 1:
                 values["circuit"] = circuit_ref(self.index, m.ids("location")[0])
+            elif m.kinds == {"driver", "constructor"}:
+                unresolved.append(UnresolvedEntity(
+                    mention=m.text, slots=("driver", "constructor"), reason="ambiguous",
+                    candidates=tuple(driver_ref(self.index, i) for i in m.ids("driver"))
+                    + tuple(constructor_ref(self.index, i) for i in m.ids("constructor"))))
         from f1_assistant.contracts import TimeScope
         if analysis.temporal.kind == "season":
             values["scope"] = TimeScope(kind="season", source="message", season=analysis.temporal.season)
-        return ResolvedEntities(**{k: v for k, v in values.items() if v is not None})
+        return ResolvedEntities(**{k: v for k, v in values.items() if v is not None}, unresolved=tuple(unresolved))
 
     def _intent_clarification(self, decision, analysis, masked, original, request_id, reason,
                               pending_disposition, question=None, base=None):
@@ -328,6 +420,20 @@ class InputUnderstanding:
         base = pending.entities
         for u in pending.entities.unresolved:
             chosen = None
+            if analysis.subject_kind and not analysis.mentions and analysis.subject_kind not in u.slots \
+                    and set(u.slots) <= {"driver", "constructor"}:
+                # A correction can reverse an earlier type choice. Recover the
+                # original name's candidates, rather than keeping a stale list.
+                original = analyze(self.index, pending.original_message)
+                ids = {i for m in original.mentions if m.text == u.mention
+                       for i in m.ids(analysis.subject_kind)}
+                ref = constructor_ref if analysis.subject_kind == "constructor" else driver_ref
+                candidates = tuple(ref(self.index, i) for i in sorted(ids))
+                if len(candidates) == 1:
+                    forced[analysis.subject_kind] = candidates[0]
+                elif candidates:
+                    carried.append(replace(u, slots=(analysis.subject_kind,), candidates=candidates))
+                continue
             if u.slots == ("driver_a", "driver_b") and len(u.candidates) == 1:
                 newcomer = replace(u.candidates[0], source="message")
                 target = None
@@ -348,6 +454,11 @@ class InputUnderstanding:
             matches = []
             for c in u.candidates:
                 kind = self._kind_of(c)
+                if set(u.slots) == {"driver", "constructor"} and analysis.subject_kind and kind != analysis.subject_kind:
+                    continue
+                if set(u.slots) == {"driver", "constructor"} and analysis.subject_kind and not analysis.mentions:
+                    matches.append(c)
+                    continue
                 if kind == "race":
                     race = self.index.catalog.races[c.canonical_id]
                     if (names and normalize_text(race.name) in names) or (circuits and race.circuit_id in circuits):
@@ -357,6 +468,8 @@ class InputUnderstanding:
                         or normalize_text(self.index.catalog.drivers[c.canonical_id].forename) in tokens):
                     matches.append(c)
                 elif kind == "constructor" and c.canonical_id in mention_ids["constructor"]:
+                    matches.append(c)
+                elif kind == "circuit" and c.canonical_id in circuits:
                     matches.append(c)
             if len(matches) != 1 and analysis.ordinal is not None and analysis.ordinal < len(u.candidates):
                 matches = [u.candidates[analysis.ordinal]]
@@ -371,8 +484,13 @@ class InputUnderstanding:
                     forced["constructor"] = chosen
                 elif kind == "driver":
                     forced[next(s for s in u.slots if s != "constructor")] = chosen
+                elif kind == "circuit":
+                    forced["circuit"] = chosen
             else:
-                carried.append(u)
+                if analysis.subject_kind and set(u.slots) == {"driver", "constructor"} and len(matches) > 1:
+                    carried.append(replace(u, slots=(analysis.subject_kind,), candidates=tuple(matches)))
+                else:
+                    carried.append(u)
         return forced, tuple(carried)
 
     def _kind_of(self, ref) -> str | None:
@@ -385,6 +503,9 @@ class InputUnderstanding:
         team = self.index.catalog.constructors.get(ref.canonical_id)
         if team is not None and team.name == ref.name:
             return "constructor"
+        circuit = self.index.catalog.circuits.get(ref.canonical_id)
+        if circuit is not None and circuit.name == ref.name:
+            return "circuit"
         return None
 
     def _resolve_and_finish(self, intent, decision, analysis, masked, semantics_text, message, request_id, *,
@@ -393,7 +514,7 @@ class InputUnderstanding:
         resolution: Resolution = resolve(self.index, intent, analysis, base=base, reuse=reuse, forced=forced)
         entities, issues = resolution.entities, list(resolution.issues)
         for u in carried:  # unanswered pending ambiguity stays an ambiguity, not "missing"
-            if not any(getattr(entities, slot, None) is not None for slot in u.slots if slot != "constructor"):
+            if not any(getattr(entities, slot, None) is not None for slot in u.slots):
                 entities = replace(entities, unresolved=entities.unresolved + (u,))
                 issues = [i for i in issues if not (i.code == "missing_entity" and i.field in u.slots)]
                 code = "ambiguous_slot" if u.slots == ("driver_a", "driver_b") else "ambiguous_identity"
@@ -443,7 +564,8 @@ class InputUnderstanding:
         # For a pending reply, ``message`` is original request + reply so semantics carry forward.
         request = ClarificationRequest(
             request_id=request_id or _request_id(message, analysis.message, intent, fields),
-            original_message=message, question=clarification_question(issues, entities),
+            original_message=message, question=clarification_question(issues, entities, self.index,
+                                                                      intent, analysis.subject_kind),
             decision=effective, entities=entities, missing_fields=fields)
         disposition = "still_pending" if mode == "pending_reply" else pending_disposition
         return UnderstandingResult(status="clarification", reason=reason, clarification=request,

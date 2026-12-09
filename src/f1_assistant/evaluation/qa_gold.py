@@ -9,6 +9,7 @@ import unicodedata
 
 from f1_assistant.retrieval.templates import TEMPLATES, bind_template
 from f1_assistant.serialization import to_json, to_json_value
+from f1_assistant.contracts import IntentLabel
 
 
 def digest(value):
@@ -57,8 +58,10 @@ def validate_dataset(dataset):
             if question in direct_questions:
                 raise ValueError('Duplicate direct benchmark question')
             direct_questions.add(question)
-            direct[case['turns'][0]['expected']['template_id']] += 1
-    if any(direct[t] < 4 for t in TEMPLATES):
+            template_id = case['turns'][0]['expected']['template_id']
+            direct[str(IntentLabel(template_id)) if template_id != 'driver_statistics' else 'driver_season_summary'] += 1
+    graph_intents = set(IntentLabel) - {IntentLabel.OUT_OF_SCOPE, IntentLabel.PODIUM_PREDICTION}
+    if any(direct[t] < 4 for t in graph_intents):
         raise ValueError('Require four direct cases per retrieval intent')
     tags = {tag for case in cases for tag in case['tags']}
     if not {'ambiguity', 'missing_entity', 'followup', 'refusal', 'empty_data'} <= tags:

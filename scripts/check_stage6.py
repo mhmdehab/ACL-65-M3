@@ -100,8 +100,8 @@ def main():
     if args.output.exists():
         parser.error("Use a new output path; verification evidence is immutable")
     root = Path(__file__).resolve().parents[1]
-    dataset = json.loads((root / "evaluation/datasets/qa-integration-v1.json").read_text(encoding="utf-8"))
-    capture = json.loads((root / "evaluation/results/qa-gold-v1.json").read_text(encoding="utf-8"))
+    dataset = json.loads((root / "evaluation/datasets/qa-integration-v2.json").read_text(encoding="utf-8"))
+    capture = json.loads((root / "evaluation/results/qa-gold-v3.json").read_text(encoding="utf-8"))
     validate_capture(dataset, capture)
     validate_sources(root, capture)
     runtime = load_runtime(root)
@@ -142,7 +142,7 @@ def main():
             runtime["driver"].close()
     report = dict(timestamp=datetime.now(timezone.utc).isoformat(),
         retrieval="live Neo4j" if args.live else "frozen query-generated snapshots",
-        classifier="frozen deployed classifier", provider="missing-key deterministic fallback; zero live calls",
+        classifier="versioned deployed classifier", provider="missing-key deterministic fallback; zero live calls",
         cases=len(records), passed=sum(r["passed"] for r in records), results=records,
         limitation="Regression/application integration, not fresh unbiased generalization or live LLM quality.")
     args.output.parent.mkdir(parents=True, exist_ok=True)

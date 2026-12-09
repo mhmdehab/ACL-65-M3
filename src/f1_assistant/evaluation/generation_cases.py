@@ -46,8 +46,8 @@ def validate_sources(root, capture):
 
 
 def graph_cases(root):
-    dataset = read_json(root / "evaluation/datasets/qa-integration-v1.json")
-    capture = read_json(root / "evaluation/results/qa-gold-v1.json")
+    dataset = read_json(root / "evaluation/datasets/qa-integration-v2.json")
+    capture = read_json(root / "evaluation/results/qa-gold-v3.json")
     heldout = read_json(root / "evaluation/datasets/intent-heldout-v1.json")
     validate_capture(dataset, capture)
     validate_sources(root, capture)

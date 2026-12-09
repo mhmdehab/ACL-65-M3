@@ -27,16 +27,28 @@ def selection(context):
 
 def _row(context, row):
     intent = context["intent"]
-    if intent == "driver_season_summary":
+    if intent in ("driver_season_summary", "driver_statistics"):
         wanted = context["requested"]["statistics"] or ("points", "wins")
         stats = []
         if "points" in wanted:
             stats.append(f"{row['GP_Points']} Grand Prix points")
         if "wins" in wanted:
             stats.append(f"{row['Wins']} wins")
-        return f"In {row['Season']}, {row['Driver']} recorded {' and '.join(stats)}."
+        prefix = f"In {row['Season']}, " if "Season" in row else ""
+        circuit = context["entities"].get("circuit")
+        location = f" at {circuit['name']}" if circuit else ""
+        return f"{prefix}{row['Driver']} recorded {' and '.join(stats)}{location}."
     if intent == "driver_podiums":
         return f"{row['Driver']} recorded {row['Podium_Races']} podiums across {row['Races_With_Data']} recorded races."
+    if intent == "constructor_performance":
+        wanted = context["requested"]["statistics"] or ("points", "wins")
+        columns = {"points": ("GP_Points", "Grand Prix points"), "wins": ("Wins", "wins"),
+                   "podiums": ("Podium_Finishes", "driver podium finishes"),
+                   "podium_races": ("Podium_Races", "races with a podium")}
+        stats = [f"{row[columns[name][0]]} {columns[name][1]}" for name in wanted]
+        circuit = context["entities"].get("circuit")
+        location = f" at {circuit['name']}" if circuit else ""
+        return f"{row['Constructor']} recorded {' and '.join(stats)}{location}."
     if intent == "constructor_season_points":
         return f"In {row['Season']}, {row['Constructor']} scored {row['GP_Points']} Grand Prix points across {row['Entries']} entries."
     if intent == "teammate_head_to_head":
@@ -67,7 +79,8 @@ def qa_answer(snapshot: Snapshot) -> str:
     if params.get("start_year") is not None:
         parts.append(f"Seasons {params['start_year']} through {params['end_year']}.")
     elif "start_year" in params:
-        parts.append("Across the recorded career data.")
+        parts.append("Across all recorded data." if context["intent"] == "constructor_performance"
+                     else "Across the recorded career data.")
     if context["intent"] == "season_drivers":
         parts.append(f"Drivers in {params['season']}:")
     if context["intent"] in ("fastest_pit_stops", "grid_finish_gains"):

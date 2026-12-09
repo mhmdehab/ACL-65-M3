@@ -15,13 +15,13 @@ from dataclasses import dataclass
 import re
 from typing import Literal
 
-GUARD_VERSION = "capability-guard-v1"
+GUARD_VERSION = "capability-guard-v2"
 
-# Supported operations (documented; mirrors the eight templates + prediction route).
+# Supported operations (eight public graph families plus prediction).
 SUPPORTED_OPERATIONS = (
     "driver season Grand Prix points and wins",
     "driver podium count (career, season or year range)",
-    "constructor season Grand Prix points",
+    "constructor Grand Prix points, wins and podium counts (all recorded, season, year range; optional circuit)",
     "teammate head-to-head finishing comparison",
     "race podium / winner for one race",
     "grid-to-finish places gained for one race",
@@ -31,6 +31,7 @@ SUPPORTED_OPERATIONS = (
 )
 
 UNSUPPORTED_F1 = {
+    "finishing_statistics": r"\b(?:average|mean|best|worst) (?:finishing? (?:position|place)|finish|result|position)s?\b",
     "lap_times": r"\bfastest laps?\b|\blap times?\b|\blap records?\b|\bquickest laps?\b|\blap speeds?\b",
     "qualifying": r"\bpole(?: positions?)?\b|\bpoles\b|\bqualifying\b|\bqualif(?:y|ied|ier)\b|\bq[123]\b|\boutqualif\w*\b",
     "standings": (r"\bstandings?\b|\bchampionship (?:positions?|leaders?|lead|winners?|titles?|tables?|battles?|race|order)\b"
@@ -56,7 +57,7 @@ UNSUPPORTED_F1 = {
     "laps_overtakes": r"\bovertak\w*\b|\blaps led\b|\bled the most laps\b|\bhow many laps\b|\blapped\b|\blaps completed\b",
     "field_forecast": r"\bwho will (?:win|be on the podium|finish)\b|\bwho is going to win\b",
     "other_series": r"\bformula (?:e|2|3|two|three)\b|\bf2\b|\bf3\b|\bindycar\b|\bmotogp\b|\bnascar\b|\bwec\b|\b24 hours\b|\brally\b|\bkarting\b",
-    "betting": r"\bbet\w*\b|\bbookmakers?\b|\bwager\w*\b",
+    "betting": r"\b(?:bets?|betting|bettors?|betted)\b|\bbookmakers?\b|\bwager\w*\b",
     "attendance": r"\battendance\b|\bspectators\b|\bcrowd\b",
 }
 

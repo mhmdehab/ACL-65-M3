@@ -4,7 +4,7 @@ from f1_assistant.contracts import IntentLabel
 
 
 def test_exact_graph_intents():
-    assert set(TEMPLATES) == {x.value for x in IntentLabel} - {'out_of_scope', 'podium_prediction'}
+    assert set(TEMPLATES) - {"driver_statistics", "constructor_season_points"} == {x.value for x in IntentLabel} - {'out_of_scope', 'podium_prediction'}
 
 
 @pytest.mark.parametrize('template_id', TEMPLATES)

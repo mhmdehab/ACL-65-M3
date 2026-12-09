@@ -10,7 +10,7 @@ import html
 import re
 import unicodedata
 
-NORMALIZATION_VERSION = "stage4-norm-v1"
+NORMALIZATION_VERSION = "stage4-norm-v2"
 
 _POSSESSIVE = re.compile(r"(?<=\w)['’`]s\b")
 _APOSTROPHE = re.compile(r"(?<=\w)['’`](?=\w)")

@@ -24,7 +24,7 @@ def test_invalid_parameters(params):
 
 
 def test_separate_internal_allowlist():
-    assert len(TEMPLATES)==8
+    assert len(TEMPLATES)==10  # Eight public graph intents, driver helper, legacy replay template.
     assert set(TEMPLATES).isdisjoint(SUPPORT_TEMPLATES)
     with pytest.raises(KeyError):
         PredictionSupportRetriever(None).retrieve('constructor_reliability')

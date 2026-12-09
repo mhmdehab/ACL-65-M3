@@ -24,7 +24,7 @@ _THIRD = re.compile(r"\b(third|p3|3rd)\b")
 @dataclass(frozen=True)
 class RequestedSemantics:
     """Answer-layer requirements that template parameters cannot express."""
-    statistics: tuple[str, ...] = ()          # driver_season_summary: points/wins
+    statistics: tuple[str, ...] = ()          # requested performance measures
     extreme_only: bool | None = None           # gains / pit stops
     extremum: str | None = None                # "maximum" | "minimum" | None (list)
     finish_positions: tuple[int, ...] = ()     # race_podium subset (e.g. winner)
@@ -32,8 +32,11 @@ class RequestedSemantics:
 
 def requested_semantics(intent: L, message: str) -> RequestedSemantics:
     text = normalize_text(message)
-    if intent == L.DRIVER_SEASON_SUMMARY:
+    if intent in (L.DRIVER_SEASON_SUMMARY, L.CONSTRUCTOR_PERFORMANCE):
         stats = tuple(name for name, pat in (("points", _POINTS), ("wins", _WINS)) if pat.search(text))
+        if intent == L.CONSTRUCTOR_PERFORMANCE and re.search(r"\b(?:podiums?|top (?:3|three))\b", text):
+            stats += ("podium_races" if re.search(r"\bpodium races\b|\braces with (?:a |at least one )?podium\b", text)
+                      else "podiums",)
         return RequestedSemantics(statistics=stats or ("points", "wins"))
     if intent in (L.GRID_FINISH_GAINS, L.FASTEST_PIT_STOPS):
         if intent == L.GRID_FINISH_GAINS and _MIN.search(text):
@@ -65,16 +68,25 @@ def template_parameters(intent: L, entities: ResolvedEntities,
                         semantics: RequestedSemantics) -> dict:
     """Build raw parameters; raises KeyError/ValueError when slots are incomplete."""
     e = entities
-    if intent == L.DRIVER_SEASON_SUMMARY:
-        return {"driver_id": e.driver.canonical_id, "season": e.scope.season}
+    # Historical captures retain their original fixed template and parameters.
+    if intent == "constructor_season_points":
+        return {"constructor_id": e.constructor.canonical_id, "season": e.scope.season}
+    if intent in (L.DRIVER_SEASON_SUMMARY, "driver_statistics"):
+        if intent != "driver_statistics" and e.scope.kind == "season" and e.circuit is None:
+            return {"driver_id": e.driver.canonical_id, "season": e.scope.season}
+        start, end = _bounds(e.scope)
+        return {"driver_id": e.driver.canonical_id, "start_year": start, "end_year": end,
+                "circuit_id": e.circuit.canonical_id if e.circuit else None}
     if intent == L.DRIVER_PODIUMS:
         start, end = _bounds(e.scope)
         params = {"driver_id": e.driver.canonical_id}
         if start is not None:
             params.update(start_year=start, end_year=end)
         return params
-    if intent == L.CONSTRUCTOR_SEASON_POINTS:
-        return {"constructor_id": e.constructor.canonical_id, "season": e.scope.season}
+    if intent == L.CONSTRUCTOR_PERFORMANCE:
+        start, end = _bounds(e.scope)
+        return {"constructor_id": e.constructor.canonical_id, "start_year": start, "end_year": end,
+                "circuit_id": e.circuit.canonical_id if e.circuit else None}
     if intent == L.TEAMMATE_HEAD_TO_HEAD:
         params = {"driver_a_id": e.driver_a.canonical_id, "driver_b_id": e.driver_b.canonical_id}
         if e.constructor is not None:
@@ -98,5 +110,8 @@ def template_parameters(intent: L, entities: ResolvedEntities,
 def bound_parameters(intent: L, entities: ResolvedEntities, semantics: RequestedSemantics):
     """Return (template_id, bound parameters) validated by ``bind_template``."""
     params = template_parameters(intent, entities, semantics)
-    _, bound = bind_template(str(intent), **params)
-    return str(intent), bound
+    template_id = str(intent)
+    if intent == L.DRIVER_SEASON_SUMMARY and "season" not in params:
+        template_id = "driver_statistics"
+    _, bound = bind_template(template_id, **params)
+    return template_id, bound

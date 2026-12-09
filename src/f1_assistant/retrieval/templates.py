@@ -28,6 +28,16 @@ RETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,
        count(DISTINCT race) AS Entries
 LIMIT 101
 ''', ('driver_id', 'season'), notes=_GP),
+    'driver_statistics': Template('''
+MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)
+WHERE ''' + _RANGE + '''
+  AND ($circuit_id IS NULL OR EXISTS { MATCH (race)-[:AT_CIRCUIT]->(:Circuit {circuitId: $circuit_id}) })
+RETURN d.forename + ' ' + d.surname AS Driver,
+       sum(r.points) AS GP_Points,
+       count(DISTINCT CASE WHEN r.positionOrder = 1 THEN race END) AS Wins,
+       count(DISTINCT race) AS Entries
+LIMIT 101
+''', ('driver_id',), ('start_year', 'end_year', 'circuit_id'), _GP),
     'driver_podiums': Template('''
 MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season)
 WHERE ''' + _RANGE + '''
@@ -37,6 +47,24 @@ RETURN d.forename + ' ' + d.surname AS Driver,
        {start_year: $start_year, end_year: $end_year} AS Scope
 LIMIT 101
 ''', ('driver_id',), ('start_year', 'end_year'), ('Career means recorded dataset coverage; shared drives count once per driver/race.',)),
+    'constructor_performance': Template('''
+MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(s:Season),
+      (r)-[:BY_DRIVER]->(d:Driver)
+WHERE ''' + _RANGE + '''
+  AND ($circuit_id IS NULL OR EXISTS { MATCH (race)-[:AT_CIRCUIT]->(:Circuit {circuitId: $circuit_id}) })
+WITH c, race, d.driverId AS driver_id, sum(r.points) AS points,
+     min(r.positionOrder) AS finish, count(r) AS entries
+RETURN c.constructor_name AS Constructor, sum(points) AS GP_Points,
+       count(DISTINCT CASE WHEN finish = 1 THEN race END) AS Wins,
+       count(CASE WHEN finish >= 1 AND finish <= 3 THEN driver_id END) AS Podium_Finishes,
+       count(DISTINCT CASE WHEN finish >= 1 AND finish <= 3 THEN race END) AS Podium_Races,
+       sum(entries) AS Entries, count(DISTINCT race) AS Races_With_Data,
+       min(race.date) AS _coverage_start, max(race.date) AS _coverage_end
+LIMIT 101
+''', ('constructor_id',), ('start_year', 'end_year', 'circuit_id'), _GP + (
+    'Wins count distinct winning Grand Prix races. Podium finishes count each driver once per constructor/race; podium races count each race once.',
+    'Constructor identities are separate; predecessor and successor teams are not merged.',)),
+    # Replay-only template for previously captured evidence, not a public intent.
     'constructor_season_points': Template('''
 MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s:Season {year: $season})
 RETURN c.constructor_name AS Constructor, s.year AS Season,

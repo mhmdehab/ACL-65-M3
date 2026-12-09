@@ -73,7 +73,7 @@ def turn(**changes):
 class IntentAndEntityTests(unittest.TestCase):
     def test_exact_ten_labels_and_clarification_outside_labels(self):
         self.assertEqual({label.value for label in IntentLabel}, {
-            "driver_season_summary", "driver_podiums", "constructor_season_points",
+            "driver_season_summary", "driver_podiums", "constructor_performance",
             "teammate_head_to_head", "race_podium", "grid_finish_gains",
             "fastest_pit_stops", "season_drivers", "out_of_scope", "podium_prediction",
         })

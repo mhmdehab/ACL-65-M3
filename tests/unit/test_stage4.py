@@ -27,7 +27,7 @@ from f1_assistant.evaluation.entity_suite import run_entity_suite
 from f1_assistant.evaluation import intent as ev
 
 ROOT = Path(__file__).resolve().parents[2]
-SUITE = json.loads((ROOT / "evaluation/datasets/entity-component-v1.json").read_text(encoding="utf-8"))
+SUITE = json.loads((ROOT / "evaluation/datasets/entity-component-v2.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -106,7 +106,7 @@ def test_followup_preserves_extremum(source_index):
 @pytest.mark.parametrize("text,label", [
     ("points for {driver} in {year}", L.DRIVER_SEASON_SUMMARY),
     ("count podiums for {driver}", L.DRIVER_PODIUMS),
-    ("points for {team} in {year}", L.CONSTRUCTOR_SEASON_POINTS),
+    ("points for {team} in {year}", L.CONSTRUCTOR_PERFORMANCE),
     ("compare {driver} and {driver}", L.TEAMMATE_HEAD_TO_HEAD),
     ("who won the {race}", L.RACE_PODIUM),
     ("who gained places", L.GRID_FINISH_GAINS),
@@ -285,3 +285,105 @@ def test_deployment_rejects_tampered_config(tmp_path):
         "frozen": {}, "frozen_sha256": "tampered"}))
     with pytest.raises(ValueError, match="integrity"):
         load_understanding(tmp_path, None)
+
+
+def test_win_total_preserves_scope_and_circuit_after_driver_choice(source_index):
+    from f1_assistant.contracts import RetrievalResult, RetrievalScope
+    from f1_assistant.llm.evidence import qa_snapshot
+    from f1_assistant.llm.fallbacks import qa_answer
+
+    engine = InputUnderstanding(source_index, RuleClassifier())
+    first = engine.understand("How many wins did Hamilton have at Silverstone before 2020?")
+    assert first.status == "clarification"
+    assert first.clarification.missing_fields == ("driver",)
+    assert "season" not in first.clarification.question.lower()
+    result = engine.understand("Lewis", pending=first.clarification)
+    assert result.status == "ready"
+    assert result.pending_disposition == "completed"
+    assert result.template_id == "driver_statistics"
+    assert result.parameters == dict(driver_id=1, circuit_id=9, start_year=1950, end_year=2019)
+    assert result.semantics.statistics == ("wins",)
+    repeat = engine.understand("Before 2020", context=result.proposed_context)
+    assert repeat.status == "ready" and repeat.parameters == result.parameters
+    retrieval = RetrievalResult(retrieval_id="win-total", template_id=result.template_id,
+        parameters=result.parameters, query="fixed", status="success",
+        rows=({"Driver": "Lewis Hamilton", "GP_Points": 0, "Wins": 6, "Entries": 13},),
+        scope=RetrievalScope(requested=result.entities.scope, description="fixture",
+                            coverage_start=None, coverage_end=None, observation_count=13))
+    answer = qa_answer(qa_snapshot("original", result.entities, result.semantics, retrieval))
+    assert "6 wins at Silverstone Circuit" in answer
+    assert "2019" in answer and "Grand Prix points" not in answer
+
+
+@pytest.mark.parametrize("scope,start,end", [("before 2020",1950,2019),
+    ("up to 2020",1950,2020), ("after 2018",2019,2026), ("in 2019",2019,2019)])
+def test_filtered_win_total_bounds(source_index, scope, start, end):
+    engine = InputUnderstanding(source_index, RuleClassifier())
+    result = engine.understand(f"How many wins did Lewis Hamilton have at Silverstone {scope}?")
+    assert result.status == "ready"
+    if scope == "after 2018":
+        end = source_index.catalog.seasons[-1]
+    assert result.parameters == dict(driver_id=1, circuit_id=9, start_year=start, end_year=end)
+
+
+def test_embedding_win_count_rule_avoids_unrelated_similarity_result(source_index):
+    from f1_assistant.classification.embeddings import EmbeddingClassifier
+    classifier = EmbeddingClassifier(
+        encoder=None, prototypes=SimpleNamespace(version="fixture"), index=source_index,
+        thresholds=Thresholds(.7, .01))
+    # No encoder is available: an explicit wins question must take the rule path.
+    result = InputUnderstanding(source_index, classifier).understand(
+        "How many wins did Hamilton have at Silverstone before 2020?")
+    assert result.effective_intent == L.DRIVER_SEASON_SUMMARY
+    assert result.clarification.missing_fields == ("driver",)
+
+
+@pytest.mark.parametrize("question", [
+    "How many wins did Lewis Hamilton have at Silverstone before 2020?",
+    "How many races did Lewis Hamilton win at Silverstone before 2020?",
+    "What was Lewis Hamilton's victory total at Silverstone before 2020?",
+    "What was Lewis Hamilton\u2019s victory total at Silverstone before 2020?",
+])
+@pytest.mark.parametrize("classifier_kind", ["rules", "embeddings"])
+def test_win_count_paraphrases(source_index, question, classifier_kind):
+    from f1_assistant.classification.embeddings import EmbeddingClassifier
+    classifier = RuleClassifier() if classifier_kind == "rules" else EmbeddingClassifier(
+        encoder=None, prototypes=SimpleNamespace(version="fixture"), index=source_index,
+        thresholds=Thresholds(.7, .01))
+    result = InputUnderstanding(source_index, classifier).understand(question)
+    assert result.status == "ready"
+    assert result.effective_intent == L.DRIVER_SEASON_SUMMARY
+    assert result.parameters == dict(driver_id=1, circuit_id=9, start_year=1950, end_year=2019)
+    assert result.semantics.statistics == ("wins",)
+
+
+@pytest.mark.parametrize("period", ["between 2020-2022", "between 2020 and 2022",
+    "from 2020 to 2022", "2020-2022", "between 2020\u20132022", "2020\u20142022"])
+@pytest.mark.parametrize("classifier_kind", ["rules", "embeddings"])
+def test_win_total_year_ranges(source_index, period, classifier_kind):
+    from f1_assistant.classification.embeddings import EmbeddingClassifier
+    classifier = RuleClassifier() if classifier_kind == "rules" else EmbeddingClassifier(
+        encoder=None, prototypes=SimpleNamespace(version="fixture"), index=source_index,
+        thresholds=Thresholds(.7, .01))
+    result = InputUnderstanding(source_index, classifier).understand(
+        f"How many wins did Lewis Hamilton have {period}?")
+    assert result.status == "ready"
+    assert result.effective_intent == L.DRIVER_SEASON_SUMMARY
+    assert result.parameters == dict(driver_id=1, circuit_id=None, start_year=2020, end_year=2022)
+    assert result.semantics.statistics == ("wins",)
+
+
+@pytest.mark.parametrize("word", ["bet", "bets", "betting", "bettor", "bookmakers", "wager"])
+def test_betting_guard_still_rejects_betting(word):
+    from f1_assistant.classification.capabilities import capability_guard
+    result = capability_guard(f"{word} on {{driver}} wins between {{year}} and {{year}}")
+    assert result.status == "unsupported"
+    assert "betting" in result.categories
+
+
+def test_between_years_followup(source_index):
+    engine = InputUnderstanding(source_index, RuleClassifier())
+    first = engine.understand("How many wins did Lewis Hamilton have before 2020?")
+    result = engine.understand("Between 2020-2022", context=first.proposed_context)
+    assert result.status == "ready"
+    assert result.parameters == dict(driver_id=1, circuit_id=None, start_year=2020, end_year=2022)

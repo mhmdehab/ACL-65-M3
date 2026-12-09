@@ -42,6 +42,7 @@ class TemporalMention:
 
 def extract_temporal(message: str) -> TemporalMention:
     text = strip_accents(message).casefold()
+    text = text.replace("\u2013", "-").replace("\u2014", "-").replace("\u2212", "-")
     years = tuple(int(y) for y in _YEAR.findall(text))
     found = []
     consumed: list[tuple[int, int]] = []

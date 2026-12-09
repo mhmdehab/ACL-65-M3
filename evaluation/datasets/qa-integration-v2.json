@@ -1,0 +1,1201 @@
+{
+  "schema_version": 1,
+  "dataset_id": "qa-integration-v2",
+  "purpose": "Reserved QA evaluation: never use as classifier prototypes, development questions or prompt examples.",
+  "state_schema": "Canonical template parameters plus optional pending request; adapt to runtime session records in Stage 6.",
+  "cases": [
+    {
+      "case_id": "driver_season_summary-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Give the Grand Prix points and wins for Fernando Alonso in 2012.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 4,
+              "season": 2012
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "driver_season_summary-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Give the Grand Prix points and wins for Sebastian Vettel in 2013.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 20,
+              "season": 2013
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "driver_season_summary-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Give the Grand Prix points and wins for Kimi Räikkönen in 2007.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 8,
+              "season": 2007
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "driver_season_summary-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Give the Grand Prix points and wins for Jenson Button in 2009.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 18,
+              "season": 2009
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "driver_podiums-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many podium races did Daniel Ricciardo have across his recorded career?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_podiums",
+            "parameters": {
+              "driver_id": 817
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "driver_podiums-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many podium races did Valtteri Bottas have from 2017 through 2021?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_podiums",
+            "parameters": {
+              "driver_id": 822,
+              "start_year": 2017,
+              "end_year": 2021
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "driver_podiums-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many podium races did Sergio Pérez have from 2023 through 2023?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_podiums",
+            "parameters": {
+              "driver_id": 815,
+              "start_year": 2023,
+              "end_year": 2023
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "driver_podiums-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many podium races did Nico Rosberg have from 2014 through 2016?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_podiums",
+            "parameters": {
+              "driver_id": 3,
+              "start_year": 2014,
+              "end_year": 2016
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "constructor_performance-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Total the Grand Prix result points for Red Bull in 2010.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "constructor_performance",
+            "parameters": {
+              "constructor_id": 9,
+              "start_year": 2010,
+              "end_year": 2010,
+              "circuit_id": null
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "constructor_performance-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Count the Mercedes constructor race wins in 2019.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "constructor_performance",
+            "parameters": {
+              "constructor_id": 131,
+              "start_year": 2019,
+              "end_year": 2019,
+              "circuit_id": null
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "constructor_performance-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many driver podium finishes did constructor Renault record in 2006?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "constructor_performance",
+            "parameters": {
+              "constructor_id": 4,
+              "start_year": 2006,
+              "end_year": 2006,
+              "circuit_id": null
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "constructor_performance-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many podium races did the Williams constructor have in 1996?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "constructor_performance",
+            "parameters": {
+              "constructor_id": 3,
+              "start_year": 1996,
+              "end_year": 1996,
+              "circuit_id": null
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "teammate_head_to_head-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Compare Lewis Hamilton and Nico Rosberg on finishing ahead as Mercedes teammates in 2016, including ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "teammate_head_to_head",
+            "parameters": {
+              "driver_a_id": 1,
+              "driver_b_id": 3,
+              "constructor_id": 131,
+              "start_year": 2016,
+              "end_year": 2016
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "teammate_head_to_head-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Compare Sebastian Vettel and Mark Webber on finishing ahead as Red Bull teammates in 2012, including ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "teammate_head_to_head",
+            "parameters": {
+              "driver_a_id": 20,
+              "driver_b_id": 17,
+              "constructor_id": 9,
+              "start_year": 2012,
+              "end_year": 2012
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "teammate_head_to_head-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Compare Fernando Alonso and Felipe Massa on finishing ahead as Ferrari teammates in 2010, including ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "teammate_head_to_head",
+            "parameters": {
+              "driver_a_id": 4,
+              "driver_b_id": 13,
+              "constructor_id": 6,
+              "start_year": 2010,
+              "end_year": 2010
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "teammate_head_to_head-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Compare Carlos Sainz and Charles Leclerc on finishing ahead as Ferrari teammates in 2022, including ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "teammate_head_to_head",
+            "parameters": {
+              "driver_a_id": 832,
+              "driver_b_id": 844,
+              "constructor_id": 6,
+              "start_year": 2022,
+              "end_year": 2022
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "race_podium-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the podium drivers and constructors for the 2012 Brazilian Grand Prix.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "race_podium",
+            "parameters": {
+              "race_id": 879
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "race_podium-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the podium drivers and constructors for the 2011 Canadian Grand Prix.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "race_podium",
+            "parameters": {
+              "race_id": 847
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "race_podium-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the podium drivers and constructors for the 2023 Singapore Grand Prix.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "race_podium",
+            "parameters": {
+              "race_id": 1113
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "race_podium-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the podium drivers and constructors for the 2021 Hungarian Grand Prix.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "race_podium",
+            "parameters": {
+              "race_id": 1062
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "grid_finish_gains-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Who gained the most places from their recorded grid position at the 2017 Azerbaijan Grand Prix? Include ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "grid_finish_gains",
+            "parameters": {
+              "race_id": 976,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "grid_finish_gains-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Who gained the most places from their recorded grid position at the 2018 German Grand Prix? Include ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "grid_finish_gains",
+            "parameters": {
+              "race_id": 999,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "grid_finish_gains-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Who gained the most places from their recorded grid position at the 2020 Italian Grand Prix? Include ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "grid_finish_gains",
+            "parameters": {
+              "race_id": 1038,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "grid_finish_gains-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Who gained the most places from their recorded grid position at the 2022 Bahrain Grand Prix? Include ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "grid_finish_gains",
+            "parameters": {
+              "race_id": 1074,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "fastest_pit_stops-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Which stops have the shortest recorded duration at the 2016 British Grand Prix? Give milliseconds and retain ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "fastest_pit_stops",
+            "parameters": {
+              "race_id": 957,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "fastest_pit_stops-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Which stops have the shortest recorded duration at the 2018 Spanish Grand Prix? Give milliseconds and retain ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "fastest_pit_stops",
+            "parameters": {
+              "race_id": 993,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "fastest_pit_stops-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Which stops have the shortest recorded duration at the 2019 Monaco Grand Prix? Give milliseconds and retain ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "fastest_pit_stops",
+            "parameters": {
+              "race_id": 1015,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "fastest_pit_stops-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Which stops have the shortest recorded duration at the 2022 United States Grand Prix? Give milliseconds and retain ties.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "fastest_pit_stops",
+            "parameters": {
+              "race_id": 1093,
+              "extreme_only": true
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "season_drivers-01",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the drivers with Grand Prix result entries in 1967, with each entry count.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "season_drivers",
+            "parameters": {
+              "season": 1967
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "season_drivers-02",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the drivers with Grand Prix result entries in 1988, with each entry count.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "season_drivers",
+            "parameters": {
+              "season": 1988
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "season_drivers-03",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the drivers with Grand Prix result entries in 2005, with each entry count.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "season_drivers",
+            "parameters": {
+              "season": 2005
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "season_drivers-04",
+      "kind": "direct",
+      "tags": [],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the drivers with Grand Prix result entries in 2024, with each entry count.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "season_drivers",
+            "parameters": {
+              "season": 2024
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-schumacher",
+      "kind": "conversation",
+      "tags": [
+        "ambiguity",
+        "clarification_resume"
+      ],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many wins did Schumacher have in 2004?",
+          "expected": {
+            "action": "clarify",
+            "reason": "ambiguous_driver",
+            "resume_once": true,
+            "candidate_driver_ids": [
+              23,
+              30,
+              854
+            ]
+          }
+        },
+        {
+          "message": "Michael Schumacher.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 30,
+              "season": 2004
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-missing-driver",
+      "kind": "conversation",
+      "tags": [
+        "missing_entity"
+      ],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many Grand Prix points in 2015?",
+          "expected": {
+            "action": "clarify",
+            "reason": "missing_driver",
+            "resume_once": true
+          }
+        },
+        {
+          "message": "Sebastian Vettel.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 20,
+              "season": 2015
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-year-followup",
+      "kind": "conversation",
+      "tags": [
+        "followup",
+        "year"
+      ],
+      "starting_state": {
+        "intent": "driver_season_summary",
+        "parameters": {
+          "driver_id": 4,
+          "season": 2013
+        },
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "And in 2014?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 4,
+              "season": 2014
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-driver-followup",
+      "kind": "conversation",
+      "tags": [
+        "followup",
+        "driver"
+      ],
+      "starting_state": {
+        "intent": "driver_season_summary",
+        "parameters": {
+          "driver_id": 20,
+          "season": 2013
+        },
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "What about Mark Webber?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 17,
+              "season": 2013
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-pronoun",
+      "kind": "conversation",
+      "tags": [
+        "pronoun",
+        "intent_change"
+      ],
+      "starting_state": {
+        "intent": "driver_season_summary",
+        "parameters": {
+          "driver_id": 4,
+          "season": 2012
+        },
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many podiums did he have that year?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_podiums",
+            "parameters": {
+              "driver_id": 4,
+              "start_year": 2012,
+              "end_year": 2012
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-explicit-intent",
+      "kind": "conversation",
+      "tags": [
+        "intent_change"
+      ],
+      "starting_state": {
+        "intent": "constructor_performance",
+        "parameters": {
+          "constructor_id": 9,
+          "start_year": 2009,
+          "end_year": 2009,
+          "circuit_id": null
+        },
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Now list all drivers in 2010.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "season_drivers",
+            "parameters": {
+              "season": 2010
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-slot-ambiguity",
+      "kind": "conversation",
+      "tags": [
+        "ambiguity",
+        "followup"
+      ],
+      "starting_state": {
+        "intent": "teammate_head_to_head",
+        "parameters": {
+          "driver_a_id": 1,
+          "driver_b_id": 822,
+          "constructor_id": 131,
+          "start_year": 2020,
+          "end_year": 2020
+        },
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "What about George Russell?",
+          "expected": {
+            "action": "clarify",
+            "reason": "ambiguous_driver_slot",
+            "resume_once": true,
+            "candidate_slots": [
+              "driver_a",
+              "driver_b"
+            ]
+          }
+        },
+        {
+          "message": "Replace Lewis Hamilton.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "teammate_head_to_head",
+            "parameters": {
+              "driver_a_id": 847,
+              "driver_b_id": 822,
+              "constructor_id": 131,
+              "start_year": 2020,
+              "end_year": 2020
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-refusal-cache",
+      "kind": "conversation",
+      "tags": [
+        "refusal",
+        "pending_preservation"
+      ],
+      "starting_state": {
+        "intent": "season_drivers",
+        "parameters": {
+          "season": 2014
+        },
+        "pending": {
+          "intent": "driver_season_summary",
+          "parameters": {
+            "season": 2015
+          },
+          "missing": [
+            "driver_id"
+          ]
+        }
+      },
+      "turns": [
+        {
+          "message": "Write a recipe for chocolate cake.",
+          "expected": {
+            "action": "refuse",
+            "label": "out_of_scope",
+            "preserve_state": true,
+            "graph_trace": false,
+            "live_generation": false
+          }
+        },
+        {
+          "message": "Sebastian Vettel.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_season_summary",
+            "parameters": {
+              "driver_id": 20,
+              "season": 2015
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-empty-pits",
+      "kind": "direct",
+      "tags": [
+        "empty_data",
+        "skip_generation"
+      ],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "List the recorded pit stops at the 2008 Japanese Grand Prix.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "fastest_pit_stops",
+            "parameters": {
+              "race_id": 33
+            },
+            "retrieval_status": "no_data"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-zero-points",
+      "kind": "direct",
+      "tags": [
+        "valid_zero"
+      ],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many Grand Prix points did Haas F1 Team record in 2021?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "constructor_performance",
+            "parameters": {
+              "constructor_id": 210,
+              "start_year": 2021,
+              "end_year": 2021,
+              "circuit_id": null
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-career-reset",
+      "kind": "conversation",
+      "tags": [
+        "career_clears_scope"
+      ],
+      "starting_state": {
+        "intent": "driver_podiums",
+        "parameters": {
+          "driver_id": 3,
+          "start_year": 2016,
+          "end_year": 2016
+        },
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "How many podiums across his entire recorded career?",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "driver_podiums",
+            "parameters": {
+              "driver_id": 3
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "edge-race-ambiguity",
+      "kind": "conversation",
+      "tags": [
+        "ambiguity",
+        "race"
+      ],
+      "starting_state": {
+        "intent": null,
+        "parameters": {},
+        "pending": null
+      },
+      "turns": [
+        {
+          "message": "Who was on the podium at Bahrain International Circuit in 2020?",
+          "expected": {
+            "action": "clarify",
+            "reason": "ambiguous_race",
+            "resume_once": true,
+            "candidate_race_ids": [
+              1045,
+              1046
+            ]
+          }
+        },
+        {
+          "message": "The Sakhir Grand Prix.",
+          "expected": {
+            "action": "retrieve",
+            "template_id": "race_podium",
+            "parameters": {
+              "race_id": 1046
+            },
+            "retrieval_status": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,8 @@ from .temporal import TemporalMention, extract_temporal
 _DRIVER_PRONOUNS = frozenset({"he", "him", "his", "she", "her", "hers", "himself", "herself"})
 _DRIVER_PRONOUN_PHRASES = (("that", "driver"), ("this", "driver"), ("same", "driver"))
 _TEAM_PRONOUN_PHRASES = (("that", "team"), ("this", "team"), ("same", "team"),
-                         ("that", "constructor"), ("same", "constructor"))
+                         ("that", "constructor"), ("same", "constructor"),
+                         ("they",), ("them",), ("their",))
 _RACE_PRONOUN_PHRASES = (("that", "race"), ("this", "race"), ("same", "race"),
                          ("that", "grand", "prix"), ("same", "grand", "prix"))
 _REPLACE_CUES = (("instead", "of"), ("replace",), ("replacing",), ("swap",), ("in", "place", "of"),
@@ -23,7 +24,9 @@ _FILLER = frozenset("""
 and what about how in for the of then instead replace replacing swap with at ok okay please
 he him his she her hers they them their that this same year season race grand prix one a an
 is it was too also or whats hows by to i mean meant sorry yes no try do same instead rather than
+before after since until up through from between during career ever lifetime all time
 place out driver team constructor circuit first second third 1st 2nd 3rd 1 2 3 one
+actually constructor manufacturer outfit squad
 """.split())
 
 
@@ -83,6 +86,7 @@ class MessageAnalysis:
     unknown_names: tuple[str, ...]
     is_fragment: bool
     features: tuple[FeatureMention, ...]
+    subject_kind: str | None = None
 
 
 def _has_phrase(tokens, phrase) -> int | None:
@@ -93,7 +97,7 @@ def _has_phrase(tokens, phrase) -> int | None:
     return None
 
 
-_CAPITALIZED = re.compile(r"\b([A-Z][a-zà-ÿ]{2,}(?:\s+[A-Z][a-zà-ÿ]{2,})*)")
+_CAPITALIZED = re.compile(r"\b([A-Z][A-Za-z\u00c0-\u00ff]{2,}(?:\s+[A-Z][A-Za-z\u00c0-\u00ff]{2,})*)\b")
 _NOT_NAMES = frozenset(normalize_text(w) for w in """
 What Who Which How When Where Why Did Does Do Was Were Is Are Can Could Would Will Should Give List Show Tell Compare
 Total Count Find Name Predict And The In At For Of On Please Now Then Also Grand Prix GP Formula One F1 Lap Pit Stop
@@ -132,6 +136,12 @@ def analyze(index: CatalogIndex, message: str) -> MessageAnalysis:
                 break
 
     covered = {i for m in mentions for i in range(m.start, m.end)}
+    # Entity words inside a matched name (e.g. Team Lotus) are not qualifiers.
+    qualifiers = {t for i, t in enumerate(tokens) if i not in covered}
+    team_hint = bool(qualifiers & {"team", "constructor", "manufacturer", "outfit", "squad"})
+    driver_hint = bool(qualifiers & {"driver"}) or driver_pronoun
+    subject_kind = "constructor" if team_hint and not driver_hint else (
+        "driver" if driver_hint and not team_hint else None)
     unknown = []
     for match in _CAPITALIZED.finditer(message):
         if match.start() == 0:
@@ -144,6 +154,25 @@ def analyze(index: CatalogIndex, message: str) -> MessageAnalysis:
             continue
         unknown.append(match.group(1))
 
+    # Lowercase unknown subjects must behave like capitalized unknown subjects.
+    normalized = " ".join(tokens)
+    for pattern in (r"\b(?:did|does|has)\s+(.+?)\s+(?:score|earn|collect|have|win|won|get)\b",
+                    r"\b(?:points|wins|podiums)\s+(?:for|of|by)\s+(.+?)(?=\s+(?:in|at|before|after|from|between|since)\b|$)",
+                    r"^(.+?)\s+(?:points|wins|podiums)\b",
+                    r"\b(?:what about|instead|use)\s+(.+?)(?=\s+(?:in|at|before|after|from|between|since)\b|$)"):
+        match = re.search(pattern, normalized)
+        if match:
+            words = match.group(1).split()
+            ignored = _FILLER | _NOT_NAMES | _DRIVER_PRONOUNS | {"they", "them", "their", "many", "much", "total", "did",
+                "last", "next", "previous", "current", "recorded", "whole", "entire", "history", "data", "overall", "f1",
+                "winning", "constructor", "manufacturer", "outfit", "squad", "result", "results"}
+            unknown_words = [w for w in words if w not in ignored and not is_year_token(w)
+                             and not any(w in m.text.split() for m in mentions)]
+            if unknown_words:
+                name = " ".join(unknown_words)
+                if not any(normalize_text(existing) == name for existing in unknown):
+                    unknown.append(name)
+
     remaining = [t for i, t in enumerate(tokens)
                  if i not in covered and not is_year_token(t) and t not in _FILLER]
     return MessageAnalysis(
@@ -151,4 +180,4 @@ def analyze(index: CatalogIndex, message: str) -> MessageAnalysis:
         driver_pronoun=driver_pronoun, team_pronoun=team_pronoun, race_pronoun=race_pronoun,
         replaced_mention_starts=frozenset(replaced), ordinal=ordinal,
         unknown_names=tuple(unknown), is_fragment=not remaining,
-        features=extract_feature_mentions(message))
+        features=extract_feature_mentions(message), subject_kind=subject_kind)
