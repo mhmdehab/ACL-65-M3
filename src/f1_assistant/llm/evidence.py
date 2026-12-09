@@ -66,8 +66,8 @@ def freeze(context, trace, *, retrieval_id=None, prediction_request_id=None):
 
 def qa_snapshot(question: str, entities: ResolvedEntities, semantics: RequestedSemantics,
                 result: RetrievalResult) -> Snapshot:
-    _, expected = bound_parameters(result.template_id, entities, semantics)
-    if expected != result.parameters:
+    expected_template, expected = bound_parameters(result.template_id, entities, semantics)
+    if expected_template != result.template_id or expected != result.parameters:
         raise ValueError("Resolved request and retrieval parameters differ")
     context = dict(task="qa", question=question, intent=result.template_id, entities=entities,
                    requested=semantics, parameters=result.parameters, status=result.status,

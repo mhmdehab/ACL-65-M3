@@ -101,7 +101,7 @@ def main():
         parser.error("Use a new output path; verification evidence is immutable")
     root = Path(__file__).resolve().parents[1]
     dataset = json.loads((root / "evaluation/datasets/qa-integration-v2.json").read_text(encoding="utf-8"))
-    capture = json.loads((root / "evaluation/results/qa-gold-v3.json").read_text(encoding="utf-8"))
+    capture = json.loads((root / "evaluation/results/qa-gold-v4.json").read_text(encoding="utf-8"))
     validate_capture(dataset, capture)
     validate_sources(root, capture)
     runtime = load_runtime(root)

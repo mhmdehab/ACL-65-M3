@@ -149,7 +149,7 @@ def _race_name_from_ref(index: CatalogIndex, ref: RaceRef) -> str:
 def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
             base: ResolvedEntities | None = None, base_intent: L | None = None,
             reuse: Literal["followup", "new_intent", "none"] = "none",
-            forced: dict | None = None) -> Resolution:
+            forced: dict | None = None, operation_id: str | None = None) -> Resolution:
     """Resolve slots for ``intent`` from the message and (optionally) cached context.
 
     ``reuse='followup'`` keeps every cached slot of the same intent and changes
@@ -158,9 +158,13 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
     slot assignments already chosen from a pending clarification's candidates.
     """
     intent = L(intent)
+    from .operation_profiles import PROFILES
+    profile = PROFILES.get(operation_id)
     s = _State()
     base = base or ResolvedEntities()
-    accepts = ACCEPTS[intent]
+    accepts = profile[1] if profile else ACCEPTS[intent]
+    required = profile[0] if profile else REQUIRED[intent]
+    scope_mode = profile[2] if profile else None
     forced = dict(forced or {})
 
     # 1. Seed from cache.
@@ -206,6 +210,8 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
     wants_team = "constructor" in accepts
     for m in cross:
         hint = analysis.subject_kind
+        if not hint and operation_id in ('constructor_reliability', 'constructor_average_finish'):
+            hint = 'constructor'
         if not hint and reuse != "none":
             if base.constructor is not None and intent == L.CONSTRUCTOR_PERFORMANCE:
                 hint = "constructor"
@@ -238,14 +244,14 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
                 + tuple(constructor_ref(index, i) for i in m.ids("constructor"))))
             s.issue("ambiguous_identity", "driver", f"'{m.text}' is a driver and a constructor")
 
-    _assign_drivers(index, intent, analysis, driver_mentions, s, base, reuse, forced)
+    _assign_drivers(index, intent, analysis, driver_mentions, s, base, reuse, forced, accepts=accepts)
     if "constructor" not in forced:
-        _assign_constructor(index, intent, team_mentions, s, analysis, base)
-    _assign_scope(index, intent, analysis, s, base, base_season, reuse)
-    _assign_race(index, intent, analysis, loc_mentions, race_mentions, s, base, base_season, forced)
+        _assign_constructor(index, intent, team_mentions, s, analysis, base, accepts=accepts)
+    _assign_scope(index, intent, analysis, s, base, base_season, reuse, scope_mode=scope_mode)
+    _assign_race(index, intent, analysis, loc_mentions, race_mentions, s, base, base_season, forced,
+                 accepts=accepts, circuit_only=bool(profile and 'circuit' in accepts and 'race' not in accepts))
 
     # 4. Unknown explicit names when a required person/team slot is still empty.
-    required = REQUIRED[intent]
     for name in analysis.unknown_names:
         if any(slot in ("driver", "driver_a", "driver_b", "constructor") for slot in required):
             for slot in required:
@@ -256,6 +262,10 @@ def resolve(index: CatalogIndex, intent: L, analysis: MessageAnalysis, *,
 
     # 5. Required-slot check.
     for slot in required:
+        if slot == 'two_seasons':
+            if (s.scope is None or s.scope.kind != 'year_range') and not any(i.field == 'scope' for i in s.issues):
+                s.issue('missing_scope', 'scope', 'Specify two distinct seasons to compare')
+            continue
         if slot == "race" and s.race_awaiting_year:
             continue
         if slot == "season":
@@ -282,8 +292,8 @@ def _ambiguous_driver(index, m: Mention, slots, s: _State):
     s.issue("ambiguous_identity", slots[0], f"'{m.text}' matches several drivers")
 
 
-def _assign_drivers(index, intent, analysis, mentions, s: _State, base, reuse, forced):
-    accepts = ACCEPTS[intent]
+def _assign_drivers(index, intent, analysis, mentions, s: _State, base, reuse, forced, *, accepts=None):
+    accepts = ACCEPTS[intent] if accepts is None else accepts
     if not ({"driver", "driver_a"} & accepts):
         if mentions:
             s.issue("unsupported_filter", "driver", "this question type does not filter by driver")
@@ -327,6 +337,19 @@ def _assign_pair(index, analysis, mentions, s: _State, base, forced):
     if len(new) > 2:
         s.issue("too_many_entities", "driver_a", "a head-to-head compares exactly two drivers")
         return
+    if len(new) == 2:
+        # Keep the other named teammate while clarifying an ambiguous surname.
+        # The two mention positions identify the two slots unambiguously.
+        for slot, mention in zip(('driver_a', 'driver_b'), new):
+            ids = mention.ids('driver')
+            if len(ids) == 1:
+                s.slots[slot] = driver_ref(index, ids[0])
+                s.provenance[slot] = 'message'
+            else:
+                s.slots.pop(slot, None)
+                s.provenance.pop(slot, None)
+                _ambiguous_driver(index, mention, (slot,), s)
+        return
     resolved_new = []
     for m in new:
         ids = m.ids("driver")
@@ -364,8 +387,8 @@ def _assign_pair(index, analysis, mentions, s: _State, base, forced):
         s.provenance[slot] = "message"
 
 
-def _assign_constructor(index, intent, mentions, s: _State, analysis, base):
-    accepts = ACCEPTS[intent]
+def _assign_constructor(index, intent, mentions, s: _State, analysis, base, *, accepts=None):
+    accepts = ACCEPTS[intent] if accepts is None else accepts
     if not mentions:
         if analysis.team_pronoun and "constructor" in accepts and "constructor" not in s.slots \
                 and base.constructor is not None:
@@ -391,11 +414,32 @@ def _assign_constructor(index, intent, mentions, s: _State, analysis, base):
         s.issue("ambiguous_identity", "constructor", f"'{m.text}' matches several constructors")
 
 
-def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
+def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse, *, scope_mode=None):
     t = analysis.temporal
+    if scope_mode == 'none':
+        return
+    if scope_mode == 'two_seasons':
+        years = tuple(dict.fromkeys(t.years))
+        if len(years) == 1 and base.scope is not None and base.scope.kind == 'season':
+            years = tuple(dict.fromkeys((base.scope.season,) + years))
+        if len(years) == 2:
+            s.scope = TimeScope(kind='year_range', source='message', start_year=min(years), end_year=max(years))
+            s.provenance['scope'] = 'message'
+        elif not years and base.scope is not None and base.scope.kind == 'year_range' and reuse != 'none':
+            s.scope = replace(base.scope, source='cache')
+            s.provenance['scope'] = 'cache'
+        elif len(years) == 1:
+            s.scope = TimeScope(kind='season', source='message', season=years[0])
+            s.issue('missing_scope', 'scope', 'Specify two distinct seasons to compare')
+        else:
+            s.issue('conflicting_scope' if len(years)>2 else 'missing_scope', 'scope', 'Specify exactly two distinct seasons to compare')
+        return
+    season_intent = scope_mode == 'season' if scope_mode else intent in SEASON_INTENTS
+    range_intent = scope_mode == 'range' if scope_mode else intent in RANGE_INTENTS
+    race_intent = scope_mode == 'race' if scope_mode else intent in RACE_INTENTS or intent == L.PODIUM_PREDICTION
     seasons = index.catalog.seasons
     first, last = seasons[0], seasons[-1]
-    if intent in RACE_INTENTS or intent == L.PODIUM_PREDICTION:
+    if race_intent:
         # Race year handled in _assign_race; validate only the scope form here.
         if t.kind in ("range", "open_range", "career") and not (t.kind == "range" and t.start_year == t.end_year):
             s.issue("unsupported_scope", "season", "a race question needs one specific year")
@@ -411,10 +455,10 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
         return TimeScope(kind="season", source=source, season=year)
 
     if t.kind == "conflict":
-        s.issue("conflicting_scope", "season" if intent in SEASON_INTENTS else "scope", t.detail)
+        s.issue("conflicting_scope", "season" if season_intent else "scope", t.detail)
         return
     if t.kind == "relative":
-        s.issue("missing_scope", "season" if intent in SEASON_INTENTS else "scope", t.detail)
+        s.issue("missing_scope", "season" if season_intent else "scope", t.detail)
         return
     if t.kind == "season":
         s.scope = season_scope(t.season)
@@ -427,7 +471,7 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
             if start > end:
                 s.issue("conflicting_scope", "scope", "open range outside recorded coverage")
                 return
-        if intent in SEASON_INTENTS:
+        if season_intent:
             if start == end:
                 s.scope = season_scope(start)
                 s.provenance["scope"] = "message"
@@ -439,36 +483,36 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
         s.provenance["scope"] = "message"
         return
     if t.kind == "career":
-        if intent in SEASON_INTENTS:
+        if season_intent:
             s.issue("unsupported_scope", "season", "career totals are not available for this question type")
             return
         s.scope = TimeScope(kind="career", source="message")
         s.provenance["scope"] = "message"
         return
     if t.kind == "cached":
-        if base.scope is not None and (intent in RANGE_INTENTS or _scope_season(base.scope) is not None):
+        if base.scope is not None and (range_intent or _scope_season(base.scope) is not None):
             s.scope = replace(base.scope, source="cache")
             s.provenance["scope"] = "cache_reference"
         elif base_season is not None:
             s.scope = season_scope(base_season, "cache")
             s.provenance["scope"] = "cache_reference"
         else:
-            s.issue("missing_scope", "season" if intent in SEASON_INTENTS else "scope",
+            s.issue("missing_scope", "season" if season_intent else "scope",
                     "'that year' has no cached year")
         return
     # No explicit time in this message.
-    inherit = reuse == "followup" or (reuse == "new_intent" and intent in SEASON_INTENTS | {L.CONSTRUCTOR_PERFORMANCE})
+    inherit = reuse == "followup" or (reuse == "new_intent" and (season_intent or intent == L.CONSTRUCTOR_PERFORMANCE))
     if inherit and base.scope is not None:
-        if intent in SEASON_INTENTS and _scope_season(base.scope) is None:
+        if season_intent and _scope_season(base.scope) is None:
             return  # incompatible cached range/career; required-slot check asks
         s.scope = replace(base.scope, source="cache")
         s.provenance["scope"] = "cache"
         return
-    if inherit and intent in SEASON_INTENTS and base_season is not None:
+    if inherit and season_intent and base_season is not None:
         s.scope = season_scope(base_season, "cache")
         s.provenance["scope"] = "cache"
         return
-    if intent in RANGE_INTENTS:
+    if range_intent:
         s.scope = TimeScope(kind="career", source="message")
         s.scope_defaulted = True
         s.scope_note = "No time restriction requested; using all recorded dataset coverage."
@@ -476,9 +520,9 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
 
 
 def _assign_race(index, intent, analysis, loc_mentions, race_mentions, s: _State, base,
-                 base_season, forced):
-    accepts = ACCEPTS[intent]
-    if intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.CONSTRUCTOR_PERFORMANCE):
+                 base_season, forced, *, accepts=None, circuit_only=False):
+    accepts = ACCEPTS[intent] if accepts is None else accepts
+    if circuit_only or intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.CONSTRUCTOR_PERFORMANCE):
         if race_mentions:
             s.issue("unsupported_filter", "race", "use a circuit name for performance totals")
         if loc_mentions:

@@ -87,10 +87,16 @@ def validate():
             score = len(sa & sb) / len(sa | sb)
             if score >= .6:
                 near.append(dict(training=a, test=b, jaccard=round(score, 3)))
-    missing = {k: {sub: op["template_id"] for sub, op in v["subquestions"].items() if op["status"] == "missing"}
+    from f1_assistant.retrieval.templates import TEMPLATES
+    from f1_assistant.retrieval.extended_templates import COLUMNS
+    from f1_assistant.entities.operation_profiles import PROFILES
+    missing = {k: {sub: op["template_id"] for sub, op in v["subquestions"].items()
+                   if op['template_id'] is not None and op['template_id'] not in TEMPLATES}
                for k, v in catalog.items()}
     missing = {k:v for k,v in missing.items() if v}
     check("all_required_retrieval_operations_implemented", not missing, missing)
+    check('all_extended_templates_have_resolution_and_output_contracts', set(COLUMNS) == set(PROFILES)
+          and set(COLUMNS) <= set(TEMPLATES), sorted(COLUMNS))
     # Directly check runtime refusal evidence and embedding threshold behavior.
     from f1_assistant.classification.capabilities import capability_guard
     from f1_assistant.classification.embeddings import decide, Thresholds

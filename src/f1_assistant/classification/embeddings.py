@@ -239,9 +239,11 @@ class EmbeddingClassifier:
         # Explicit statistics preserve their subject type. Both classifiers use
         # the same patterns; ambiguous driver/team identities are resolved later.
         from .rules import RuleClassifier
+        from .operations_v3 import template_operation
         rule = RuleClassifier().classify(masked_text)
-        if (verdict.status == "pass" and rule.label in
-                (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.CONSTRUCTOR_PERFORMANCE, L.SEASON_DRIVERS)):
+        if (verdict.status == "pass" and rule.status == "decided" and (rule.label in
+                (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.CONSTRUCTOR_PERFORMANCE, L.SEASON_DRIVERS)
+                or template_operation(masked_text) is not None)):
             return IntentDecision(status="decided", label=rule.label,
                                   classifier_id=self.classifier_id, classifier_version=self.version,
                                   reason=f"explicit_intent:{rule.label}:operation_rule")

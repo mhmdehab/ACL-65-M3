@@ -31,15 +31,17 @@ def main():
     frozen["threshold_provenance"] = "Inherited v1 development thresholds 0.70/0.01. No v3 heldout calibration or model selection."
     names = list(frozen["artifact_sha256"]) + ["config/intent-examples-v3.json", "config/intent-catalog-v3.json",
         "src/f1_assistant/classification/scope_policy_v3.py", "src/f1_assistant/classification/operations_v3.py",
-        "src/f1_assistant/classification/prompt_v3.py"]
+        "src/f1_assistant/classification/prompt_v3.py",
+        "src/f1_assistant/retrieval/extended_templates.py", "src/f1_assistant/entities/operation_profiles.py",
+        "src/f1_assistant/llm/extended_fallbacks.py", "src/f1_assistant/llm/evidence.py"]
     frozen["artifact_sha256"] = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in names}
     index = CatalogIndex(load_catalog_from_source_csv(ROOT/"Milestone 1/data"), load_alias_config(ROOT/"config/entity-aliases.json"))
     frozen["index_identity"] = index.identity
     config["frozen_sha256"] = hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()
     config["deployment"].update(decided_by="retain existing embeddings deployment before measuring frozen v3 test set",
-        note="Embeddings retains its existing subject-aware statistical rule overrides. Pure cosine experiments are reported separately.")
-    config["runtime_patch"] = dict(id="intent-v3", description="Widened families, balanced prototypes, specific operations and explicit missing-template clarification.",
-        limitations="Teammate template backlog and strict six-new-family conflict remain; see docs/intent-v3-report.md.")
+        note="Embedding similarity retains statistical rules and explicit implemented-operation routing. Pure cosine experiments are reported separately.")
+    config["runtime_patch"] = dict(id="intent-v3-templates", description="All 17 previously missing templates implemented with operation-specific entity resolution and grounded answers.",
+        limitations="Strict six-new-family conflict remains; official standings and unrecorded qualifying/pit data remain unavailable.")
     path.write_text(json.dumps(config, indent=2)+"\n", encoding="utf-8")
     print("Activated v3; embeddings and thresholds retained without test-set selection")
 

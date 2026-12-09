@@ -28,10 +28,20 @@ class RequestedSemantics:
     extreme_only: bool | None = None           # gains / pit stops
     extremum: str | None = None                # "maximum" | "minimum" | None (list)
     finish_positions: tuple[int, ...] = ()     # race_podium subset (e.g. winner)
+    operation: str | None = None             # explicit internal template operation
 
 
-def requested_semantics(intent: L, message: str) -> RequestedSemantics:
+def requested_semantics(intent: L, message: str, *, operation_id: str | None = None) -> RequestedSemantics:
     text = normalize_text(message)
+    if operation_id:
+        positions = ()
+        if operation_id == 'race_finisher':
+            match = re.search(r"\b(?:p|position\s+)(\d+)\b|\b(\d+)(?:st|nd|rd|th)\b", text)
+            ordinals = {'first':1, 'second':2, 'third':3, 'fourth':4, 'fifth':5, 'sixth':6,
+                        'seventh':7, 'eighth':8, 'ninth':9, 'tenth':10}
+            positions = (int(match[1] or match[2]),) if match else tuple(v for k,v in ordinals.items() if re.search(r'\b'+k+r'\b', text))
+        return RequestedSemantics(operation=operation_id, finish_positions=positions,
+            extreme_only=bool(_MAX.search(text)) if operation_id == 'qualifying_pole_totals' else None)
     if intent == L.DRIVER_PODIUMS and _WINS.search(text) and not re.search(r"\bpodiums?\b", text):
         return RequestedSemantics(statistics=("wins",))
     if intent in (L.DRIVER_SEASON_SUMMARY, L.CONSTRUCTOR_PERFORMANCE):
@@ -116,6 +126,28 @@ def template_parameters(intent: L, entities: ResolvedEntities,
 
 def bound_parameters(intent: L, entities: ResolvedEntities, semantics: RequestedSemantics):
     """Return (template_id, bound parameters) validated by ``bind_template``."""
+    from f1_assistant.entities.operation_profiles import PROFILES
+    if getattr(semantics, 'operation', None) or str(intent) in PROFILES:
+        template_id = getattr(semantics, 'operation', None) or str(intent)
+        e = entities
+        params = {slot+'_id':getattr(e, slot).canonical_id for slot in ('driver', 'driver_a', 'driver_b', 'constructor', 'circuit', 'race') if getattr(e, slot) is not None}
+        from f1_assistant.retrieval.templates import TEMPLATES
+        spec = TEMPLATES[template_id]
+        params = {k:v for k,v in params.items() if k in spec.required + spec.optional}
+        if 'start_year' in spec.optional:
+            params['start_year'], params['end_year'] = _bounds(e.scope)
+        if 'season' in spec.required:
+            params['season'] = e.scope.season
+        if template_id == 'season_team_changes':
+            params.update(season_a=e.scope.start_year, season_b=e.scope.end_year)
+        if template_id == 'race_finisher':
+            if len(semantics.finish_positions) != 1:
+                raise ValueError('Specify one finish position')
+            params['finish_position'] = semantics.finish_positions[0]
+        if 'extreme_only' in spec.optional:
+            params['extreme_only'] = bool(semantics.extreme_only)
+        _, bound = bind_template(template_id, **params)
+        return template_id, bound
     if intent == L.DRIVER_SEASON_SUMMARY and "podiums" in semantics.statistics:
         # Existing range-capable podium template already answers season totals.
         params = template_parameters(L.DRIVER_PODIUMS, entities, semantics)

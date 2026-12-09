@@ -88,6 +88,8 @@ def main():
         "Use new output filenames: authoring, audit and evaluation tools create files exclusively. Do not rerun authoring to overwrite the frozen set. Validation's exit 1 is intentional until the handoff and novelty conflict are resolved. The exact pre-change uncommitted runtime/config snapshot remains locally under ignored `.cache/intent-v3-before`; its hashes and outputs are preserved in the before-classifiers report. Historical published v1 numbers are not substituted for measurements of the actual pre-task v2 working tree.", "",
         "[Final machine comparison](../evaluation/results/intent-v3-release-classifiers.json) · [Before comparison](../evaluation/results/intent-v3-before-classifiers.json) · [First v3 comparison](../evaluation/results/intent-v3-after-classifiers.json) · [Validation](../evaluation/results/intent-v3-validation-complete.json) · [Live smoke](../evaluation/results/intent-v3-live-smoke.json) · [Template contracts](intent-v3-template-handoff.md) · [Frozen hashes](../evaluation/datasets/intent-v3-freeze.json)", "",
         "Changes are grouped by the six requested steps on Milestone3. A separate prerequisite commit preserves the relevant pre-existing uncommitted constructor revision that v3 depends on; unrelated user edits remain unstaged. No remote push or schema mutation was performed.", "" ]
+    if (ROOT/'docs/template-completion.md').exists():
+        lines[2:2] = ['Historical first-phase report. All missing templates described here have since been implemented and verified; see [the current template-completion report](template-completion.md).', '']
     (ROOT/"docs/intent-v3-report.md").write_text("\n".join(lines), encoding="utf-8")
     print("Rendered docs/intent-v3-report.md")
 

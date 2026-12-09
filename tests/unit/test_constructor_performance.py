@@ -152,11 +152,15 @@ def test_entry_lists_keep_their_intent(engine):
 @pytest.mark.parametrize("question", ["What was Ferrari average finish in 2021?",
     "How reliable was Mercedes in 2021?", "How many pole positions did Mercedes have?",
     "What engine did McLaren use in 2021?"])
-def test_unsupported_constructor_operations_do_not_return_other_statistics(engine, question):
+def test_constructor_operations_use_their_own_templates(engine, question):
     first = engine.understand("Ferrari points in 2021")
     result = engine.understand(question, context=first.proposed_context)
-    assert result.status == ("refused" if "engine" in question else "clarification")
-    assert result.parameters is None
+    assert result.status == ("refused" if "engine" in question else "ready")
+    if 'engine' in question:
+        assert result.parameters is None
+    else:
+        expected = 'constructor_average_finish' if 'average' in question else ('constructor_reliability' if 'reliable' in question else 'qualifying_pole_totals')
+        assert result.template_id == expected
     assert first.proposed_context.entities.constructor.canonical_id == 6
 
 

@@ -165,7 +165,8 @@ def analyze(index: CatalogIndex, message: str) -> MessageAnalysis:
             words = match.group(1).split()
             ignored = _FILLER | _NOT_NAMES | _DRIVER_PRONOUNS | {"they", "them", "their", "many", "much", "total", "did",
                 "last", "next", "previous", "current", "recorded", "whole", "entire", "history", "data", "overall", "f1",
-                "winning", "constructor", "manufacturer", "outfit", "squad", "result", "results"}
+                "winning", "constructor", "manufacturer", "outfit", "squad", "result", "results",
+                "teammate", "teammates", "mate", "mates", "shared", "comparison", "races", "race"}
             unknown_words = [w for w in words if w not in ignored and not is_year_token(w)
                              and not any(w in m.text.split() for m in mentions)]
             if unknown_words:

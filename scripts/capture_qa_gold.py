@@ -35,6 +35,7 @@ def main():
     if s is None:
         raise SystemExit('Neo4j is not configured')
     files = ['src/f1_assistant/retrieval/templates.py','src/f1_assistant/retrieval/adapter.py',
+             'src/f1_assistant/retrieval/extended_templates.py',
              'src/f1_assistant/contracts.py','src/f1_assistant/serialization.py',
              'src/f1_assistant/evaluation/qa_gold.py', 'scripts/capture_qa_gold.py']
     files += [f'Milestone 1/data/{name}.csv' for name in ('drivers','constructors','races','results','pit_stops','circuits','status')]

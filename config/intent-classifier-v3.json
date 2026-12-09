@@ -31,43 +31,47 @@
       "scripts/stage4.py": "29a0d4e0c1f75afb947a7779033f98592bfd2a126d5e73d1bdf59d869f09fb9f",
       "src/f1_assistant/classification/capabilities.py": "20f99f6e417b100d9902c58a9546f38184b4d6cf878772a6d4a80a4dbaaff547",
       "src/f1_assistant/classification/deployment.py": "ca548d9b13bc3c9e26e70dd0a23b8165b2c4c4516534c1169b0ea0223d060172",
-      "src/f1_assistant/classification/embeddings.py": "1cd56e092fc779776b4d68a26e048c390bdb69bd6c416de50d037ad64911740d",
+      "src/f1_assistant/classification/embeddings.py": "57ceca989b7a125d7a505fbf8b2d9b8ff3fa3cc24bcdd6eb507d39715e210863",
       "src/f1_assistant/classification/rules.py": "912c9edae58430aa8ffa01089f2cb48aaa276d4ef4f0218c54a4f4bb1286f58a",
-      "src/f1_assistant/classification/understanding.py": "096f8da719bdb4832cf49e0987390b7297b4e0b6261e5e99ab64de5e991c02e8",
+      "src/f1_assistant/classification/understanding.py": "b1663a64702ae0cd49faaf37cfc001f4b09be2a93c0feb4f027f575ed94e1e90",
       "src/f1_assistant/contracts.py": "2ff1c782961a4e50f34bd17af9efd91a600c25c316bdbc6ab631986a007ec254",
-      "src/f1_assistant/entities/analysis.py": "c10d42cad52da9916e8864c65dccb84727f258de37a95cfeea94b3518fc3a976",
+      "src/f1_assistant/entities/analysis.py": "a3e80c9606251a9f2ad331ebee31629a870c5058767437f192c639f65b7e2d81",
       "src/f1_assistant/entities/catalog.py": "8b0e8d2fdf67557852de96e940adaae0783458fd3c7c8db1ea960d9767497998",
       "src/f1_assistant/entities/index.py": "a1ecac35e7d95acf33db2ad2fed4b194b70ea27ad4b3952e461cf9530e14b604",
       "src/f1_assistant/entities/normalization.py": "e6c3088d3c7eddd65cb0b74fd727d3d70d6f546753b5ab2f590b0c8a579454ee",
-      "src/f1_assistant/entities/parameters.py": "bf9ee49e8bbbd6e24ce9225242917016a7508ca56866c2303d824b8878955e8a",
-      "src/f1_assistant/entities/resolver.py": "39f4f04d75c656bf20db8ddee6e2357b9b8b6bef95235b9f15a8d216054bd6b2",
+      "src/f1_assistant/entities/parameters.py": "c66a14d9e7a0f9852436fc1bf94d71c8147aebd1ecd35a97c014eef8a4c42acc",
+      "src/f1_assistant/entities/resolver.py": "141e9dab60804e6f139148ddf16ed4a7c0fd653725a02dd9126573fcd0dc31b9",
       "src/f1_assistant/entities/temporal.py": "6cb9d3e9264f2492311cd6c88a90c7b7beff05e84022409ba2b5e369e5cfe0d9",
       "src/f1_assistant/evaluation/entity_suite.py": "d634fa1d4d6a2c774267f2ef3aab03e03f076ab208efe3a9f2c261efa9f39772",
       "src/f1_assistant/evaluation/intent.py": "60a5c45b16978c3f32732ba49afb1a21552df67efa3fd9e0dd6e726b9c783d9c",
       "src/f1_assistant/evaluation/qa_gold.py": "2bf5057da1240ea31aca3b71d9b852cafb4f64ab0d26d8e3829f45866a2fde54",
-      "src/f1_assistant/llm/fallbacks.py": "4241fc0ef8d15e9f8723b37bbffef918a8e19d55ddd61898ccf67c61e151cacc",
-      "src/f1_assistant/retrieval/adapter.py": "7c74190b13dbf30cda9383c2ca6de73160eaeed0aedb92492d9dc626f46d5174",
-      "src/f1_assistant/retrieval/templates.py": "b5405174dadf746b917e7590b7b4c0d96d6c015cced9669763f06e3019e0b5ec",
+      "src/f1_assistant/llm/fallbacks.py": "71389a068f0ac07589cb9738f28177fef6555eca667cc6c56673d533c5b917cd",
+      "src/f1_assistant/retrieval/adapter.py": "6ce8bec5d3f135eed6f67a211a59f9ef3b474c0c3e33909b2e4547ca074812a7",
+      "src/f1_assistant/retrieval/templates.py": "0e77761a2ffef0c9cf4108a1b9998b6d0b4610e560631e48cfda4695b2b8cd12",
       "config/intent-examples-v3.json": "124b0d7ed2f2e3a3ab51f6026d4d482ca33e7e0f1b166fd86a4a1a826b4d759b",
       "config/intent-catalog-v3.json": "adc54e13802e25e4844907e18da324bbfeb822281be01652d80ee3ab99742e6c",
       "src/f1_assistant/classification/scope_policy_v3.py": "fbb054937eb1acb82782fdd66c57e278ae7302be621d7909d3059d5897a9a766",
-      "src/f1_assistant/classification/operations_v3.py": "9c6abba102de21db13b0821ffa23c641092c1d606c064e08cc0ba8561be09c34",
-      "src/f1_assistant/classification/prompt_v3.py": "b372590fe87ed2ea6f0d7f6faf39afb3aeca8eed18a49370de993def01403eb1"
+      "src/f1_assistant/classification/operations_v3.py": "0728eb792f65fbc9ad2384b5d0c26e1b830a221a2e22941cdfff2920bb6d3ba6",
+      "src/f1_assistant/classification/prompt_v3.py": "b372590fe87ed2ea6f0d7f6faf39afb3aeca8eed18a49370de993def01403eb1",
+      "src/f1_assistant/retrieval/extended_templates.py": "574724f9cc4130e8e10f1bee647a1cdb02a1574689dfdbe116f6a34c35e40064",
+      "src/f1_assistant/entities/operation_profiles.py": "af56357056d40736d70a15b34b25b1b5afddce901bb7e067af5a7104bf19d73a",
+      "src/f1_assistant/llm/extended_fallbacks.py": "a8930f1f2949a4d9cf3ba7e53e283ad865f4c8389c5f4bb5c28f2b7db69a0e8f",
+      "src/f1_assistant/llm/evidence.py": "181a85216916f6897b187f7211e97f03a93e353bba919e753c4c0485497d85ff"
     },
     "threshold_provenance": "Inherited v1 development thresholds 0.70/0.01. No v3 heldout calibration or model selection."
   },
-  "frozen_sha256": "70f8253b54f343de0a6e00e3d92bdf780dfa07a15cfee5cdf46a8ad84220ece9",
+  "frozen_sha256": "80c66991b12831d8fda9dd9b339d680c715fdd57735ba53127ff32cbedfb403e",
   "deployment": {
     "selected_classifier": "embeddings",
     "decided_by": "retain existing embeddings deployment before measuring frozen v3 test set",
     "baseline_evidence": "evaluation/results/stage4/heldout-v1/deployment.json",
     "validation": "tests/integration/test_constructor_understanding.py",
-    "note": "Embeddings retains its existing subject-aware statistical rule overrides. Pure cosine experiments are reported separately."
+    "note": "Embedding similarity retains statistical rules and explicit implemented-operation routing. Pure cosine experiments are reported separately."
   },
   "runtime_patch": {
-    "id": "intent-v3",
-    "description": "Widened families, balanced prototypes, specific operations and explicit missing-template clarification.",
-    "limitations": "Teammate template backlog and strict six-new-family conflict remain; see docs/intent-v3-report.md."
+    "id": "intent-v3-templates",
+    "description": "All 17 previously missing templates implemented with operation-specific entity resolution and grounded answers.",
+    "limitations": "Strict six-new-family conflict remains; official standings and unrecorded qualifying/pit data remain unavailable."
   },
   "implementation_refreshes": [
     {
@@ -89,6 +93,14 @@
     {
       "reason": "Post-inspection recovery check: an explicit new statistic can supersede a missing-template clarification within the same intent family. Added independent regression; frozen datasets unchanged.",
       "previous_frozen_sha256": "b05d9d852ecb5ce22ee3fcb57cfaf45c47b4ea5fbdb4046702ab23e9e22a2bfb"
+    },
+    {
+      "reason": "User requested implementation of all missing templates: 17 additional static queries, operation profiles, strict binding, live-tested answers and per-session runtime refresh. Training and frozen intent tests unchanged.",
+      "previous_frozen_sha256": "70f8253b54f343de0a6e00e3d92bdf780dfa07a15cfee5cdf46a8ad84220ece9"
+    },
+    {
+      "reason": "Template integration tests: retain the unambiguous teammate while clarifying the other surname; operation vocabulary is not treated as an unknown name.",
+      "previous_frozen_sha256": "77c073ad05892b23c970cec20f7bb8754b6b7d3d7e12f55c27526fd1bad4060d"
     }
   ]
 }

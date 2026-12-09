@@ -306,7 +306,10 @@ class InputUnderstanding:
             routed = self._statistical_intent(decision.label, analysis, pending.entities, pend_label)
             if routed != decision.label:
                 decision = replace(decision, label=routed, reason=f"explicit_intent:{routed}:pending_subject")
-            if explicit and pend_label is not None and (decision.label != pend_label or "template" in pending.missing_fields):
+            from .operations_v3 import template_operation
+            operation_changed = (explicit and template_operation(masked) !=
+                                 template_operation(mask_message(self.index, pending.original_message)))
+            if explicit and pend_label is not None and (decision.label != pend_label or "template" in pending.missing_fields or operation_changed):
                 return self._resolve_and_finish(
                     decision.label, decision, analysis, masked, message, message, request_id,
                     base=context.entities if context else None,
@@ -515,7 +518,10 @@ class InputUnderstanding:
     def _resolve_and_finish(self, intent, decision, analysis, masked, semantics_text, message, request_id, *,
                             base, reuse, mode, pending_disposition, reason, forced=None, carried=(),
                             raw_decision=None, inherited_semantics=None):
-        from .operations_v3 import missing_template
+        from .operations_v3 import missing_template, template_operation
+        operation_id = template_operation(mask_message(self.index, semantics_text))
+        if inherited_semantics is not None:
+            operation_id = operation_id or getattr(inherited_semantics, 'operation', None)
         missing = missing_template(intent, mask_message(self.index, semantics_text))
         if missing:
             entities = self._generic_entities(analysis, base)
@@ -529,7 +535,12 @@ class InputUnderstanding:
                 decision=raw_decision or decision, effective_intent=intent, entities=entities,
                 masked_text=masked, context_mode=mode, pending_disposition=pending_disposition,
                 clarification=request, detail=f"missing_template:{missing}")
-        resolution: Resolution = resolve(self.index, intent, analysis, base=base, reuse=reuse, forced=forced)
+        # A pending two-season question may supply its second year in the reply.
+        if operation_id == 'season_team_changes' and len(set(analysis.temporal.years)) < 2:
+            from f1_assistant.entities.temporal import extract_temporal
+            analysis = replace(analysis, temporal=extract_temporal(semantics_text))
+        resolution: Resolution = resolve(self.index, intent, analysis, base=base, reuse=reuse, forced=forced,
+                                         operation_id=operation_id)
         entities, issues = resolution.entities, list(resolution.issues)
         for u in carried:  # unanswered pending ambiguity stays an ambiguity, not "missing"
             if not any(getattr(entities, slot, None) is not None for slot in u.slots):
@@ -537,7 +548,7 @@ class InputUnderstanding:
                 issues = [i for i in issues if not (i.code == "missing_entity" and i.field in u.slots)]
                 code = "ambiguous_slot" if u.slots == ("driver_a", "driver_b") else "ambiguous_identity"
                 issues.append(Issue(code, u.slots[0], "pending choice not answered"))
-        semantics = inherited_semantics or requested_semantics(intent, semantics_text)
+        semantics = inherited_semantics or requested_semantics(intent, semantics_text, operation_id=operation_id)
         common = dict(decision=raw_decision or decision, effective_intent=intent, entities=entities,
                       masked_text=masked, context_mode=mode, semantics=semantics,
                       slot_provenance=resolution.slot_provenance, scope_note=resolution.scope_note,

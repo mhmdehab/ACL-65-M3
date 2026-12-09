@@ -12,7 +12,7 @@ from f1_assistant.session.controller import Session, chat
 from f1_assistant.session.logging import TurnStore
 from f1_assistant.session.prediction import predict
 from .composer import chat_composer
-from .resources import load_runtime, load_prediction_resources
+from .resources import load_runtime, load_prediction_resources, runtime_revision
 from .rendering import answers, trace, prediction_result, scope_label, turn_context
 from .style import CSS, brand_html, emblem_html, logo_svg
 
@@ -29,7 +29,7 @@ HELP = {
 
 def reset():
     for key in list(st.session_state):
-        if key not in ("runtime", "prediction_resources"):
+        if key not in ("runtime", "runtime_revision", "prediction_resources"):
             del st.session_state[key]
     st.session_state["sidebar_mode"] = "Chat"
     st.session_state["view"] = "Chat"
@@ -270,9 +270,14 @@ def main(root):
     if "session" not in st.session_state:
         st.session_state["session"] = Session()
     state = st.session_state["session"]
-    if "runtime" not in st.session_state:
+    revision = runtime_revision(root)
+    if "runtime" not in st.session_state or st.session_state.get('runtime_revision') != revision:
         try:
+            previous = st.session_state.get('runtime')
             st.session_state["runtime"] = load_runtime(root)
+            st.session_state['runtime_revision'] = revision
+            if previous and previous.get('driver'):
+                previous['driver'].close()
         except (ValueError, OSError, RuntimeError):
             st.error("Application resources unavailable. Check local configuration and M1 source files.")
             st.stop()

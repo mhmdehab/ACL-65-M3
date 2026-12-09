@@ -1,5 +1,7 @@
 # Intent v3 report — 9 December 2026
 
+Historical first-phase report. All missing templates described here have since been implemented and verified; see [the current template-completion report](template-completion.md).
+
 V3 preserves exactly ten public intent names and the M2 graph schema. Training has 120 tagged examples (12 per intent); the frozen test has 120 core questions (12 per intent) plus 12 stateful/entity diagnostics. The v1/v2 examples and original deployment manifest are byte-for-byte unchanged. V3 uses its own deployment manifest, prototype index identity and code hashes.
 
 **This is not a complete retrieval implementation.** Fourteen teammate-owned templates remain missing. Strict validation deliberately fails those missing operations and the six-new-family requirement: the requested widening overlaps all five actual M2 verification types, leaving only five wholly new families. These issues are not hidden behind classifier scores.

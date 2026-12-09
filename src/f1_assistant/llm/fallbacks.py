@@ -26,6 +26,10 @@ def selection(context):
 
 
 def _row(context, row):
+    from .extended_fallbacks import row_answer
+    extended = row_answer(context, row)
+    if extended is not None:
+        return extended
     intent = context["intent"]
     if intent in ("driver_season_summary", "driver_statistics"):
         wanted = context["requested"]["statistics"] or ("points", "wins")
@@ -81,10 +85,12 @@ def qa_answer(snapshot: Snapshot) -> str:
     if params.get("start_year") is not None:
         parts.append(f"Seasons {params['start_year']} through {params['end_year']}.")
     elif "start_year" in params:
-        parts.append("Across all recorded data." if context["intent"] == "constructor_performance"
+        parts.append("Across all recorded data." if not context["intent"].startswith('driver_')
                      else "Across the recorded career data.")
     if context["intent"] == "season_drivers":
         parts.append(f"Drivers in {params['season']}:")
+    if context['intent'] == 'season_team_changes' and rows:
+        parts.append(f"Between {params['season_a']} and {params['season_b']}, {rows[0]['Drivers_Changed']} drivers changed primary constructor.")
     if context["intent"] in ("fastest_pit_stops", "grid_finish_gains"):
         race = context["entities"]["race"]
         parts.append(f"{race['name']} ({race['race_date']}):")

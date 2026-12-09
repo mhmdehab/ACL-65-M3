@@ -1,5 +1,7 @@
 # Retrieval handoff: v3 intent operations
 
+Historical handoff: every listed operation, plus the three additional graph-fact operations, is now implemented. See [template completion and verification](template-completion.md). The original handoff below is retained to explain the design.
+
 No Milestone 2 schema change and no new Cypher templates were made in this revision. The live graph supports the operations below, but the assistant cannot yet retrieve them. Each recognized missing operation clarifies with its template identifier; it does not refuse as out of scope or execute the old family template. Classification accuracy is not retrieval coverage.
 
 All implementations must use static allowlisted read-only Cypher, typed canonical integer parameters, named columns and aggregation/bounded display. Never pass user text into Cypher. Register templates in `retrieval/templates.py`, columns/counts/coverage in `retrieval/adapter.py`, bind canonical parameters in `entities/parameters.py`, add necessary resolver slot/scope support, and extend evidence/fallback answer semantics. Remove each operation's unavailable-template gate only after those pieces work together. Keep original templates for captured QA replay.

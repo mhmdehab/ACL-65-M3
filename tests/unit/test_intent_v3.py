@@ -44,12 +44,11 @@ def test_specific_operations_precede_generic_statistics(text, label):
     ("who qualified on pole at the 2012 Italian GP", "qualifying_pole"),
     ("Average pit stops per driver at Monza 2012", "pit_average_count"),
 ])
-def test_missing_template_never_runs_an_unrelated_query(engine, text, template):
+def test_extended_operation_uses_its_implemented_template(engine, text, template):
     response = engine.understand(text)
-    assert response.status == "clarification"
-    assert response.reason == "template_unavailable"
-    assert response.parameters is None and response.template_id is None
-    assert template in response.clarification.question
+    assert response.status == "ready"
+    assert response.template_id == template
+    assert response.parameters is not None
 
 
 def test_existing_templates_are_reused_for_new_family_mapping(engine):
@@ -77,8 +76,9 @@ def test_excluded_data_does_not_trigger_refusal():
 
 
 def test_graph_fact_cannot_fall_through_to_wrong_statistic():
-    from f1_assistant.classification.operations_v3 import missing_template
-    assert missing_template(L.DRIVER_PODIUMS, "{driver} fastest lap time") == "race_fastest_lap"
+    from f1_assistant.classification.operations_v3 import missing_template, template_operation
+    assert template_operation("{driver} fastest lap time") == "race_fastest_lap"
+    assert missing_template(L.DRIVER_PODIUMS, "{driver} fastest lap time") is None
 
 
 def test_season_podium_followup_keeps_cached_family(engine):
@@ -89,8 +89,8 @@ def test_season_podium_followup_keeps_cached_family(engine):
     assert follow.semantics == first.semantics
 
 
-def test_rephrasing_missing_template_can_change_statistic_in_same_family(engine):
-    first = engine.understand("Ferrari reliability in 2000")
+def test_rephrasing_pending_operation_can_change_statistic_in_same_family(engine):
+    first = engine.understand("constructor reliability in 2000")
     second = engine.understand("Ferrari wins in 2000", pending=first.clarification)
     assert second.status == "ready" and second.effective_intent == L.CONSTRUCTOR_PERFORMANCE
     assert second.semantics.statistics == ("wins",) and second.pending_disposition == "superseded"

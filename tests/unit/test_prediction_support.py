@@ -24,10 +24,16 @@ def test_invalid_parameters(params):
 
 
 def test_separate_internal_allowlist():
-    assert len(TEMPLATES)==10  # Eight public graph intents, driver helper, legacy replay template.
-    assert set(TEMPLATES).isdisjoint(SUPPORT_TEMPLATES)
-    with pytest.raises(KeyError):
+    from f1_assistant.retrieval.extended_templates import COLUMNS
+    assert len(TEMPLATES)==10+len(COLUMNS)
+    # Public reliability follows M2's all-entry denominator; prediction support
+    # retains its original cutoff and known-status denominator for replay.
+    assert set(TEMPLATES) & set(SUPPORT_TEMPLATES) == {'constructor_reliability'}
+    assert TEMPLATES['constructor_reliability'].query != SUPPORT_TEMPLATES['constructor_reliability'].query
+    with pytest.raises(ValueError):
         PredictionSupportRetriever(None).retrieve('constructor_reliability')
+    with pytest.raises(ValueError):
+        PredictionSupportRetriever(None).retrieve('constructor_reliability', constructor_id=1, cutoff_date=date(2024,1,1))
     for name,t in SUPPORT_TEMPLATES.items():
         p={k: date(2024,1,1) if k=='cutoff_date' else 1 for k in t.required}
         query,bound=bind_support(name,**p)

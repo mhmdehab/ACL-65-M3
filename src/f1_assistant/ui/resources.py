@@ -1,5 +1,7 @@
 """Explicit runtime resource factories. Streamlit caches these per session."""
 
+import hashlib
+
 from neo4j import GraphDatabase
 
 from f1_assistant.classification.deployment import load_understanding
@@ -18,6 +20,13 @@ class UnavailableUnderstanding:
         return UnderstandingResult(status="component_error", reason=Reason.MODEL_UNAVAILABLE,
             decision=None, effective_intent=None, entities=ResolvedEntities(), masked_text=None,
             context_mode="fresh", pending_disposition="preserved")
+
+
+def runtime_revision(root):
+    path = root / 'config/intent-classifier-v3.json'
+    if not path.exists():
+        path = root / 'config/intent-classifier.json'
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def load_runtime(root):
