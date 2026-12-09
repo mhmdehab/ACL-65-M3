@@ -13,7 +13,7 @@ The public records live in `src/f1_assistant/contracts.py`; strict JSON conversi
 
 | Record | Responsibility |
 | --- | --- |
-| `IntentDecision`, `IntentScore` | Exactly ten labels; decision or clarification status; classifier/version, scores for distinct labels, optional margin, and reason. |
+| `IntentDecision`, `IntentScore` | Exactly ten labels, including `constructor_performance` (points/wins/podiums); decision or clarification status; classifier/version, scores for distinct labels, optional margin, and reason. Historical `constructor_season_points` values deserialize to the new label. |
 | `EntityRef`, `RaceRef`, `TimeScope` | Canonical integer IDs, display names, message/cache provenance, race date, and one time restriction. |
 | `ResolvedEntities`, `UnresolvedEntity` | Separate single-driver and comparison slots, constructor/circuit/race, scope, unresolved mentions, candidates, and possible replacement slots. |
 | `ClarificationRequest` | Original request, pending question, decision, entities, and missing fields needed to resume. |

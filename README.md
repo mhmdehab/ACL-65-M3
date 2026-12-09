@@ -2,6 +2,8 @@
 
 **Huksha is implemented as a two-view Streamlit application.** Chat compares two grounded answers; Podium Prediction provides 23 editable inputs, all three saved M1 models, live SHAP and an LLM explanation. Its charcoal interface uses red accents, a compact sidebar, and a bottom composer with both answer-model selectors. Stage 6 integration checks and known classifier failures are recorded in [the handoff](docs/stage6.md). The full live LLM comparison and human ratings remain Stage 7.
 
+The constructor-performance revision fixes subject routing and clarification, keeps ten public intents, and passes all 44 application QA cases with both frozen evidence and live Neo4j. Earlier stage metrics below describe their original versions. [Current behavior and checks](docs/constructor-performance.md)
+
 Milestone 3 combines grounded graph question answering with podium prediction and live SHAP explanations. [plan.md](plan.md) defines the requirements and implementation sequence.
 
 ## Current status
@@ -22,7 +24,7 @@ From the repository root, using the existing Python 3.12 environment:
 
 Open the local URL printed by Streamlit. Configuration uses process environment, then root `.env`, then `Milestone 2/config.txt`, with per-field overrides. Configure Neo4j and optionally `GROQ_API_KEY` as described in [configuration](docs/configuration.md). A missing key shows **API connection error** with deterministic factual answers. Neo4j outages are shown separately; predictions and live SHAP remain usable without supporting graph facts.
 
-Chat supports driver points/wins, podium counts, constructor points, teammate comparisons, race podiums, grid-to-finish gains, recorded pit-stop durations and season entrants. Unsupported questions receive a refusal. Ambiguous names prompt clarification. A prediction request opens the form; scoring only occurs after **Predict**. Inputs changed after scoring invalidate the displayed result.
+Chat supports driver points/wins, podium counts, constructor points/wins/podiums, teammate comparisons, race podiums, grid-to-finish gains, recorded pit-stop durations and season entrants. Constructor performance covers a season, year range or all recorded history, with an optional circuit filter. The public set remains ten intents: `constructor_performance` replaces `constructor_season_points`. Unsupported questions receive a refusal. Ambiguous names such as McLaren prompt a driver/constructor choice; “team McLaren” and “Bruce McLaren” resolve directly. A prediction request opens the form; scoring only occurs after **Predict**. Inputs changed after scoring invalidate the displayed result. See [constructor handling and verification](docs/constructor-performance.md).
 
 Historical fields come from M1 CSVs using prior-race standings and the previous three driver/constructor races. Missing numeric measurements use saved model imputation values, with truthful availability flags. Manual defaults are explicitly hypothetical. The graph schema and saved models remain unchanged. Actual finish is displayed separately and excluded from prediction and explanation inputs.
 

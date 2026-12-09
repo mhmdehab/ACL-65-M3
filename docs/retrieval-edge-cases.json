@@ -5,37 +5,37 @@
       "case": "pit_null_zero_negative_and_ties",
       "rows": 2,
       "total": 2,
-      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+      "query_sha256": "20e96d214488638eaf8f304bb9d991a8a741c94fb29200b64938920734d2881c"
     },
     {
       "case": "pit_all_invalid_is_no_data",
       "rows": 0,
       "total": 0,
-      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+      "query_sha256": "20e96d214488638eaf8f304bb9d991a8a741c94fb29200b64938920734d2881c"
     },
     {
       "case": "pit_ties_display_boundary_99",
       "rows": 99,
       "total": 99,
-      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+      "query_sha256": "20e96d214488638eaf8f304bb9d991a8a741c94fb29200b64938920734d2881c"
     },
     {
       "case": "pit_ties_display_boundary_100",
       "rows": 100,
       "total": 100,
-      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+      "query_sha256": "20e96d214488638eaf8f304bb9d991a8a741c94fb29200b64938920734d2881c"
     },
     {
       "case": "pit_ties_display_boundary_101",
       "rows": 100,
       "total": 101,
-      "query_sha256": "082d686e5b6da2481008b6027abde905e5f45701c0bf746b820ddcf8f4823c42"
+      "query_sha256": "20e96d214488638eaf8f304bb9d991a8a741c94fb29200b64938920734d2881c"
     },
     {
       "case": "grid_missing_invalid_and_ties",
       "rows": 2,
       "total": 2,
-      "query_sha256": "054661ece5e6db91686ce2341c17b8fdc518ad988c5f4394b596afd49b6f1ed1"
+      "query_sha256": "c1c0f21513d3d15ab4a1ac2b673f082f56f77d8b123523c90a88921c04f6ce90"
     },
     {
       "case": "head_to_head_duplicates_ties_and_constructor_scope",

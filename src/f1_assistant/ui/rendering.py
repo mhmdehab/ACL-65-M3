@@ -90,6 +90,10 @@ def trace(result, *, turn=None):
         st.dataframe(list(result.rows), width="stretch")
         if result.graph:
             graph = result.graph
+            st.markdown("**Retrieved subgraph**")
+            for note in result.scope.notes:
+                if 'subgraph' in note.lower():
+                    st.caption(note)
             drawing = nx.DiGraph()
             labels = {}
             for node in graph.nodes:
@@ -158,6 +162,9 @@ def prediction_result(turn):
     position = "above" if result.probability >= result.threshold else "below"
     class_label = "Podium" if result.predicted_podium else "Not podium"
     class_style = "positive" if result.predicted_podium else "negative"
+    actual_finish = f"P{turn.observed_outcome.actual_finish}" if turn.observed_outcome else "—"
+    actual_detail = ("Original race result; not affected by input edits." if turn.observed_outcome
+                     else "No recorded finish for this scenario.")
     summary_html = (
         '<div class="prediction-summary">'
         '<div class="prediction-summary-row">'
@@ -178,6 +185,10 @@ def prediction_result(turn):
         '<div class="prediction-summary-label"><span aria-hidden="true">│</span> Saved threshold</div>'
         f'<div class="prediction-summary-main"><strong>{result.threshold:.3f}</strong></div>'
         '<p class="prediction-summary-helper">Predict podium when probability ≥ threshold</p></div>'
+        '<div class="prediction-summary-row">'
+        '<div class="prediction-summary-label"><span aria-hidden="true">⚑</span> Actual finish</div>'
+        f'<div class="prediction-summary-main"><strong>{actual_finish}</strong></div>'
+        f'<p class="prediction-summary-helper">{actual_detail}</p></div>'
         '</div>')
     fig = waterfall(result.explanation)
     buffer = BytesIO()
@@ -233,8 +244,6 @@ def prediction_result(turn):
             trace(support)
     else:
         st.caption("Graph support omitted: reliable race/date and identity are required.")
-    if turn.observed_outcome:
-        st.info(f"Observed historical outcome: finish {turn.observed_outcome.actual_finish}. This belongs to the original event, including when these inputs are hypothetical.")
     with st.expander("Exact scored inputs and provenance"):
         st.dataframe([dict(feature=f.name, value=f.value, source=f.provenance.source,
                            detail=f.provenance.detail) for f in result.request.features])

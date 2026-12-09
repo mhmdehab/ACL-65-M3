@@ -1,0 +1,624 @@
+{
+  "passed": 24,
+  "total": 24,
+  "all_17_templates_covered": true,
+  "access": "READ only; no LLM calls",
+  "classifier": "deployed embedding hybrid with explicit operation routing",
+  "classifier_manifest_sha256": "02d9549c53d8b86431d07d768b2c1582f9472c448ab2c9a32791757ccbf00c00",
+  "cases": [
+    {
+      "id": "circuit-podiums",
+      "question": "Lewis Hamilton podiums at Silverstone",
+      "expected_template": "driver_circuit_podiums",
+      "understanding_status": "ready",
+      "template_id": "driver_circuit_podiums",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 9,
+        "start_year": null,
+        "end_year": null
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Podium_Races": 15,
+          "Races_With_Data": 19,
+          "Driver": "Lewis Hamilton",
+          "Circuit": "Silverstone Circuit"
+        }
+      ],
+      "answer": "Across the recorded career data. Lewis Hamilton recorded 15 podiums at Silverstone Circuit across 19 races with data. Podiums count distinct driver/race records, including historical shared drives only once per race.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "circuit-average",
+      "question": "Lewis Hamilton average finish at Silverstone before 2020",
+      "expected_template": "driver_circuit_average_finish",
+      "understanding_status": "ready",
+      "template_id": "driver_circuit_average_finish",
+      "parameters": {
+        "driver_id": 1,
+        "circuit_id": 9,
+        "start_year": 1950,
+        "end_year": 2019
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Starts": 13,
+          "Avg_Finish": 3.461538461538462,
+          "Driver": "Lewis Hamilton",
+          "Circuit": "Silverstone Circuit",
+          "Wins": 6
+        }
+      ],
+      "answer": "Seasons 1950 through 2019. Lewis Hamilton averaged classified position 3.462 at Silverstone Circuit, with 13 starts and 6 wins. Starts exclude Did not qualify, Did not prequalify and Withdrew. Average uses positionOrder across all remaining Result nodes, including shared-drive records; it is race classification, not finishers-only.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "constructor-average",
+      "question": "Ferrari average finish in 2021",
+      "expected_template": "constructor_average_finish",
+      "understanding_status": "ready",
+      "template_id": "constructor_average_finish",
+      "parameters": {
+        "constructor_id": 6,
+        "start_year": 2021,
+        "end_year": 2021,
+        "circuit_id": null
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Constructor": "Ferrari",
+          "Avg_Finish": 7.113636363636364,
+          "Entries": 44
+        }
+      ],
+      "answer": "Seasons 2021 through 2021. Ferrari averaged classified position 7.114 across 44 recorded entries. Average uses classified positionOrder across Result entries, excluding Did not qualify, Did not prequalify and Withdrew; it is not a finishers-only average.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "reliability",
+      "question": "How reliable was Williams between 2014 and 2021?",
+      "expected_template": "constructor_reliability",
+      "understanding_status": "ready",
+      "template_id": "constructor_reliability",
+      "parameters": {
+        "constructor_id": 3,
+        "start_year": 2014,
+        "end_year": 2021,
+        "circuit_id": null
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Constructor": "Williams",
+          "Classified": 266,
+          "Entries": 320,
+          "Reliability": 0.83125,
+          "Entries_Missing_Status": 0
+        }
+      ],
+      "answer": "Seasons 2014 through 2021. Williams had 266 classified finishes in 320 race entries: reliability 0.83125 (83.125%). Reliability = Result entries with status Finished or starting + divided by all Result entries, including missing statuses. This is the M2 classified-entry measure, not a mechanical-failure rate. Constructor identities are not merged.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "teammate-points",
+      "question": "Compare Lewis Hamilton and Valtteri Bottas teammate points between 2017 and 2021",
+      "expected_template": "teammate_points",
+      "understanding_status": "ready",
+      "template_id": "teammate_points",
+      "parameters": {
+        "driver_a_id": 1,
+        "driver_b_id": 822,
+        "constructor_id": null,
+        "start_year": 2017,
+        "end_year": 2021
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Constructor_ID": 131,
+          "Constructor": "Mercedes",
+          "Driver_B_GP_Points": 1316.0,
+          "Shared_Races": 100,
+          "Driver_A_GP_Points": 1916.5
+        }
+      ],
+      "answer": "Seasons 2017 through 2021. In 100 shared races for Mercedes, Lewis Hamilton scored 1916.5 GP points and Valtteri Bottas scored 1316.0 GP points. Grand Prix points exclude sprints and are not official championship standings. Only races shared for the same constructor are counted. Each Result node contributes once before comparison, preventing join multiplication.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "finisher",
+      "question": "Who finished in position 11 at the 2022 Bahrain GP?",
+      "expected_template": "race_finisher",
+      "understanding_status": "ready",
+      "template_id": "race_finisher",
+      "parameters": {
+        "race_id": 1074,
+        "finish_position": 11
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Driver": "Mick Schumacher",
+          "Date": "2022-03-20",
+          "Race": "Bahrain Grand Prix",
+          "Finish": 11,
+          "Constructor": "Haas F1 Team"
+        }
+      ],
+      "answer": "Bahrain Grand Prix (2022-03-20), P11: Mick Schumacher (Haas F1 Team). Finish means official race classification positionOrder, including classified retirements.",
+      "csv_oracle": "passed",
+      "subgraph": {
+        "nodes": 4,
+        "edges": 3,
+        "verified": true
+      }
+    },
+    {
+      "id": "location",
+      "question": "where is Silverstone",
+      "expected_template": "circuit_location",
+      "understanding_status": "ready",
+      "template_id": "circuit_location",
+      "parameters": {
+        "circuit_id": 9
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Circuit": "Silverstone Circuit",
+          "City": "Silverstone",
+          "Country": "UK"
+        }
+      ],
+      "answer": "Silverstone Circuit is in Silverstone, UK. Coverage dates were not returned by this template.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "races-at-circuit",
+      "question": "How many races has Silverstone hosted before 2020?",
+      "expected_template": "circuit_race_count",
+      "understanding_status": "ready",
+      "template_id": "circuit_race_count",
+      "parameters": {
+        "circuit_id": 9,
+        "start_year": 1950,
+        "end_year": 2019
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Circuit": "Silverstone Circuit",
+          "Races_Held": 53
+        }
+      ],
+      "answer": "Seasons 1950 through 2019. Silverstone Circuit hosted 53 recorded races in this scope. Races held counts distinct recorded Race nodes, not driver entries.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "race-pole",
+      "question": "Who qualified on pole at the 2021 Italian GP?",
+      "expected_template": "qualifying_pole",
+      "understanding_status": "ready",
+      "template_id": "qualifying_pole",
+      "parameters": {
+        "race_id": 1065
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Driver": "Valtteri Bottas",
+          "Date": "2021-09-12",
+          "Qualifying_Position": 1,
+          "Race": "Italian Grand Prix",
+          "Constructor": "Mercedes"
+        }
+      ],
+      "answer": "Valtteri Bottas (Mercedes) qualified on pole at the Italian Grand Prix (2021-09-12). Qualifying records cover only part of 1994–2024. These are recorded qualifying poles, not complete career totals or race-grid P1 counts.",
+      "csv_oracle": "passed",
+      "subgraph": {
+        "nodes": 4,
+        "edges": 3,
+        "verified": true
+      }
+    },
+    {
+      "id": "season-poles-tie",
+      "question": "Who had the most recorded poles in 2021?",
+      "expected_template": "qualifying_pole_totals",
+      "understanding_status": "ready",
+      "template_id": "qualifying_pole_totals",
+      "parameters": {
+        "driver_id": null,
+        "constructor_id": null,
+        "start_year": 2021,
+        "end_year": 2021,
+        "extreme_only": true
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Qualifying_Entries": 22,
+          "Driver": "Lewis Hamilton",
+          "Recorded_Poles": 8
+        },
+        {
+          "Qualifying_Entries": 22,
+          "Driver": "Max Verstappen",
+          "Recorded_Poles": 8
+        }
+      ],
+      "answer": "Seasons 2021 through 2021. Lewis Hamilton had 8 recorded qualifying poles across 22 qualifying records. Max Verstappen had 8 recorded qualifying poles across 22 qualifying records. Qualifying records cover only part of 1994–2024. These are recorded qualifying poles, not complete career totals or race-grid P1 counts.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "career-poles",
+      "question": "Lewis Hamilton career pole count",
+      "expected_template": "qualifying_pole_totals",
+      "understanding_status": "ready",
+      "template_id": "qualifying_pole_totals",
+      "parameters": {
+        "driver_id": 1,
+        "constructor_id": null,
+        "start_year": null,
+        "end_year": null,
+        "extreme_only": false
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Qualifying_Entries": 356,
+          "Driver": "Lewis Hamilton",
+          "Recorded_Poles": 107
+        }
+      ],
+      "answer": "Across all recorded data. Lewis Hamilton had 107 recorded qualifying poles across 356 qualifying records. Qualifying records cover only part of 1994–2024. These are recorded qualifying poles, not complete career totals or race-grid P1 counts.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "q3",
+      "question": "Lando Norris recorded Q3 times in 2021",
+      "expected_template": "qualifying_q3_recorded",
+      "understanding_status": "ready",
+      "template_id": "qualifying_q3_recorded",
+      "parameters": {
+        "driver_id": 846,
+        "start_year": 2021,
+        "end_year": 2021
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Qualifying_Entries": 22,
+          "Driver": "Lando Norris",
+          "Recorded_Q3_Times": 20
+        }
+      ],
+      "answer": "Seasons 2021 through 2021. Lando Norris had 20 sessions with a recorded Q3 time across 22 qualifying records. Only sessions with a recorded Q3 time are counted. Missing q3 does not prove the driver failed to reach Q3; qualifying coverage is partial.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "q3-zero",
+      "question": "Robert Kubica recorded Q3 times in 2021",
+      "expected_template": "qualifying_q3_recorded",
+      "understanding_status": "ready",
+      "template_id": "qualifying_q3_recorded",
+      "parameters": {
+        "driver_id": 9,
+        "start_year": 2021,
+        "end_year": 2021
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Qualifying_Entries": 2,
+          "Driver": "Robert Kubica",
+          "Recorded_Q3_Times": 0
+        }
+      ],
+      "answer": "Seasons 2021 through 2021. Robert Kubica had 0 sessions with a recorded Q3 time across 2 qualifying records. Only sessions with a recorded Q3 time are counted. Missing q3 does not prove the driver failed to reach Q3; qualifying coverage is partial.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "average-stops",
+      "question": "Average pit stops per entered driver at the 2021 Italian GP",
+      "expected_template": "pit_average_count",
+      "understanding_status": "ready",
+      "template_id": "pit_average_count",
+      "parameters": {
+        "race_id": 1065,
+        "driver_id": null
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Recorded_Stops": 22,
+          "Average_Stops_Per_Entered_Driver": 1.1,
+          "Entered_Drivers": 20,
+          "Race": "Italian Grand Prix",
+          "Date": "2021-09-12"
+        }
+      ],
+      "answer": "At the Italian Grand Prix (2021-09-12), 22 recorded stops across 20 entered drivers give 1.100 stops per driver on average. Average number of recorded pit stops per distinct entered driver, including zero-stop drivers. Races without any recorded PitStop nodes return no data rather than an inferred zero.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "gp-leader",
+      "question": "Who scored the most GP points in 2021?",
+      "expected_template": "season_gp_points_leader",
+      "understanding_status": "ready",
+      "template_id": "season_gp_points_leader",
+      "parameters": {
+        "season": 2021
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "GP_Points": 388.5,
+          "Races_With_Data": 22,
+          "Driver": "Max Verstappen",
+          "Season": 2021
+        }
+      ],
+      "answer": "Max Verstappen led the 2021 Grand Prix-only points totals with 388.5 points. Grand Prix points exclude sprints and are not official championship standings. Every tied leader by summed Grand Prix Result.points is returned. This is not an official championship winner or leader.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "team-changes",
+      "question": "Which drivers changed teams between 2020 and 2021?",
+      "expected_template": "season_team_changes",
+      "understanding_status": "ready",
+      "template_id": "season_team_changes",
+      "parameters": {
+        "season_a": 2020,
+        "season_b": 2021
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Driver": "Carlos Sainz",
+          "Drivers_Changed": 6,
+          "New_Constructor": "Ferrari",
+          "Old_Constructor_ID": 1,
+          "New_Constructor_ID": 6,
+          "Season_B": 2021,
+          "Season_A": 2020,
+          "Old_Constructor": "McLaren"
+        },
+        {
+          "Driver": "Daniel Ricciardo",
+          "Drivers_Changed": 6,
+          "New_Constructor": "McLaren",
+          "Old_Constructor_ID": 4,
+          "New_Constructor_ID": 1,
+          "Season_B": 2021,
+          "Season_A": 2020,
+          "Old_Constructor": "Renault"
+        },
+        {
+          "Driver": "Esteban Ocon",
+          "Drivers_Changed": 6,
+          "New_Constructor": "Alpine F1 Team",
+          "Old_Constructor_ID": 4,
+          "New_Constructor_ID": 214,
+          "Season_B": 2021,
+          "Season_A": 2020,
+          "Old_Constructor": "Renault"
+        },
+        {
+          "Driver": "Lance Stroll",
+          "Drivers_Changed": 6,
+          "New_Constructor": "Aston Martin",
+          "Old_Constructor_ID": 211,
+          "New_Constructor_ID": 117,
+          "Season_B": 2021,
+          "Season_A": 2020,
+          "Old_Constructor": "Racing Point"
+        },
+        {
+          "Driver": "Sebastian Vettel",
+          "Drivers_Changed": 6,
+          "New_Constructor": "Aston Martin",
+          "Old_Constructor_ID": 6,
+          "New_Constructor_ID": 117,
+          "Season_B": 2021,
+          "Season_A": 2020,
+          "Old_Constructor": "Ferrari"
+        },
+        {
+          "Driver": "Sergio Pérez",
+          "Drivers_Changed": 6,
+          "New_Constructor": "Red Bull",
+          "Old_Constructor_ID": 211,
+          "New_Constructor_ID": 9,
+          "Season_B": 2021,
+          "Season_A": 2020,
+          "Old_Constructor": "Racing Point"
+        }
+      ],
+      "answer": "Between 2020 and 2021, 6 drivers changed primary constructor. Carlos Sainz: McLaren → Ferrari. Daniel Ricciardo: Renault → McLaren. Esteban Ocon: Renault → Alpine F1 Team. Lance Stroll: Racing Point → Aston Martin. Sebastian Vettel: Ferrari → Aston Martin. Sergio Pérez: Racing Point → Red Bull. Primary constructor is the one with most Result entries in each requested season; ties use lower constructorId. Only drivers entered in both seasons are compared. IDs are compared, so renamed teams count as changes. The subgraph shows one representative entry for each selected primary constructor and season, not every race. Coverage dates were not returned by this template.",
+      "csv_oracle": "passed",
+      "subgraph": {
+        "nodes": 29,
+        "edges": 38,
+        "verified": true
+      }
+    },
+    {
+      "id": "season-races",
+      "question": "How many races were held in 2021?",
+      "expected_template": "season_race_count",
+      "understanding_status": "ready",
+      "template_id": "season_race_count",
+      "parameters": {
+        "season": 2021
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Races_Held": 22,
+          "Season": 2021
+        }
+      ],
+      "answer": "The 2021 season has 22 recorded races.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "fastest-lap",
+      "question": "Who set the fastest lap at the 2021 Italian GP?",
+      "expected_template": "race_fastest_lap",
+      "understanding_status": "ready",
+      "template_id": "race_fastest_lap",
+      "parameters": {
+        "race_id": 1065,
+        "driver_id": null
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Driver": "Daniel Ricciardo",
+          "Date": "2021-09-12",
+          "Race": "Italian Grand Prix",
+          "Fastest_Lap": 53,
+          "Fastest_Lap_Speed": 245.894,
+          "Fastest_Lap_Time": "1:24.812"
+        }
+      ],
+      "answer": "Daniel Ricciardo recorded 1:24.812 on lap 53, 245.894 km/h at the Italian Grand Prix (2021-09-12). Race fastest lap uses Result.rank=1. With a driver filter, returns that driver’s recorded fastest lap. Speeds are km/h; these are not lap-by-lap records.",
+      "csv_oracle": "passed",
+      "subgraph": {
+        "nodes": 3,
+        "edges": 2,
+        "verified": true
+      }
+    },
+    {
+      "id": "birth",
+      "question": "When was Lewis Hamilton born?",
+      "expected_template": "driver_biography",
+      "understanding_status": "ready",
+      "template_id": "driver_biography",
+      "parameters": {
+        "driver_id": 1
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Date_Of_Birth": "1985-01-07",
+          "Driver": "Lewis Hamilton",
+          "Nationality": "British"
+        }
+      ],
+      "answer": "Lewis Hamilton was born on 1985-01-07. Coverage dates were not returned by this template.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "nationality",
+      "question": "What nationality is Lewis Hamilton?",
+      "expected_template": "driver_biography",
+      "understanding_status": "ready",
+      "template_id": "driver_biography",
+      "parameters": {
+        "driver_id": 1
+      },
+      "passed": true,
+      "status": "success",
+      "rows": [
+        {
+          "Date_Of_Birth": "1985-01-07",
+          "Driver": "Lewis Hamilton",
+          "Nationality": "British"
+        }
+      ],
+      "answer": "Lewis Hamilton's recorded nationality is British. Coverage dates were not returned by this template.",
+      "csv_oracle": "passed"
+    },
+    {
+      "id": "empty-result",
+      "question": "Oscar Piastri podiums at Silverstone before 1960",
+      "expected_template": "driver_circuit_podiums",
+      "understanding_status": "ready",
+      "template_id": "driver_circuit_podiums",
+      "parameters": {
+        "driver_id": 857,
+        "circuit_id": 9,
+        "start_year": 1950,
+        "end_year": 1959
+      },
+      "passed": true,
+      "status": "no_data",
+      "rows": [],
+      "answer": "The knowledge graph has no data for the requested scope."
+    },
+    {
+      "id": "missing-pit-records",
+      "question": "Average pit stops per driver at the 2021 Belgian GP",
+      "expected_template": "pit_average_count",
+      "understanding_status": "ready",
+      "template_id": "pit_average_count",
+      "parameters": {
+        "race_id": 1063,
+        "driver_id": null
+      },
+      "passed": true,
+      "status": "no_data",
+      "rows": [],
+      "answer": "The knowledge graph has no data for the requested scope."
+    },
+    {
+      "id": "missing-qualifying",
+      "question": "Juan Manuel Fangio career pole count",
+      "expected_template": "qualifying_pole_totals",
+      "understanding_status": "ready",
+      "template_id": "qualifying_pole_totals",
+      "parameters": {
+        "driver_id": 579,
+        "constructor_id": null,
+        "start_year": null,
+        "end_year": null,
+        "extreme_only": false
+      },
+      "passed": true,
+      "status": "no_data",
+      "rows": [],
+      "answer": "The knowledge graph has no data for the requested scope."
+    },
+    {
+      "id": "unknown-seasons",
+      "question": "Who changed teams between 2090 and 2091?",
+      "expected_template": "season_team_changes",
+      "understanding_status": "ready",
+      "template_id": "season_team_changes",
+      "parameters": {
+        "season_a": 2090,
+        "season_b": 2091
+      },
+      "passed": true,
+      "status": "no_data",
+      "rows": [],
+      "answer": "The knowledge graph has no data for the requested scope."
+    }
+  ]
+}

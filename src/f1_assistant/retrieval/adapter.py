@@ -22,9 +22,9 @@ _COLUMNS = {
     'constructor_season_points': ('Constructor', 'Season', 'GP_Points', 'Entries'),
     'teammate_head_to_head': ('Constructor_ID', 'Constructor', 'Shared_Races', 'Driver_A_Ahead', 'Driver_B_Ahead', 'Ties'),
     'race_podium': ('Race', 'Date', 'Driver', 'Constructor', 'Finish', '_driver_race_path', '_constructor_path'),
-    'grid_finish_gains': ('Driver', 'Grid', 'Finish', 'Places_Gained'),
-    'fastest_pit_stops': ('Driver', 'Stop', 'Lap', 'Recorded_Duration_ms'),
-    'season_drivers': ('Driver_ID', 'Driver', 'GP_Entries'),
+    'grid_finish_gains': ('Driver', 'Grid', 'Finish', 'Places_Gained', '_evidence_path'),
+    'fastest_pit_stops': ('Driver', 'Stop', 'Lap', 'Recorded_Duration_ms', '_evidence_path'),
+    'season_drivers': ('Driver_ID', 'Driver', 'GP_Entries', '_evidence_path'),
 }
 _COUNTS = {'constructor_performance': 'Entries', 'driver_statistics': 'Entries', 'driver_season_summary': 'Entries', 'driver_podiums': 'Races_With_Data',
            'constructor_season_points': 'Entries', 'teammate_head_to_head': 'Shared_Races',
@@ -60,10 +60,16 @@ def normalize(value):
 
 
 def evidence_graph(records):
+    """Merge actual paths from displayed rows, keeping graph fields out of answer rows."""
     nodes, edges = {}, {}
     for row in records:
-        for name in ('_driver_race_path', '_constructor_path'):
-            path = row[name]
+        paths = []
+        for name, value in row.items():
+            if name.startswith('_') and name.endswith('_path') and value is not None:
+                paths.append(value)
+            elif name.startswith('_') and name.endswith('_paths') and value is not None:
+                paths.extend(value)
+        for path in paths:
             if not isinstance(path, Path):
                 raise TypeError('Expected a retrieved Neo4j path')
             for node in path.nodes:
@@ -75,8 +81,8 @@ def evidence_graph(records):
                     key=edge.element_id, source=edge.start_node.element_id,
                     target=edge.end_node.element_id, relationship=edge.type,
                     properties=normalize(dict(edge)))
-    return EvidenceGraph(nodes=tuple(nodes[k] for k in sorted(nodes)),
-                         edges=tuple(edges[k] for k in sorted(edges)))
+    return (EvidenceGraph(nodes=tuple(nodes[k] for k in sorted(nodes)),
+                          edges=tuple(edges[k] for k in sorted(edges))) if nodes else None)
 
 
 def requested_scope(parameters):
@@ -127,7 +133,7 @@ class GraphRetriever:
                     notes=notes))
         raw = result['rows']
         total, observations = result['total'], result['observations']
-        graph = evidence_graph(raw) if raw and template_id == 'race_podium' else None
+        graph = evidence_graph(raw)
         rows = tuple(normalize({k: v for k, v in row.items() if not k.startswith('_')}) for row in raw)
         dates = [date.fromisoformat(row['Date']) for row in rows if 'Date' in row]
         dates += [date.fromisoformat(normalize(row[key])) for row in raw

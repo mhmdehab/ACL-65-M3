@@ -37,6 +37,9 @@ def main():
         support=PredictionSupportRetriever(driver,database=s.database)
         def run_public(case_id,name,p,fixture,bindings,marker='WHERE '):
             original=execution_query(name)
+            # Synthetic maps exercise reductions, not Neo4j relationship paths.
+            if name in {'fastest_pit_stops', 'grid_finish_gains'}:
+                bindings += ', null AS evidence'
             query=replace_input(original,marker,bindings)
             # Inject fixture values into the transaction only, not the trace parameters.
             original_execute=retriever._execute

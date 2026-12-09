@@ -1,0 +1,450 @@
+{
+  "timestamp": "2026-12-09T16:05:02.022667+00:00",
+  "passed": 15,
+  "cases": [
+    {
+      "parameters": {
+        "constructor_id": 131,
+        "start_year": null,
+        "end_year": null,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Mercedes",
+          "Entries": 652,
+          "GP_Points": 7730.639999999999,
+          "Podium_Finishes": 298,
+          "Podium_Races": 201,
+          "Races_With_Data": 317,
+          "Wins": 129
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Mercedes",
+          "GP_Points": 7730.64,
+          "Wins": 129,
+          "Podium_Finishes": 298,
+          "Podium_Races": 201,
+          "Entries": 652,
+          "Races_With_Data": 317
+        }
+      ],
+      "coverage_start": "1954-07-04",
+      "coverage_end": "2024-12-08"
+    },
+    {
+      "parameters": {
+        "constructor_id": 1,
+        "start_year": null,
+        "end_year": null,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "McLaren",
+          "Entries": 1923,
+          "GP_Points": 7022.5,
+          "Podium_Finishes": 508,
+          "Podium_Races": 409,
+          "Races_With_Data": 929,
+          "Wins": 185
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "McLaren",
+          "GP_Points": 7022.5,
+          "Wins": 185,
+          "Podium_Finishes": 508,
+          "Podium_Races": 409,
+          "Entries": 1923,
+          "Races_With_Data": 929
+        }
+      ],
+      "coverage_start": "1968-08-04",
+      "coverage_end": "2024-12-08"
+    },
+    {
+      "parameters": {
+        "constructor_id": 3,
+        "start_year": 1996,
+        "end_year": 1996,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Williams",
+          "Entries": 32,
+          "GP_Points": 175.0,
+          "Podium_Finishes": 21,
+          "Podium_Races": 14,
+          "Races_With_Data": 16,
+          "Wins": 12
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Williams",
+          "GP_Points": 175.0,
+          "Wins": 12,
+          "Podium_Finishes": 21,
+          "Podium_Races": 14,
+          "Entries": 32,
+          "Races_With_Data": 16
+        }
+      ],
+      "coverage_start": "1996-03-10",
+      "coverage_end": "1996-10-13"
+    },
+    {
+      "parameters": {
+        "constructor_id": 9,
+        "start_year": 2010,
+        "end_year": 2013,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Red Bull",
+          "Entries": 154,
+          "GP_Points": 2204.0,
+          "Podium_Finishes": 85,
+          "Podium_Races": 59,
+          "Races_With_Data": 77,
+          "Wins": 41
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Red Bull",
+          "GP_Points": 2204.0,
+          "Wins": 41,
+          "Podium_Finishes": 85,
+          "Podium_Races": 59,
+          "Entries": 154,
+          "Races_With_Data": 77
+        }
+      ],
+      "coverage_start": "2010-03-14",
+      "coverage_end": "2013-11-24"
+    },
+    {
+      "parameters": {
+        "constructor_id": 131,
+        "start_year": 2021,
+        "end_year": 2021,
+        "circuit_id": 9
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Podium_Races": 1,
+          "GP_Points": 40.0,
+          "Races_With_Data": 1,
+          "Constructor": "Mercedes",
+          "Entries": 2,
+          "Podium_Finishes": 2,
+          "Wins": 1
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Mercedes",
+          "GP_Points": 40.0,
+          "Wins": 1,
+          "Podium_Finishes": 2,
+          "Podium_Races": 1,
+          "Entries": 2,
+          "Races_With_Data": 1
+        }
+      ],
+      "coverage_start": "2021-07-18",
+      "coverage_end": "2021-07-18"
+    },
+    {
+      "parameters": {
+        "constructor_id": 6,
+        "start_year": 1950,
+        "end_year": 1965,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Ferrari",
+          "Entries": 499,
+          "GP_Points": 1049.27,
+          "Podium_Finishes": 155,
+          "Podium_Races": 89,
+          "Races_With_Data": 124,
+          "Wins": 39
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Ferrari",
+          "GP_Points": 1049.27,
+          "Wins": 39,
+          "Podium_Finishes": 155,
+          "Podium_Races": 89,
+          "Entries": 499,
+          "Races_With_Data": 124
+        }
+      ],
+      "coverage_start": "1950-05-21",
+      "coverage_end": "1965-10-24"
+    },
+    {
+      "parameters": {
+        "constructor_id": 15,
+        "start_year": 2023,
+        "end_year": 2023,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [],
+      "csv_expected": [],
+      "coverage_start": null,
+      "coverage_end": null
+    },
+    {
+      "parameters": {
+        "constructor_id": 210,
+        "start_year": 2021,
+        "end_year": 2021,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Haas F1 Team",
+          "Entries": 44,
+          "GP_Points": 0.0,
+          "Podium_Finishes": 0,
+          "Podium_Races": 0,
+          "Races_With_Data": 22,
+          "Wins": 0
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Haas F1 Team",
+          "GP_Points": 0.0,
+          "Wins": 0,
+          "Podium_Finishes": 0,
+          "Podium_Races": 0,
+          "Entries": 44,
+          "Races_With_Data": 22
+        }
+      ],
+      "coverage_start": "2021-03-28",
+      "coverage_end": "2021-12-12"
+    },
+    {
+      "parameters": {
+        "constructor_id": 37,
+        "start_year": 1976,
+        "end_year": 1976,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "March",
+          "Entries": 55,
+          "GP_Points": 19.0,
+          "Podium_Finishes": 1,
+          "Podium_Races": 1,
+          "Races_With_Data": 16,
+          "Wins": 1
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "March",
+          "GP_Points": 19.0,
+          "Wins": 1,
+          "Podium_Finishes": 1,
+          "Podium_Races": 1,
+          "Entries": 55,
+          "Races_With_Data": 16
+        }
+      ],
+      "coverage_start": "1976-01-25",
+      "coverage_end": "1976-10-24"
+    },
+    {
+      "parameters": {
+        "constructor_id": 32,
+        "start_year": null,
+        "end_year": null,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Team Lotus",
+          "Entries": 871,
+          "GP_Points": 995.0,
+          "Podium_Finishes": 114,
+          "Podium_Races": 104,
+          "Races_With_Data": 395,
+          "Wins": 45
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Team Lotus",
+          "GP_Points": 995.0,
+          "Wins": 45,
+          "Podium_Finishes": 114,
+          "Podium_Races": 104,
+          "Entries": 871,
+          "Races_With_Data": 395
+        }
+      ],
+      "coverage_start": "1958-05-18",
+      "coverage_end": "1994-11-13"
+    },
+    {
+      "parameters": {
+        "constructor_id": 205,
+        "start_year": null,
+        "end_year": null,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Lotus",
+          "Entries": 76,
+          "GP_Points": 0.0,
+          "Podium_Finishes": 0,
+          "Podium_Races": 0,
+          "Races_With_Data": 38,
+          "Wins": 0
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Lotus",
+          "GP_Points": 0.0,
+          "Wins": 0,
+          "Podium_Finishes": 0,
+          "Podium_Races": 0,
+          "Entries": 76,
+          "Races_With_Data": 38
+        }
+      ],
+      "coverage_start": "2010-03-14",
+      "coverage_end": "2011-11-27"
+    },
+    {
+      "parameters": {
+        "constructor_id": 208,
+        "start_year": null,
+        "end_year": null,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Constructor": "Lotus F1",
+          "Entries": 154,
+          "GP_Points": 706.0,
+          "Podium_Finishes": 25,
+          "Podium_Races": 20,
+          "Races_With_Data": 77,
+          "Wins": 2
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "Lotus F1",
+          "GP_Points": 706.0,
+          "Wins": 2,
+          "Podium_Finishes": 25,
+          "Podium_Races": 20,
+          "Entries": 154,
+          "Races_With_Data": 77
+        }
+      ],
+      "coverage_start": "2012-03-18",
+      "coverage_end": "2015-11-29"
+    },
+    {
+      "parameters": {
+        "constructor_id": 131,
+        "start_year": 1950,
+        "end_year": 1950,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [],
+      "csv_expected": [],
+      "coverage_start": null,
+      "coverage_end": null
+    },
+    {
+      "parameters": {
+        "constructor_id": 999999,
+        "start_year": null,
+        "end_year": null,
+        "circuit_id": null
+      },
+      "passed": true,
+      "rows": [],
+      "csv_expected": [],
+      "coverage_start": null,
+      "coverage_end": null
+    },
+    {
+      "parameters": {
+        "constructor_id": 1,
+        "start_year": 1950,
+        "end_year": 2019,
+        "circuit_id": 9
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Podium_Races": 22,
+          "GP_Points": 299.0,
+          "Races_With_Data": 41,
+          "Constructor": "McLaren",
+          "Entries": 87,
+          "Podium_Finishes": 26,
+          "Wins": 12
+        }
+      ],
+      "csv_expected": [
+        {
+          "Constructor": "McLaren",
+          "GP_Points": 299.0,
+          "Wins": 12,
+          "Podium_Finishes": 26,
+          "Podium_Races": 22,
+          "Entries": 87,
+          "Races_With_Data": 41
+        }
+      ],
+      "coverage_start": "1971-07-17",
+      "coverage_end": "2019-07-14"
+    }
+  ],
+  "graph_counts": [
+    51113,
+    163510
+  ],
+  "method": "Read-only Neo4j; independent source CSV comparison; repeated queries",
+  "source_sha256": {
+    "src/f1_assistant/retrieval/templates.py": "b5405174dadf746b917e7590b7b4c0d96d6c015cced9669763f06e3019e0b5ec",
+    "src/f1_assistant/retrieval/adapter.py": "7c74190b13dbf30cda9383c2ca6de73160eaeed0aedb92492d9dc626f46d5174"
+  }
+}

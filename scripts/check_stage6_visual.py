@@ -111,10 +111,17 @@ def main():
                 page.screenshot(path=str(destination / "desktop-form.png"), full_page=True)
                 page.get_by_role("button", name="Predict", exact=True).click()
                 page.get_by_text("Podium probability", exact=True).wait_for()
-                page.get_by_text("Observed historical outcome:", exact=False).wait_for()
+                page.get_by_text("Actual finish", exact=False).wait_for()
                 page.locator('[data-testid="stApp"][data-test-script-state="notRunning"]').wait_for(timeout=90000)
                 page.get_by_text("Podium probability", exact=True).scroll_into_view_if_needed()
                 check_layout("prediction results")
+                summary = page.locator('.prediction-summary').bounding_box()
+                chart = page.locator('.prediction-chart').bounding_box()
+                assert page.locator('.prediction-summary-row').count() == 4
+                assert abs(summary['y'] - chart['y']) <= 1
+                assert abs(summary['height'] - chart['height']) <= 1
+                heights = page.locator('.prediction-summary-row').evaluate_all('(cards) => cards.map(card => card.getBoundingClientRect().height)')
+                assert max(heights) - min(heights) <= 1
                 page.screenshot(path=str(destination / "desktop-prediction.png"), full_page=True)
                 print("Prediction screenshot saved", flush=True)
                 if not args.desktop_only:

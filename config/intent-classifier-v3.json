@@ -46,21 +46,21 @@
       "src/f1_assistant/evaluation/intent.py": "60a5c45b16978c3f32732ba49afb1a21552df67efa3fd9e0dd6e726b9c783d9c",
       "src/f1_assistant/evaluation/qa_gold.py": "2bf5057da1240ea31aca3b71d9b852cafb4f64ab0d26d8e3829f45866a2fde54",
       "src/f1_assistant/llm/fallbacks.py": "71389a068f0ac07589cb9738f28177fef6555eca667cc6c56673d533c5b917cd",
-      "src/f1_assistant/retrieval/adapter.py": "6ce8bec5d3f135eed6f67a211a59f9ef3b474c0c3e33909b2e4547ca074812a7",
-      "src/f1_assistant/retrieval/templates.py": "0e77761a2ffef0c9cf4108a1b9998b6d0b4610e560631e48cfda4695b2b8cd12",
+      "src/f1_assistant/retrieval/adapter.py": "4bd2495edce1c8f2a73a8e0fb1c8ddb33583dfecd44285eb2353eccb7b2d75e9",
+      "src/f1_assistant/retrieval/templates.py": "aa5be57ba085cffbaecf88c1f191573b15dcbb7ecbee652eb1693d8d3f134c0f",
       "config/intent-examples-v3.json": "124b0d7ed2f2e3a3ab51f6026d4d482ca33e7e0f1b166fd86a4a1a826b4d759b",
       "config/intent-catalog-v3.json": "adc54e13802e25e4844907e18da324bbfeb822281be01652d80ee3ab99742e6c",
       "src/f1_assistant/classification/scope_policy_v3.py": "fbb054937eb1acb82782fdd66c57e278ae7302be621d7909d3059d5897a9a766",
       "src/f1_assistant/classification/operations_v3.py": "0728eb792f65fbc9ad2384b5d0c26e1b830a221a2e22941cdfff2920bb6d3ba6",
       "src/f1_assistant/classification/prompt_v3.py": "b372590fe87ed2ea6f0d7f6faf39afb3aeca8eed18a49370de993def01403eb1",
-      "src/f1_assistant/retrieval/extended_templates.py": "574724f9cc4130e8e10f1bee647a1cdb02a1574689dfdbe116f6a34c35e40064",
+      "src/f1_assistant/retrieval/extended_templates.py": "fce029d3f47a40a4899480209ed8f443c5bac5f42331c076d8bb9383dc3f443a",
       "src/f1_assistant/entities/operation_profiles.py": "af56357056d40736d70a15b34b25b1b5afddce901bb7e067af5a7104bf19d73a",
       "src/f1_assistant/llm/extended_fallbacks.py": "a8930f1f2949a4d9cf3ba7e53e283ad865f4c8389c5f4bb5c28f2b7db69a0e8f",
       "src/f1_assistant/llm/evidence.py": "181a85216916f6897b187f7211e97f03a93e353bba919e753c4c0485497d85ff"
     },
     "threshold_provenance": "Inherited v1 development thresholds 0.70/0.01. No v3 heldout calibration or model selection."
   },
-  "frozen_sha256": "80c66991b12831d8fda9dd9b339d680c715fdd57735ba53127ff32cbedfb403e",
+  "frozen_sha256": "a23dada85e548fdf0e07afef82bfc8673fbc42e980c0145ffd2a9bc07e0131b2",
   "deployment": {
     "selected_classifier": "embeddings",
     "decided_by": "retain existing embeddings deployment before measuring frozen v3 test set",
@@ -101,6 +101,10 @@
     {
       "reason": "Template integration tests: retain the unambiguous teammate while clarifying the other surname; operation vocabulary is not treated as an unknown name.",
       "previous_frozen_sha256": "77c073ad05892b23c970cec20f7bb8754b6b7d3d7e12f55c27526fd1bad4060d"
+    },
+    {
+      "reason": "User requested broader retrieved subgraphs: real paths for record queries, representative entry paths for season participation and primary-team changes. Answer columns, classifier rules, examples, thresholds and frozen datasets unchanged.",
+      "previous_frozen_sha256": "80c66991b12831d8fda9dd9b339d680c715fdd57735ba53127ff32cbedfb403e"
     }
   ]
 }

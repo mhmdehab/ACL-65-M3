@@ -1,0 +1,61 @@
+{
+  "version": "intent-classifier-v1.1",
+  "frozen": {
+    "embedding": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "min_similarity": 0.7,
+      "min_margin": 0.01,
+      "equality": "inclusive: decided iff top >= min_similarity and margin >= min_margin",
+      "prototypes": "config/intent-examples-v1.json",
+      "classifier_version": "embeddings-v1"
+    },
+    "rules_version": "rules-v1",
+    "guard_version": "capability-guard-v1",
+    "normalization_version": "stage4-norm-v1",
+    "catalog": {
+      "source": "source_csv_snapshot",
+      "content_sha256": "1e4679d36b204b0c4a2fab1e48e5b868194885c3f321c6377ac8519ce3fb4238"
+    },
+    "index_identity": "af8859139b9650409afbd13d9b804778fae6328a57377cca6c5902e5f60688a7",
+    "calibration_run": "evaluation/results/stage4/calibration-v1/calibration.json",
+    "artifact_sha256": {
+      "src/f1_assistant/contracts.py": "217912200a4b6672af73a4447916d44372b3477e5d17758ac9c0c56563794e70",
+      "src/f1_assistant/retrieval/templates.py": "f77852601bdd5849dee83f6082a16aa9a7b0eec07d9feb4b5854daa22a43ab71",
+      "src/f1_assistant/evaluation/entity_suite.py": "d634fa1d4d6a2c774267f2ef3aab03e03f076ab208efe3a9f2c261efa9f39772",
+      "src/f1_assistant/evaluation/qa_gold.py": "99daa69d5cc1b8a2491aad82b3e554b181a0e31e37b6a0b096bd45a718213515",
+      "evaluation/datasets/entity-component-v1.json": "835ef13c83de20f3fabc6324069cfb93b6c5aa4421854c82eb584bcb11ea03fe",
+      "src/f1_assistant/classification/deployment.py": "088d3ed4279d71d86c3195bc3beffda6ff6c22fd0b2096ba53288dc54803a050",
+      "src/f1_assistant/classification/capabilities.py": "f16f5c980b5b81bf86cf5ec9e52507dcb033f4d7951b702a328d38fa14630f84",
+      "src/f1_assistant/classification/rules.py": "9dd1957e162d9cd1e9033e439c740b099aa93a3a4be49157959dda0d976ca7b6",
+      "src/f1_assistant/classification/embeddings.py": "5aab8d6bda8739262b6b6adb3bf38c3978d5dfe779c3f569235c7794650c9a72",
+      "src/f1_assistant/classification/understanding.py": "f3048670d74f47cf7052562d74b079cfa2a4ab14a1507f801742a4ec945961e4",
+      "src/f1_assistant/entities/normalization.py": "52f51c020088ffe424b3dbd037b79689b1416e033947e1f9ea6b2dbf4d9ab5c9",
+      "src/f1_assistant/entities/index.py": "6f7e7012d16d9a453aa9ffc531b453d95c56a76fabad42b75362429e84f832ac",
+      "src/f1_assistant/entities/analysis.py": "92637e0a46b87cbeba8e99d00c4b18a2598565d890adad320f2c3ac67c588fc8",
+      "src/f1_assistant/entities/temporal.py": "6cb9d3e9264f2492311cd6c88a90c7b7beff05e84022409ba2b5e369e5cfe0d9",
+      "src/f1_assistant/entities/catalog.py": "8b0e8d2fdf67557852de96e940adaae0783458fd3c7c8db1ea960d9767497998",
+      "src/f1_assistant/entities/resolver.py": "4936acfd9baa2f4e719cccf03b1c3c4358615306d34d9a4eeed443d066d0f401",
+      "src/f1_assistant/entities/parameters.py": "ca49b94fb8ab197193c6bb93d6cbbbbc3274dcdc8d6a2ad4c4a1a2f191dd0e56",
+      "src/f1_assistant/evaluation/intent.py": "6403c7a700fc91983e6de6e1740851e31c3da65b074b64198f25a28d8a40f970",
+      "config/entity-aliases.json": "a5f7e91d1883b86ec796b98ba65844fc27d026731c8ddf8cf23c252289539731",
+      "config/intent-examples-v1.json": "6667b757fb375ea020564d829c99c891be0e44cf599bfbba0f29acc0921e3e98",
+      "config/embedding-model.json": "113b8992aa53a363db5febcfbee99cad9ac10c0b767a497136770419678a11ac",
+      "evaluation/datasets/intent-development-v1.json": "dc80c8c4c7412e40198440adae1d2386ed31d66a940892f0626a50dd1bc0598a",
+      "evaluation/datasets/intent-heldout-v1.json": "a876c30f51ccf88463b1d23ebac1f25b0c3257ac23e71be8d11bb6579fd60aa2",
+      "scripts/stage4.py": "f4bf6594da3f3378de5a836c605b09f3600385a6a23255014e8f5b4e54d2541b"
+    }
+  },
+  "frozen_sha256": "612d86241bf2657619332816f172883fac96091ef7f54d8ff34f27aa2fa0f8b2",
+  "deployment": {
+    "selected_classifier": "embeddings",
+    "decided_by": "correct",
+    "evidence": "evaluation/results/stage4/heldout-v1/deployment.json",
+    "decided_utc": "2026-12-06T18:29:38.422633+00:00"
+  },
+  "runtime_patch": {
+    "id": "driver-statistics-v1",
+    "description": "Explicit win-count routing and circuit-filtered totals over year ranges. Original classifier comparison metrics predate this patch. Year-range fix: between no longer triggers the betting guard; Unicode range dashes are normalized.",
+    "graph_capture": "evaluation/results/qa-gold-v2.json"
+  }
+}

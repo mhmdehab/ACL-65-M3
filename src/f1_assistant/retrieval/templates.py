@@ -98,37 +98,39 @@ RETURN race.name AS Race, toString(race.date) AS Date,
 ORDER BY Finish, d.driverId, c.constructorId, r.resultId LIMIT 101
 ''', ('race_id',)),
     'grid_finish_gains': Template('''
-MATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id})
+MATCH evidence=(d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race {raceId: $race_id})
 WHERE r.grid > 0 AND r.positionOrder > 0
   AND ($driver_id IS NULL OR d.driverId = $driver_id)
-WITH d, r, r.grid - r.positionOrder AS gain
+WITH d, r, evidence, r.grid - r.positionOrder AS gain
 ORDER BY gain DESC, d.driverId, r.resultId
 WITH collect({Driver: d.forename + ' ' + d.surname, Grid: r.grid,
-              Finish: r.positionOrder, Places_Gained: gain}) AS records, max(gain) AS best
+              Finish: r.positionOrder, Places_Gained: gain, path: evidence}) AS records, max(gain) AS best
 UNWIND records AS row
 WITH row, best WHERE NOT $extreme_only OR row.Places_Gained = best
-RETURN row.Driver AS Driver, row.Grid AS Grid, row.Finish AS Finish, row.Places_Gained AS Places_Gained
+RETURN row.Driver AS Driver, row.Grid AS Grid, row.Finish AS Finish, row.Places_Gained AS Places_Gained,
+       row.path AS _evidence_path
 ORDER BY Places_Gained DESC, Driver, Grid, Finish LIMIT 101
 ''', ('race_id',), ('driver_id', 'extreme_only'), ('Grid 0 is excluded; gains use race classification, not qualifying.',)),
     'fastest_pit_stops': Template('''
-MATCH (d:Driver)<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(:Race {raceId: $race_id})
+MATCH evidence=(d:Driver)<-[:BY_DRIVER]-(p:PitStop)-[:FOR_RACE]->(:Race {raceId: $race_id})
 WHERE p.milliseconds > 0 AND ($driver_id IS NULL OR d.driverId = $driver_id)
-WITH d, p ORDER BY p.milliseconds, d.driverId, p.stop, p.eventId
+WITH d, p, evidence ORDER BY p.milliseconds, d.driverId, p.stop, p.eventId
 WITH collect({Driver: d.forename + ' ' + d.surname, Stop: p.stop,
-              Lap: p.lap, Recorded_Duration_ms: p.milliseconds}) AS records,
+              Lap: p.lap, Recorded_Duration_ms: p.milliseconds, path: evidence}) AS records,
      min(p.milliseconds) AS best
 UNWIND records AS row
 WITH row, best WHERE NOT $extreme_only OR row.Recorded_Duration_ms = best
 RETURN row.Driver AS Driver, row.Stop AS Stop, row.Lap AS Lap,
-       row.Recorded_Duration_ms AS Recorded_Duration_ms
+       row.Recorded_Duration_ms AS Recorded_Duration_ms, row.path AS _evidence_path
 ORDER BY Recorded_Duration_ms, Driver, Stop, Lap LIMIT 101
 ''', ('race_id',), ('driver_id', 'extreme_only'), ('Recorded duration is milliseconds, not stationary tyre-change time.',)),
     'season_drivers': Template('''
-MATCH (d:Driver)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(:Season {year: $season})
+MATCH evidence=(d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(race:Race)-[:IN_SEASON]->(:Season {year: $season})
+WITH d, race, r, evidence ORDER BY race.date, race.raceId, r.resultId
 RETURN d.driverId AS Driver_ID, d.forename + ' ' + d.surname AS Driver,
-       count(DISTINCT race) AS GP_Entries
+       count(DISTINCT race) AS GP_Entries, head(collect(evidence)) AS _evidence_path
 ORDER BY Driver, Driver_ID LIMIT 101
-''', ('season',)),
+''', ('season',), notes=('The subgraph shows one representative race entry per driver; GP_Entries counts all recorded races in the season.',)),
 })
 
 from .extended_templates import build_templates

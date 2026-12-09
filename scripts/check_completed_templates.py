@@ -182,6 +182,27 @@ def main():
                     try:
                         oracle.verify(template,response.parameters,result.rows)
                         record['csv_oracle']='passed'
+                        graphical = template in {'race_finisher', 'qualifying_pole', 'race_fastest_lap', 'season_team_changes'}
+                        has_records = any(row.get('Driver') for row in result.rows)
+                        assert bool(result.graph) == (graphical and has_records)
+                        if result.graph:
+                            nodes = {node.key: node for node in result.graph.nodes}
+                            expected_drivers = {row['Driver'] for row in result.rows}
+                            actual_drivers = {node.properties['forename']+' '+node.properties['surname']
+                                              for node in nodes.values() if 'Driver' in node.labels}
+                            assert actual_drivers == expected_drivers
+                            event_label = 'Qualifying' if template == 'qualifying_pole' else 'Result'
+                            for edge in result.graph.edges:
+                                source_label = 'Race' if edge.relationship == 'IN_SEASON' else event_label
+                                assert source_label in nodes[edge.source].labels
+                                target_label = {'BY_DRIVER':'Driver', 'FOR_RACE':'Race',
+                                                'FOR_CONSTRUCTOR':'Constructor', 'IN_SEASON':'Season'}[edge.relationship]
+                                assert target_label in nodes[edge.target].labels
+                            if template == 'season_team_changes':
+                                assert {n.properties['year'] for n in nodes.values() if 'Season' in n.labels} == {response.parameters['season_a'], response.parameters['season_b']}
+                            else:
+                                assert {n.properties['raceId'] for n in nodes.values() if 'Race' in n.labels} == {response.parameters['race_id']}
+                            record['subgraph'] = dict(nodes=len(nodes), edges=len(result.graph.edges), verified=True)
                     except AssertionError as exc:
                         record.update(passed=False,csv_oracle='failed',mismatch=str(exc))
             records.append(record)

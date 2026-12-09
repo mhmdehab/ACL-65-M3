@@ -7,6 +7,12 @@ The two reported questions now retrieve graph facts and produce grounded answers
 
 All eight public graph intent families now have executable Cypher for their catalogued sub-questions. There are **27 registered public retrieval templates: the original ten (including two helpers/replay templates) plus 17 new operations**. The two remaining public labels retain their existing routes: out_of_scope refuses without querying absent data, and podium_prediction uses the saved M1 models and pre-race support queries. No placeholder Cypher is used for those routes.
 
+The **Evidence & query** expander displays actual retrieved subgraphs for `race_podium`, `race_finisher`, `qualifying_pole`, `race_fastest_lap`, `grid_finish_gains`, `fastest_pit_stops`, `season_drivers`, and `season_team_changes`. Each includes a drawing, node and edge tables, and relationship statements. Paths travel with the displayed rows and are excluded from the answer's scalar columns; aggregate counts, averages, rates and comparisons remain values/tables. Season participation shows one representative race entry per driver; team changes show one entry for each selected primary constructor and season. Both scopes are labeled explicitly, and their totals still use all matching records. No relationships are inferred from matching names.
+
+The broader subgraphs were checked against the live database and source CSVs: 45 base retrieval cases, 24 extended-template cases ([report](../evaluation/results/subgraph-template-verified.json)), and 13 synthetic reduction edge cases. Classifier rules, prototypes, thresholds and frozen test data were unchanged; the v3 deployment manifest records updated retrieval implementation hashes.
+
+Generation evaluation now uses the fresh `evaluation/results/qa-gold-v5.json` capture for the same 44 QA cases, with current query paths and provenance. Earlier captures are preserved.
+
 | Public intent | Available templates |
 |---|---|
 | driver_season_summary | driver_season_summary, driver_statistics; driver_podiums for one-season podiums; driver_biography for birth/nationality facts |

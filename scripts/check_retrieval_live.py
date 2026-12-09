@@ -165,16 +165,25 @@ def main():
             assert sorted(map(to_json, actual.rows)) == sorted(map(to_json, expected[:100])), (name, params)
             assert actual.scope.total_matching_rows == len(expected)
             assert actual.scope.truncated == (len(expected)>100)
-            assert (actual.graph is not None) == (name=='race_podium' and bool(expected))
+            graph_templates = {'race_podium', 'grid_finish_gains', 'fastest_pit_stops', 'season_drivers'}
+            assert (actual.graph is not None) == (name in graph_templates and bool(expected))
             if actual.graph:
                 nodes = {n.key: n for n in actual.graph.nodes}
-                assert len([n for n in nodes.values() if 'Result' in n.labels]) == len(actual.rows)
-                assert len(actual.graph.edges) == 3 * len(actual.rows)
+                event_label = 'PitStop' if name == 'fastest_pit_stops' else 'Result'
+                assert len([n for n in nodes.values() if event_label in n.labels]) == len(actual.rows)
+                expected_edges = (3 if name == 'race_podium' else 2) * len(actual.rows)
+                if name == 'season_drivers':
+                    expected_edges += len([n for n in nodes.values() if 'Race' in n.labels])
+                assert len(actual.graph.edges) == expected_edges
                 targets = {'BY_DRIVER': 'Driver', 'FOR_RACE': 'Race', 'FOR_CONSTRUCTOR': 'Constructor'}
+                targets['IN_SEASON'] = 'Season'
                 for edge in actual.graph.edges:
-                    assert 'Result' in nodes[edge.source].labels
+                    assert ('Race' if edge.relationship == 'IN_SEASON' else event_label) in nodes[edge.source].labels
                     assert targets[edge.relationship] in nodes[edge.target].labels
-                assert {n.properties['raceId'] for n in nodes.values() if 'Race' in n.labels} == {params['race_id']}
+                if name == 'season_drivers':
+                    assert {n.properties['year'] for n in nodes.values() if 'Season' in n.labels} == {params['season']}
+                else:
+                    assert {n.properties['raceId'] for n in nodes.values() if 'Race' in n.labels} == {params['race_id']}
             if name == 'fastest_pit_stops' and params.get('race_id') in (961,970,1058) and params.get('extreme_only'):
                 assert len(actual.rows) == 2, 'Real minimum-duration ties must both survive'
             if name == 'constructor_season_points' and params == dict(constructor_id=210,season=2021):
