@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "frozen_before_scoring": true,
+  "sha256": {
+    "evaluation/datasets/intent-heldout-v3.json": "d7db6046e2d777d2ceef556c8a95aae21fce8bd2852ad7ef86513d067ccb3401",
+    "config/intent-examples-v3.json": "124b0d7ed2f2e3a3ab51f6026d4d482ca33e7e0f1b166fd86a4a1a826b4d759b",
+    "config/intent-catalog-v3.json": "adc54e13802e25e4844907e18da324bbfeb822281be01652d80ee3ab99742e6c",
+    "config/intent-examples-v1.json": "6667b757fb375ea020564d829c99c891be0e44cf599bfbba0f29acc0921e3e98",
+    "config/intent-examples-v2.json": "d0b5342a84e28b4fa8e6aff877c2dad69301aaba45cd491c14814221c00c3379"
+  },
+  "amendments": [],
+  "policy": "Keep tests unchanged after viewing scores. Append amendment records with reason, old/new hash and first affected run if a correction is essential."
+}

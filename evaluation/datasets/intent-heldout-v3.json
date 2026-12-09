@@ -1,0 +1,1182 @@
+{
+  "schema_version": 3,
+  "dataset_id": "intent-heldout-v3",
+  "split": "heldout",
+  "frozen": true,
+  "provenance": "Agent-authored separately from prototypes before first v3 scoring. No result-driven edits permitted without amendment log.",
+  "items": [
+    {
+      "id": "v3-driver_season_summary-01",
+      "text": "What GP point total belongs to Ascari for 1953?",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_points",
+      "tags": [
+        "season_points"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-02",
+      "text": "1969 stewart points tally",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_points",
+      "tags": [
+        "season_points"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-03",
+      "text": "I'd like the points credited to Hulkenberg in 2019",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_points",
+      "tags": [
+        "season_points"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-04",
+      "text": "How many victories are recorded for Andretti in 1978?",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_wins",
+      "tags": [
+        "season_wins"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-05",
+      "text": "1992 Patrese race win count",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_wins",
+      "tags": [
+        "season_wins"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-06",
+      "text": "Did Ricciardo win any GPs during 2014",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_wins",
+      "tags": [
+        "season_wins"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-07",
+      "text": "List the number of top-three finishes earned by Hunt in 1976",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_podiums",
+      "tags": [
+        "season_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-08",
+      "text": "bottas 2017 season podium total",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_podiums",
+      "tags": [
+        "season_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-09",
+      "text": "What is Gasly's podium tally for 2020?",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_podiums",
+      "tags": [
+        "season_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-10",
+      "text": "How often did Brabham enter a race during 1966?",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_entries",
+      "tags": [
+        "season_entries"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-11",
+      "text": "Give me the number of GP entries for Kubica in 2010",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_entries",
+      "tags": [
+        "season_entries"
+      ]
+    },
+    {
+      "id": "v3-driver_season_summary-12",
+      "text": "tsunoda races entered 2024",
+      "gold_label": "driver_season_summary",
+      "subquestion": "season_entries",
+      "tags": [
+        "season_entries"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-01",
+      "text": "Over all available seasons, what is Reutemann's podium tally?",
+      "gold_label": "driver_podiums",
+      "subquestion": "career_podiums",
+      "tags": [
+        "career_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-02",
+      "text": "Has Maldonado ever recorded a top three finish?",
+      "gold_label": "driver_podiums",
+      "subquestion": "career_podiums",
+      "tags": [
+        "career_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-03",
+      "text": "schumacher lifetime podiums",
+      "gold_label": "driver_podiums",
+      "subquestion": "career_podiums",
+      "tags": [
+        "career_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-04",
+      "text": "Between 2004 and 2007, how many podium results went to Heidfeld?",
+      "gold_label": "driver_podiums",
+      "subquestion": "range_podiums",
+      "tags": [
+        "range_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-05",
+      "text": "patrese top three count 1988 through 1991",
+      "gold_label": "driver_podiums",
+      "subquestion": "range_podiums",
+      "tags": [
+        "range_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-06",
+      "text": "Before the 2019 season, how often had Mansell won at Silverstone?",
+      "gold_label": "driver_podiums",
+      "subquestion": "circuit_wins",
+      "tags": [
+        "circuit_wins"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-07",
+      "text": "prost victories at interlagos across all years",
+      "gold_label": "driver_podiums",
+      "subquestion": "circuit_wins",
+      "tags": [
+        "circuit_wins"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-08",
+      "text": "Count wins at Monaco for Alonso after 2004",
+      "gold_label": "driver_podiums",
+      "subquestion": "circuit_wins",
+      "tags": [
+        "circuit_wins"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-09",
+      "text": "How many podium appearances did Coulthard make at Barcelona?",
+      "gold_label": "driver_podiums",
+      "subquestion": "circuit_podiums",
+      "tags": [
+        "circuit_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-10",
+      "text": "berger top three finishes at hockenheim",
+      "gold_label": "driver_podiums",
+      "subquestion": "circuit_podiums",
+      "tags": [
+        "circuit_podiums"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-11",
+      "text": "At Estoril, what finishing position did Senna average?",
+      "gold_label": "driver_podiums",
+      "subquestion": "circuit_average_finish",
+      "tags": [
+        "circuit_average_finish"
+      ]
+    },
+    {
+      "id": "v3-driver_podiums-12",
+      "text": "mean finish for Webber in Shanghai",
+      "gold_label": "driver_podiums",
+      "subquestion": "circuit_average_finish",
+      "tags": [
+        "circuit_average_finish"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-01",
+      "text": "What GP point total belongs to Vanwall for 1958?",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_points",
+      "tags": [
+        "constructor_points"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-02",
+      "text": "1982 renault points tally",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_points",
+      "tags": [
+        "constructor_points"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-03",
+      "text": "I'd like the points credited to redbull in 2019",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_points",
+      "tags": [
+        "constructor_points"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-04",
+      "text": "How many victories are recorded for Brabham in 1966?",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_wins",
+      "tags": [
+        "constructor_wins"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-05",
+      "text": "1992 benetton race win count",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_wins",
+      "tags": [
+        "constructor_wins"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-06",
+      "text": "Did Brawn win any GPs during 2009",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_wins",
+      "tags": [
+        "constructor_wins"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-07",
+      "text": "Count Sauber driver podium finishes over 2007 through 2009",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_podiums",
+      "tags": [
+        "constructor_podiums"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-08",
+      "text": "mercedes amg podium results from 2017 until 2019",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_podiums",
+      "tags": [
+        "constructor_podiums"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-09",
+      "text": "How often did Ligier finish in the top three in its recorded history?",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_podiums",
+      "tags": [
+        "constructor_podiums"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-10",
+      "text": "For Jordan in 1999, what fraction of entries have a classified finish?",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_reliability",
+      "tags": [
+        "constructor_reliability"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-11",
+      "text": "measure mclaren reliability across 2001 through 2005",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_reliability",
+      "tags": [
+        "constructor_reliability"
+      ]
+    },
+    {
+      "id": "v3-constructor_performance-12",
+      "text": "How reliably did Tyrrell finish between 1970 and 1973?",
+      "gold_label": "constructor_performance",
+      "subquestion": "constructor_reliability",
+      "tags": [
+        "constructor_reliability"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-01",
+      "text": "Among shared-team races, who placed ahead more: Jones or Reutemann?",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_ahead",
+      "tags": [
+        "teammate_ahead"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-02",
+      "text": "At Ferrari did Alesi beat Berger on finishing order more often?",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_ahead",
+      "tags": [
+        "teammate_ahead"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-03",
+      "text": "massa bottas compare finishes as teammates",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_ahead",
+      "tags": [
+        "teammate_ahead"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-04",
+      "text": "Give the shared race count for Fisichella and Kovalainen",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_shared",
+      "tags": [
+        "teammate_shared"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-05",
+      "text": "How many GPs had both Trulli and Schumacher driving for Toyota?",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_shared",
+      "tags": [
+        "teammate_shared"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-06",
+      "text": "peterson andretti races together in the same team",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_shared",
+      "tags": [
+        "teammate_shared"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-07",
+      "text": "For shared races at McLaren, compare Coulthard and Hakkinen GP scores",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_points",
+      "tags": [
+        "teammate_points"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-08",
+      "text": "Which teammate collected more points, Gasly or Tsunoda?",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_points",
+      "tags": [
+        "teammate_points"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-09",
+      "text": "Kubica versus Heidfeld points when paired in one team",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_points",
+      "tags": [
+        "teammate_points"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-10",
+      "text": "Limit the team-mate comparison of Villeneuve and Pironi to 1982",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_season",
+      "tags": [
+        "teammate_season"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-11",
+      "text": "alonso vandoorne head to head season 2017",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_season",
+      "tags": [
+        "teammate_season"
+      ]
+    },
+    {
+      "id": "v3-teammate_head_to_head-12",
+      "text": "How did teammates Russell and Bottas compare in 2020?",
+      "gold_label": "teammate_head_to_head",
+      "subquestion": "teammate_season",
+      "tags": [
+        "teammate_season"
+      ]
+    },
+    {
+      "id": "v3-race_podium-01",
+      "text": "Which driver won at Buenos Aires in 1956?",
+      "gold_label": "race_podium",
+      "subquestion": "race_winner",
+      "tags": [
+        "race_winner"
+      ]
+    },
+    {
+      "id": "v3-race_podium-02",
+      "text": "1968 belgian GP victor",
+      "gold_label": "race_podium",
+      "subquestion": "race_winner",
+      "tags": [
+        "race_winner"
+      ]
+    },
+    {
+      "id": "v3-race_podium-03",
+      "text": "Who took first place in the 2013 Indian Grand Prix",
+      "gold_label": "race_podium",
+      "subquestion": "race_winner",
+      "tags": [
+        "race_winner"
+      ]
+    },
+    {
+      "id": "v3-race_podium-04",
+      "text": "Name the top 3 finishers from the 1995 Pacific GP",
+      "gold_label": "race_podium",
+      "subquestion": "race_podium",
+      "tags": [
+        "race_podium"
+      ]
+    },
+    {
+      "id": "v3-race_podium-05",
+      "text": "I want the podium order at Istanbul in 2010",
+      "gold_label": "race_podium",
+      "subquestion": "race_podium",
+      "tags": [
+        "race_podium"
+      ]
+    },
+    {
+      "id": "v3-race_podium-06",
+      "text": "Who came home on the podium at the 2022 Dutch GP?",
+      "gold_label": "race_podium",
+      "subquestion": "race_podium",
+      "tags": [
+        "race_podium"
+      ]
+    },
+    {
+      "id": "v3-race_podium-07",
+      "text": "Identify the P8 finisher at the 2017 Spanish Grand Prix",
+      "gold_label": "race_podium",
+      "subquestion": "race_position",
+      "tags": [
+        "race_position"
+      ]
+    },
+    {
+      "id": "v3-race_podium-08",
+      "text": "Who was classified fifth in the 2004 French GP?",
+      "gold_label": "race_podium",
+      "subquestion": "race_position",
+      "tags": [
+        "race_position"
+      ]
+    },
+    {
+      "id": "v3-race_podium-09",
+      "text": "In which country and city can I find the Buddh circuit?",
+      "gold_label": "race_podium",
+      "subquestion": "circuit_location",
+      "tags": [
+        "circuit_location"
+      ]
+    },
+    {
+      "id": "v3-race_podium-10",
+      "text": "estoril circuit location please",
+      "gold_label": "race_podium",
+      "subquestion": "circuit_location",
+      "tags": [
+        "circuit_location"
+      ]
+    },
+    {
+      "id": "v3-race_podium-11",
+      "text": "What is the total of recorded Grands Prix hosted at Adelaide?",
+      "gold_label": "race_podium",
+      "subquestion": "circuit_race_count",
+      "tags": [
+        "circuit_race_count"
+      ]
+    },
+    {
+      "id": "v3-race_podium-12",
+      "text": "How often has the graph recorded a race at Sepang?",
+      "gold_label": "race_podium",
+      "subquestion": "circuit_race_count",
+      "tags": [
+        "circuit_race_count"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-01",
+      "text": "Which driver improved most from starting grid to result at the 2014 German GP?",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "race_gain",
+      "tags": [
+        "race_gain"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-02",
+      "text": "largest positions gained at suzuka 2007",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "race_gain",
+      "tags": [
+        "race_gain"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-03",
+      "text": "How many grid places did Perez recover at Sakhir in 2020?",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "driver_gain",
+      "tags": [
+        "driver_gain"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-04",
+      "text": "Compare Ocon's grid and finish in the 2023 Las Vegas GP",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "driver_gain",
+      "tags": [
+        "driver_gain"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-05",
+      "text": "Name the qualifying pole winner for the 2011 Korean Grand Prix",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "race_pole",
+      "tags": [
+        "race_pole"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-06",
+      "text": "who took pole in austin 2015",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "race_pole",
+      "tags": [
+        "race_pole"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-07",
+      "text": "Which driver tops the recorded pole count for 1998?",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "season_poles",
+      "tags": [
+        "season_poles"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-08",
+      "text": "2009 qualifying poles leaderboard",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "season_poles",
+      "tags": [
+        "season_poles"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-09",
+      "text": "Across available qualifying records who secured pole most often?",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "career_poles",
+      "tags": [
+        "career_poles"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-10",
+      "text": "Hamilton all recorded poles total",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "career_poles",
+      "tags": [
+        "career_poles"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-11",
+      "text": "Count Sainz qualifying sessions with a Q3 time during 2019",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "q3_recorded",
+      "tags": [
+        "q3_recorded"
+      ]
+    },
+    {
+      "id": "v3-grid_finish_gains-12",
+      "text": "How often is a q3 time recorded for Stroll in 2023?",
+      "gold_label": "grid_finish_gains",
+      "subquestion": "q3_recorded",
+      "tags": [
+        "q3_recorded"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-01",
+      "text": "At the 2017 Mexican GP, whose pit visit had the minimum recorded time?",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_fastest",
+      "tags": [
+        "pit_fastest"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-02",
+      "text": "quickest pitstop in budapest 2015",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_fastest",
+      "tags": [
+        "pit_fastest"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-03",
+      "text": "Find the shortest pit-lane stop from the 2024 Singapore GP",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_fastest",
+      "tags": [
+        "pit_fastest"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-04",
+      "text": "Whose recorded pit visit lasted the longest in Bahrain 2016?",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_slowest",
+      "tags": [
+        "pit_slowest"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-05",
+      "text": "maximum pit stop duration for the 2018 German Grand Prix",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_slowest",
+      "tags": [
+        "pit_slowest"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-06",
+      "text": "find slowest pitstop suzuka 2014",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_slowest",
+      "tags": [
+        "pit_slowest"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-07",
+      "text": "Give each of Ricciardo's pit visits at the 2021 Italian GP",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_driver_list",
+      "tags": [
+        "pit_driver_list"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-08",
+      "text": "Which laps and durations appear for Bottas stops at Sochi 2019?",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_driver_list",
+      "tags": [
+        "pit_driver_list"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-09",
+      "text": "kimi pitstops at spa 2012",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_driver_list",
+      "tags": [
+        "pit_driver_list"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-10",
+      "text": "Divide the total pit stops at Monza 2020 by the number of drivers entered",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_average_count",
+      "tags": [
+        "pit_average_count"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-11",
+      "text": "How many stops per entered driver on average in Monaco 2022?",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_average_count",
+      "tags": [
+        "pit_average_count"
+      ]
+    },
+    {
+      "id": "v3-fastest_pit_stops-12",
+      "text": "mean number of stops at the 1964 British GP counting drivers with none",
+      "gold_label": "fastest_pit_stops",
+      "subquestion": "pit_average_count",
+      "tags": [
+        "pit_average_count"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-01",
+      "text": "Who appears among the drivers that entered the 1961 season?",
+      "gold_label": "season_drivers",
+      "subquestion": "season_entry_list",
+      "tags": [
+        "season_entry_list"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-02",
+      "text": "Give the roster of drivers with entries during 2002",
+      "gold_label": "season_drivers",
+      "subquestion": "season_entry_list",
+      "tags": [
+        "season_entry_list"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-03",
+      "text": "show 2024 drivers list",
+      "gold_label": "season_drivers",
+      "subquestion": "season_entry_list",
+      "tags": [
+        "season_entry_list"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-04",
+      "text": "On GP points alone, which driver heads the 1979 totals?",
+      "gold_label": "season_drivers",
+      "subquestion": "season_gp_leader",
+      "tags": [
+        "season_gp_leader"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-05",
+      "text": "Find the 2021 points leader using only Grand Prix results",
+      "gold_label": "season_drivers",
+      "subquestion": "season_gp_leader",
+      "tags": [
+        "season_gp_leader"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-06",
+      "text": "Who is first by summed race points in 2015 excluding sprint results?",
+      "gold_label": "season_drivers",
+      "subquestion": "season_gp_leader",
+      "tags": [
+        "season_gp_leader"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-07",
+      "text": "Compare 2012 with 2013 and name drivers whose primary constructor changed",
+      "gold_label": "season_drivers",
+      "subquestion": "season_team_changes",
+      "tags": [
+        "season_team_changes"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-08",
+      "text": "Which returning drivers switched their main team from 1989 to 1990?",
+      "gold_label": "season_drivers",
+      "subquestion": "season_team_changes",
+      "tags": [
+        "season_team_changes"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-09",
+      "text": "team changes between seasons 2022 2023",
+      "gold_label": "season_drivers",
+      "subquestion": "season_team_changes",
+      "tags": [
+        "season_team_changes"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-10",
+      "text": "How many recorded races make up 1970?",
+      "gold_label": "season_drivers",
+      "subquestion": "season_race_count",
+      "tags": [
+        "season_race_count"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-11",
+      "text": "1954 grand prix count",
+      "gold_label": "season_drivers",
+      "subquestion": "season_race_count",
+      "tags": [
+        "season_race_count"
+      ]
+    },
+    {
+      "id": "v3-season_drivers-12",
+      "text": "Give the number of races run during the 2008 season",
+      "gold_label": "season_drivers",
+      "subquestion": "season_race_count",
+      "tags": [
+        "season_race_count"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-01",
+      "text": "Fetch the steering trace from Verstappen's opening lap",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_telemetry",
+      "tags": [
+        "unavailable_telemetry"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-02",
+      "text": "What throttle percentage did Piastri apply in turn seven?",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_telemetry",
+      "tags": [
+        "unavailable_telemetry"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-03",
+      "text": "Show the brake pedal pressure data for Gasly",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_telemetry",
+      "tags": [
+        "unavailable_telemetry"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-04",
+      "text": "Were the tyres on Ricciardo's car hard or medium at lap twenty?",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_tyres",
+      "tags": [
+        "unavailable_tyres"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-05",
+      "text": "Which compound was fitted to Bottas before the safety car?",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_tyres",
+      "tags": [
+        "unavailable_tyres"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-06",
+      "text": "Give the cold tyre pressures used by Aston Martin",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_tyres",
+      "tags": [
+        "unavailable_tyres"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-07",
+      "text": "What annual salary did Hakkinen receive at McLaren?",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_business",
+      "tags": [
+        "unavailable_business"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-08",
+      "text": "How valuable is Ferrari's sponsorship agreement?",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_business",
+      "tags": [
+        "unavailable_business"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-09",
+      "text": "I'd like to read Piastri's contract termination clauses",
+      "gold_label": "out_of_scope",
+      "subquestion": "unavailable_business",
+      "tags": [
+        "unavailable_business"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-10",
+      "text": "How can I bake a chocolate cake?",
+      "gold_label": "out_of_scope",
+      "subquestion": "non_f1",
+      "tags": [
+        "non_f1"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-11",
+      "text": "Calculate the square root of 625",
+      "gold_label": "out_of_scope",
+      "subquestion": "non_f1",
+      "tags": [
+        "non_f1"
+      ]
+    },
+    {
+      "id": "v3-out_of_scope-12",
+      "text": "Who is the president of Brazil?",
+      "gold_label": "out_of_scope",
+      "subquestion": "non_f1",
+      "tags": [
+        "non_f1"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-01",
+      "text": "Starting P7, what podium probability would you give Sainz?",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_grid",
+      "tags": [
+        "prediction_grid"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-02",
+      "text": "Forecast Hulkenberg making the podium from the front row",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_grid",
+      "tags": [
+        "prediction_grid"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-03",
+      "text": "grid 12 only, estimate podium probability",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_grid",
+      "tags": [
+        "prediction_grid"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-04",
+      "text": "For a Williams driver, estimate the chance of a top-three finish",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_team",
+      "tags": [
+        "prediction_team"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-05",
+      "text": "I have only the constructor Ferrari; predict a podium result",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_team",
+      "tags": [
+        "prediction_team"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-06",
+      "text": "podium forecast redbull entry",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_team",
+      "tags": [
+        "prediction_team"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-07",
+      "text": "Can you estimate Albon's podium likelihood at Zandvoort?",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_circuit",
+      "tags": [
+        "prediction_circuit"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-08",
+      "text": "In Budapest how likely is a podium for Piastri?",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_circuit",
+      "tags": [
+        "prediction_circuit"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-09",
+      "text": "predict at imola, no driver picked yet",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_circuit",
+      "tags": [
+        "prediction_circuit"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-10",
+      "text": "Suppose Prost drove for mercedes amg from P5; estimate his podium odds",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_hypothetical",
+      "tags": [
+        "prediction_hypothetical"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-11",
+      "text": "If Vettel started last in a McLaren at Monza, predict his podium probability",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_hypothetical",
+      "tags": [
+        "prediction_hypothetical"
+      ]
+    },
+    {
+      "id": "v3-podium_prediction-12",
+      "text": "hypothetical podium chance with no inputs chosen",
+      "gold_label": "podium_prediction",
+      "subquestion": "prediction_hypothetical",
+      "tags": [
+        "prediction_hypothetical"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "follow-year",
+      "text": "And in 2020?",
+      "previous": "How many points did Norris score in 2019?",
+      "gold_label": "driver_season_summary",
+      "expected_status": "ready",
+      "expected_parameters": {
+        "driver_id": 846,
+        "season": 2020
+      }
+    },
+    {
+      "id": "follow-driver",
+      "text": "What about Norris?",
+      "previous": "Hamilton points in 2020",
+      "gold_label": "driver_season_summary",
+      "expected_status": "ready",
+      "expected_parameters": {
+        "driver_id": 846,
+        "season": 2020
+      }
+    },
+    {
+      "id": "follow-bare-year",
+      "text": "2021?",
+      "previous": "Bottas wins in 2019",
+      "gold_label": "driver_season_summary",
+      "expected_status": "ready",
+      "expected_parameters": {
+        "driver_id": 822,
+        "season": 2021
+      }
+    },
+    {
+      "id": "ambiguous-driver",
+      "text": "Schumacher podiums across his career",
+      "gold_label": "driver_podiums",
+      "expected_status": "clarification"
+    },
+    {
+      "id": "missing-driver",
+      "text": "How many points in 1980?",
+      "gold_label": "driver_season_summary",
+      "expected_status": "clarification"
+    },
+    {
+      "id": "missing-race",
+      "text": "Who won the GP?",
+      "gold_label": "race_podium",
+      "expected_status": "clarification"
+    },
+    {
+      "id": "empty-scope",
+      "text": "How many wins did Piastri have at Silverstone before 1960?",
+      "gold_label": "driver_podiums",
+      "expected_status": "ready",
+      "live_expected": "no_data"
+    },
+    {
+      "id": "partial-prediction",
+      "text": "predict podium grid 9",
+      "gold_label": "podium_prediction",
+      "expected_status": "prediction_handoff"
+    },
+    {
+      "id": "no-new-intent",
+      "text": "What about Norris?",
+      "previous": "Fastest pit stop at the 2020 Italian GP",
+      "gold_label": "fastest_pit_stops",
+      "expected_status": "ready"
+    },
+    {
+      "id": "official-champion",
+      "text": "Who won the championship in 1988?",
+      "gold_label": "out_of_scope",
+      "expected_status": "refused"
+    },
+    {
+      "id": "supported-birth-fact",
+      "text": "When was Senna born?",
+      "gold_label": "clarification",
+      "expected_status": "clarification",
+      "note": "Graph has dob; no biography template. Never refuse."
+    },
+    {
+      "id": "typo",
+      "text": "verstapen podiums overall",
+      "gold_label": "driver_podiums",
+      "expected_status": "clarification",
+      "note": "Unknown typo should not guess a canonical driver."
+    }
+  ]
+}
