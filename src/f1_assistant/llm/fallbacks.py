@@ -34,6 +34,8 @@ def _row(context, row):
             stats.append(f"{row['GP_Points']} Grand Prix points")
         if "wins" in wanted:
             stats.append(f"{row['Wins']} wins")
+        if "entries" in wanted:
+            stats.append(f"{row['Entries']} race entries")
         prefix = f"In {row['Season']}, " if "Season" in row else ""
         circuit = context["entities"].get("circuit")
         location = f" at {circuit['name']}" if circuit else ""

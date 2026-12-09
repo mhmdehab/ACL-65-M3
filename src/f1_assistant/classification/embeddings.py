@@ -23,7 +23,7 @@ from f1_assistant.entities.index import CatalogIndex, mask_message
 from f1_assistant.entities.normalization import NORMALIZATION_VERSION
 from .capabilities import GUARD_VERSION, capability_guard
 
-EMBEDDING_CLASSIFIER_VERSION = "embeddings-v2"
+EMBEDDING_CLASSIFIER_VERSION = "embeddings-v3"
 # Placeholders are rendered as plain words before encoding.
 PLACEHOLDER_WORDS = {
     "{driver}": "driver", "{team}": "team", "{driver_or_team}": "driver or team",

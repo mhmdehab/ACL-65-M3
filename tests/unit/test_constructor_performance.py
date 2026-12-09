@@ -155,7 +155,8 @@ def test_entry_lists_keep_their_intent(engine):
 def test_unsupported_constructor_operations_do_not_return_other_statistics(engine, question):
     first = engine.understand("Ferrari points in 2021")
     result = engine.understand(question, context=first.proposed_context)
-    assert result.status == "refused" and result.parameters is None
+    assert result.status == ("refused" if "engine" in question else "clarification")
+    assert result.parameters is None
     assert first.proposed_context.entities.constructor.canonical_id == 6
 
 

@@ -1,0 +1,94 @@
+{
+  "version": "intent-classifier-v3",
+  "frozen": {
+    "embedding": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "min_similarity": 0.7,
+      "min_margin": 0.01,
+      "equality": "inclusive: decided iff top >= min_similarity and margin >= min_margin",
+      "prototypes": "config/intent-examples-v3.json",
+      "classifier_version": "embeddings-v3"
+    },
+    "rules_version": "rules-v3",
+    "guard_version": "capability-guard-v3",
+    "normalization_version": "stage4-norm-v2",
+    "catalog": {
+      "source": "source_csv_snapshot",
+      "content_sha256": "1e4679d36b204b0c4a2fab1e48e5b868194885c3f321c6377ac8519ce3fb4238"
+    },
+    "index_identity": "b4bbced8f2774cb396a5fe7f08e9f6818f16f6286862b31b5410a50ae00bb452",
+    "calibration_run": "evaluation/results/stage4/calibration-v1/calibration.json",
+    "artifact_sha256": {
+      "config/embedding-model.json": "113b8992aa53a363db5febcfbee99cad9ac10c0b767a497136770419678a11ac",
+      "config/entity-aliases.json": "8b1dc93e03501c139300cf1536a0410ab1a239805483fb2ebf04ea3c8845ab7d",
+      "config/intent-examples-v1.json": "6667b757fb375ea020564d829c99c891be0e44cf599bfbba0f29acc0921e3e98",
+      "config/intent-examples-v2.json": "d0b5342a84e28b4fa8e6aff877c2dad69301aaba45cd491c14814221c00c3379",
+      "evaluation/datasets/entity-component-v1.json": "835ef13c83de20f3fabc6324069cfb93b6c5aa4421854c82eb584bcb11ea03fe",
+      "evaluation/datasets/entity-component-v2.json": "a7794a05808834f4fe41cfa2a42aeb463ebcc7c7966e8113a04b24c85c849c8f",
+      "evaluation/datasets/intent-development-v1.json": "dc80c8c4c7412e40198440adae1d2386ed31d66a940892f0626a50dd1bc0598a",
+      "evaluation/datasets/intent-heldout-v1.json": "a876c30f51ccf88463b1d23ebac1f25b0c3257ac23e71be8d11bb6579fd60aa2",
+      "scripts/stage4.py": "29a0d4e0c1f75afb947a7779033f98592bfd2a126d5e73d1bdf59d869f09fb9f",
+      "src/f1_assistant/classification/capabilities.py": "20f99f6e417b100d9902c58a9546f38184b4d6cf878772a6d4a80a4dbaaff547",
+      "src/f1_assistant/classification/deployment.py": "ca548d9b13bc3c9e26e70dd0a23b8165b2c4c4516534c1169b0ea0223d060172",
+      "src/f1_assistant/classification/embeddings.py": "1cd56e092fc779776b4d68a26e048c390bdb69bd6c416de50d037ad64911740d",
+      "src/f1_assistant/classification/rules.py": "912c9edae58430aa8ffa01089f2cb48aaa276d4ef4f0218c54a4f4bb1286f58a",
+      "src/f1_assistant/classification/understanding.py": "096f8da719bdb4832cf49e0987390b7297b4e0b6261e5e99ab64de5e991c02e8",
+      "src/f1_assistant/contracts.py": "2ff1c782961a4e50f34bd17af9efd91a600c25c316bdbc6ab631986a007ec254",
+      "src/f1_assistant/entities/analysis.py": "c10d42cad52da9916e8864c65dccb84727f258de37a95cfeea94b3518fc3a976",
+      "src/f1_assistant/entities/catalog.py": "8b0e8d2fdf67557852de96e940adaae0783458fd3c7c8db1ea960d9767497998",
+      "src/f1_assistant/entities/index.py": "a1ecac35e7d95acf33db2ad2fed4b194b70ea27ad4b3952e461cf9530e14b604",
+      "src/f1_assistant/entities/normalization.py": "e6c3088d3c7eddd65cb0b74fd727d3d70d6f546753b5ab2f590b0c8a579454ee",
+      "src/f1_assistant/entities/parameters.py": "bf9ee49e8bbbd6e24ce9225242917016a7508ca56866c2303d824b8878955e8a",
+      "src/f1_assistant/entities/resolver.py": "39f4f04d75c656bf20db8ddee6e2357b9b8b6bef95235b9f15a8d216054bd6b2",
+      "src/f1_assistant/entities/temporal.py": "6cb9d3e9264f2492311cd6c88a90c7b7beff05e84022409ba2b5e369e5cfe0d9",
+      "src/f1_assistant/evaluation/entity_suite.py": "d634fa1d4d6a2c774267f2ef3aab03e03f076ab208efe3a9f2c261efa9f39772",
+      "src/f1_assistant/evaluation/intent.py": "60a5c45b16978c3f32732ba49afb1a21552df67efa3fd9e0dd6e726b9c783d9c",
+      "src/f1_assistant/evaluation/qa_gold.py": "2bf5057da1240ea31aca3b71d9b852cafb4f64ab0d26d8e3829f45866a2fde54",
+      "src/f1_assistant/llm/fallbacks.py": "4241fc0ef8d15e9f8723b37bbffef918a8e19d55ddd61898ccf67c61e151cacc",
+      "src/f1_assistant/retrieval/adapter.py": "7c74190b13dbf30cda9383c2ca6de73160eaeed0aedb92492d9dc626f46d5174",
+      "src/f1_assistant/retrieval/templates.py": "b5405174dadf746b917e7590b7b4c0d96d6c015cced9669763f06e3019e0b5ec",
+      "config/intent-examples-v3.json": "124b0d7ed2f2e3a3ab51f6026d4d482ca33e7e0f1b166fd86a4a1a826b4d759b",
+      "config/intent-catalog-v3.json": "adc54e13802e25e4844907e18da324bbfeb822281be01652d80ee3ab99742e6c",
+      "src/f1_assistant/classification/scope_policy_v3.py": "fbb054937eb1acb82782fdd66c57e278ae7302be621d7909d3059d5897a9a766",
+      "src/f1_assistant/classification/operations_v3.py": "9c6abba102de21db13b0821ffa23c641092c1d606c064e08cc0ba8561be09c34",
+      "src/f1_assistant/classification/prompt_v3.py": "b372590fe87ed2ea6f0d7f6faf39afb3aeca8eed18a49370de993def01403eb1"
+    },
+    "threshold_provenance": "Inherited v1 development thresholds 0.70/0.01. No v3 heldout calibration or model selection."
+  },
+  "frozen_sha256": "70f8253b54f343de0a6e00e3d92bdf780dfa07a15cfee5cdf46a8ad84220ece9",
+  "deployment": {
+    "selected_classifier": "embeddings",
+    "decided_by": "retain existing embeddings deployment before measuring frozen v3 test set",
+    "baseline_evidence": "evaluation/results/stage4/heldout-v1/deployment.json",
+    "validation": "tests/integration/test_constructor_understanding.py",
+    "note": "Embeddings retains its existing subject-aware statistical rule overrides. Pure cosine experiments are reported separately."
+  },
+  "runtime_patch": {
+    "id": "intent-v3",
+    "description": "Widened families, balanced prototypes, specific operations and explicit missing-template clarification.",
+    "limitations": "Teammate template backlog and strict six-new-family conflict remain; see docs/intent-v3-report.md."
+  },
+  "implementation_refreshes": [
+    {
+      "reason": "Before heldout scoring: fixed six existing flow regressions caused by broad race-count detection; updated obsolete test expectations for intentional family/refusal changes.",
+      "previous_frozen_sha256": "7f44723c247e64d04fca6e9f706d82f82d9d15fa69ef9d654790aa1659d22a32"
+    },
+    {
+      "reason": "Before heldout scoring: activation now uses a separate v3 deployment manifest and restores the original v2 manifest byte-for-byte.",
+      "previous_frozen_sha256": "062e435691b5027403935981f6b280c2b13caa4fd6efaf0164240ba22892cb4d"
+    },
+    {
+      "reason": "After first scoring: explicit sprint exclusions no longer count as unsupported requests; supported fastest-lap and biography facts cannot execute unrelated templates. Frozen data unchanged; see docs/intent-v3-amendments.md.",
+      "previous_frozen_sha256": "cc9f0606ae8dd516818fedfe4700667f3d91b2e5eb42d833e08978aef68b85b6"
+    },
+    {
+      "reason": "Post-inspection manual conversation check: preserve cached season-summary family on a year-only podium follow-up; added a regression outside the frozen test. No prototype, threshold or lexical rule changes.",
+      "previous_frozen_sha256": "cc83ad6b2f309054cfb6104b4dde5e468300f856862c3b8ec1152ec04821599f"
+    },
+    {
+      "reason": "Post-inspection recovery check: an explicit new statistic can supersede a missing-template clarification within the same intent family. Added independent regression; frozen datasets unchanged.",
+      "previous_frozen_sha256": "b05d9d852ecb5ce22ee3fcb57cfaf45c47b4ea5fbdb4046702ab23e9e22a2bfb"
+    }
+  ]
+}

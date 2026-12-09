@@ -40,7 +40,7 @@ REQUIRED = {
 }
 ACCEPTS = {
     L.DRIVER_SEASON_SUMMARY: {"driver", "scope", "circuit"},
-    L.DRIVER_PODIUMS: {"driver", "scope"},
+    L.DRIVER_PODIUMS: {"driver", "scope", "circuit"},
     L.CONSTRUCTOR_PERFORMANCE: {"constructor", "scope", "circuit"},
     L.TEAMMATE_HEAD_TO_HEAD: {"driver_a", "driver_b", "constructor", "scope"},
     L.RACE_PODIUM: {"race", "circuit"},
@@ -478,7 +478,7 @@ def _assign_scope(index, intent, analysis, s: _State, base, base_season, reuse):
 def _assign_race(index, intent, analysis, loc_mentions, race_mentions, s: _State, base,
                  base_season, forced):
     accepts = ACCEPTS[intent]
-    if intent in (L.DRIVER_SEASON_SUMMARY, L.CONSTRUCTOR_PERFORMANCE):
+    if intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS, L.CONSTRUCTOR_PERFORMANCE):
         if race_mentions:
             s.issue("unsupported_filter", "race", "use a circuit name for performance totals")
         if loc_mentions:

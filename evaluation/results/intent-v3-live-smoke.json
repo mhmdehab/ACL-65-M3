@@ -1,0 +1,97 @@
+{
+  "passed": 4,
+  "total": 4,
+  "access": "read-only",
+  "cases": [
+    {
+      "id": "course-example",
+      "text": "How many wins did Lewis Hamilton have at Silverstone before 2020?",
+      "passed": true,
+      "understanding": "ready",
+      "intent": "driver_podiums",
+      "template_id": "driver_statistics",
+      "parameters": {
+        "driver_id": 1,
+        "start_year": 1950,
+        "end_year": 2019,
+        "circuit_id": 9
+      },
+      "retrieval_status": "success",
+      "rows": [
+        {
+          "GP_Points": 206.0,
+          "Driver": "Lewis Hamilton",
+          "Entries": 13,
+          "Wins": 6
+        }
+      ],
+      "answer": "Seasons 1950 through 2019. Lewis Hamilton recorded 6 wins at Silverstone Circuit. Grand Prix points exclude sprints and are not official championship standings. Coverage dates were not returned by this template."
+    },
+    {
+      "id": "season-podiums",
+      "text": "Lando Norris podiums in 2024",
+      "passed": true,
+      "understanding": "ready",
+      "intent": "driver_season_summary",
+      "template_id": "driver_podiums",
+      "parameters": {
+        "driver_id": 846,
+        "start_year": 2024,
+        "end_year": 2024
+      },
+      "retrieval_status": "success",
+      "rows": [
+        {
+          "Driver": "Lando Norris",
+          "Podium_Races": 13,
+          "Races_With_Data": 24,
+          "Scope": {
+            "end_year": 2024,
+            "start_year": 2024
+          }
+        }
+      ],
+      "answer": "Seasons 2024 through 2024. Lando Norris recorded 13 podiums across 24 recorded races. Career means recorded dataset coverage; shared drives count once per driver/race. Coverage dates were not returned by this template."
+    },
+    {
+      "id": "season-entries",
+      "text": "Lando Norris race entries in 2024",
+      "passed": true,
+      "understanding": "ready",
+      "intent": "driver_season_summary",
+      "template_id": "driver_season_summary",
+      "parameters": {
+        "driver_id": 846,
+        "season": 2024
+      },
+      "retrieval_status": "success",
+      "rows": [
+        {
+          "Driver": "Lando Norris",
+          "Entries": 24,
+          "GP_Points": 344.0,
+          "Season": 2024,
+          "Wins": 4
+        }
+      ],
+      "answer": "In 2024, Lando Norris recorded 24 race entries. Grand Prix points exclude sprints and are not official championship standings. Coverage dates were not returned by this template."
+    },
+    {
+      "id": "empty-scope",
+      "text": "How many wins did Piastri have at Silverstone before 1960?",
+      "passed": true,
+      "understanding": "ready",
+      "intent": "driver_podiums",
+      "template_id": "driver_statistics",
+      "parameters": {
+        "driver_id": 857,
+        "start_year": 1950,
+        "end_year": 1959,
+        "circuit_id": 9
+      },
+      "retrieval_status": "no_data",
+      "rows": [],
+      "answer": "The knowledge graph has no data for the requested scope."
+    }
+  ]
+}

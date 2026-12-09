@@ -32,8 +32,15 @@ class RequestedSemantics:
 
 def requested_semantics(intent: L, message: str) -> RequestedSemantics:
     text = normalize_text(message)
+    if intent == L.DRIVER_PODIUMS and _WINS.search(text) and not re.search(r"\bpodiums?\b", text):
+        return RequestedSemantics(statistics=("wins",))
     if intent in (L.DRIVER_SEASON_SUMMARY, L.CONSTRUCTOR_PERFORMANCE):
         stats = tuple(name for name, pat in (("points", _POINTS), ("wins", _WINS)) if pat.search(text))
+        if intent == L.DRIVER_SEASON_SUMMARY:
+            if re.search(r"\bpodiums?\b|\btop (?:3|three)\b", text):
+                stats += ("podiums",)
+            if re.search(r"\bentr\w*\b|\bhow many (?:races|gps|grand prix)\b", text) and not _WINS.search(text):
+                stats += ("entries",)
         if intent == L.CONSTRUCTOR_PERFORMANCE and re.search(r"\b(?:podiums?|top (?:3|three))\b", text):
             stats += ("podium_races" if re.search(r"\bpodium races\b|\braces with (?:a |at least one )?podium\b", text)
                       else "podiums",)
@@ -109,6 +116,15 @@ def template_parameters(intent: L, entities: ResolvedEntities,
 
 def bound_parameters(intent: L, entities: ResolvedEntities, semantics: RequestedSemantics):
     """Return (template_id, bound parameters) validated by ``bind_template``."""
+    if intent == L.DRIVER_SEASON_SUMMARY and "podiums" in semantics.statistics:
+        # Existing range-capable podium template already answers season totals.
+        params = template_parameters(L.DRIVER_PODIUMS, entities, semantics)
+        _, bound = bind_template("driver_podiums", **params)
+        return "driver_podiums", bound
+    if intent == L.DRIVER_PODIUMS and "wins" in semantics.statistics and entities.circuit is not None:
+        params = template_parameters(L.DRIVER_SEASON_SUMMARY, entities, semantics)
+        _, bound = bind_template("driver_statistics", **params)
+        return "driver_statistics", bound
     params = template_parameters(intent, entities, semantics)
     template_id = str(intent)
     if intent == L.DRIVER_SEASON_SUMMARY and "season" not in params:

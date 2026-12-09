@@ -15,7 +15,7 @@ from dataclasses import dataclass
 import re
 from typing import Literal
 
-GUARD_VERSION = "capability-guard-v2"
+GUARD_VERSION = "capability-guard-v3"
 
 # Supported operations (eight public graph families plus prediction).
 SUPPORTED_OPERATIONS = (
@@ -83,13 +83,16 @@ NON_F1 = {
 
 _PREDICTION_CONTEXT = re.compile(r"\bpredict\w*\b|\bprobabilit\w*\b|\bchances?\b|\blikelihood\b|\bhow likely\b|\bscenario\b|\bhypothetical\b")
 # F1 vocabulary that is a *feature* of a podium-prediction request, not an unsupported query.
-_PREDICTION_FEATURE_CATEGORIES = frozenset({"qualifying", "standings", "incidents", "retirements"})
+_PREDICTION_FEATURE_CATEGORIES = frozenset({"qualifying", "standings", "incidents", "retirements", "race_control"})
 
 SUPPORTED_LEXICON = re.compile(
     r"\bpoints?\b|\bwins\b|\bvictor\w*\b|\bpodiums?\b|\bteam ?mates?\b|\bhead to head\b|\bahead\b|\bgain\w*\b"
-    r"|\bplaces\b|\bpit ?stops?\b|\bpitstops?\b|\bdrivers\b|\bpredict\w*\b|\bentries\b|\braced\b|\bparticipat\w*\b|\bwon\b")
+    r"|\bplaces\b|\bpit ?stops?\b|\bpitstops?\b|\bdrivers\b|\bpredict\w*\b|\bentries\b|\braced\b|\bparticipat\w*\b|\bwon\b"
+    r"|\bpoles?\b|\bq3\b|\breliab\w*\b|\bcircuit\b|\bclassified\b")
 _CLAUSE_SPLIT = re.compile(r"\b(?:and also|and then|and|also|plus|as well as)\b|[?;]")
 
+from .scope_policy_v3 import audited_unsupported
+UNSUPPORTED_F1 = audited_unsupported(UNSUPPORTED_F1)
 _COMPILED_F1 = {k: re.compile(v) for k, v in UNSUPPORTED_F1.items()}
 _COMPILED_NON_F1 = {k: re.compile(v) for k, v in NON_F1.items()}
 
@@ -102,6 +105,8 @@ class GuardVerdict:
 
 
 def _categories(text: str, prediction_context: bool) -> tuple[list[str], list[str]]:
+    # An explicit exclusion is not a request to retrieve absent sprint data.
+    text = re.sub(r"\b(?:excluding|exclude|without) sprints?(?: (?:points|results))?\b", "", text)
     f1 = [k for k, p in _COMPILED_F1.items() if p.search(text)
           and not (prediction_context and k in _PREDICTION_FEATURE_CATEGORIES)]
     other = [k for k, p in _COMPILED_NON_F1.items() if p.search(text)]

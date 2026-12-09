@@ -23,7 +23,7 @@ import re
 from f1_assistant.contracts import IntentDecision, IntentLabel as L, IntentScore
 from .capabilities import GUARD_VERSION, capability_guard
 
-RULES_VERSION = "rules-v2"
+RULES_VERSION = "rules-v3"
 
 _TEAM_CONTEXT = r"(?:\{team\}|\bteams?\b|\bconstructors?\b|\bmanufacturers?\b|\boutfits?\b|\bsquads?\b)"
 _DRIVER_CONTEXT = r"(?:\{driver\}|\bdrivers?\b|\bhe\b|\bshe\b|\bhis\b|\bher\b)"
@@ -126,6 +126,12 @@ class RuleClassifier:
             return IntentDecision(classifier_id=self.classifier_id, classifier_version=self.version,
                                   status="clarification", label=None,
                                   reason=f"{verdict.reason}:{','.join(verdict.categories)}")
+        from .operations_v3 import operation
+        specific = operation(masked_text)
+        if specific is not None:
+            return IntentDecision(classifier_id=self.classifier_id, classifier_version=self.version,
+                                  status="decided", label=specific.label,
+                                  reason=f"explicit_intent:{specific.label}:subquestion={specific.subquestion}")
         found = self.matches(masked_text)
         if L.PODIUM_PREDICTION in found:
             found = {L.PODIUM_PREDICTION: found[L.PODIUM_PREDICTION]}

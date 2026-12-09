@@ -13,7 +13,8 @@ def audited_unsupported(previous: dict[str, str]) -> dict[str, str]:
         "race_control": r"\bsafety cars?\b|\bred flags?\b|\byellow flags?\b|\bpenalt(?:y|ies)\b|\bstewards?\b",
         "overtake_events": r"\bovertak\w*\b|\blaps led\b",
         "live_schedule_media": r"\bnext race\b|\bupcoming\b|\blive schedule\b|\btickets?\b|\bbroadcast\w*\b|\bwhere (?:can|to) (?:i )?watch\b",
-        "telemetry": patterns["telemetry"] + r"|\bsteering\b",
+        "telemetry": patterns["telemetry"] + r"|\bsteering\b|\bbrak\w*\b",
+        "business": patterns["business"] + r"|\bsponsor\w*\b",
         "strategy_tyres": patterns["strategy_tyres"] + r"|\btyre pressures?\b|\btire pressures?\b",
     })
     # The standings rule remains: no standings/sprint nodes, no complete official

@@ -17,7 +17,10 @@ def load_understanding(project_root, index):
     A graph refresh requires a deliberate new evaluation/configuration version.
     """
     root = Path(project_root)
-    config = json.loads((root / "config/intent-classifier.json").read_text(encoding="utf-8"))
+    path = root / "config/intent-classifier-v3.json"
+    if not path.exists():
+        path = root / "config/intent-classifier.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
     frozen = config["frozen"]
     digest = hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()
     if digest != config["frozen_sha256"]:

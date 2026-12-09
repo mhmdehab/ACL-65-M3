@@ -55,6 +55,7 @@ class Reason(StrEnum):
     INVALID_PARAMETERS = "invalid_parameters"
     CATALOG_UNAVAILABLE = "catalog_unavailable"
     MODEL_UNAVAILABLE = "model_unavailable"
+    TEMPLATE_UNAVAILABLE = "template_unavailable"
 
 
 class Classifier(Protocol):
@@ -218,11 +219,14 @@ class InputUnderstanding:
         if kind == "constructor":
             return L.CONSTRUCTOR_PERFORMANCE
         if kind == "driver":
-            if re.search(r"\bpodiums?\b|\btop (?:3|three) finishes\b", analysis.message.casefold()):
+            at_circuit = any("location" in mention.kinds for mention in analysis.mentions)
+            if at_circuit and intent == L.DRIVER_PODIUMS:
                 return L.DRIVER_PODIUMS
+            if re.search(r"\bpodiums?\b|\btop (?:3|three) finishes\b", analysis.message.casefold()):
+                return L.DRIVER_SEASON_SUMMARY if analysis.temporal.kind == "season" else L.DRIVER_PODIUMS
             if not re.search(r"\b(?:points?|score\w*|wins?|won|victor\w*)\b", analysis.message.casefold()):
                 if "podiums" in base_statistics or "podium_races" in base_statistics:
-                    return L.DRIVER_PODIUMS
+                    return base_intent if base_intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS) else L.DRIVER_PODIUMS
                 if intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS):
                     return intent
                 if base_intent in (L.DRIVER_SEASON_SUMMARY, L.DRIVER_PODIUMS):
@@ -302,7 +306,7 @@ class InputUnderstanding:
             routed = self._statistical_intent(decision.label, analysis, pending.entities, pend_label)
             if routed != decision.label:
                 decision = replace(decision, label=routed, reason=f"explicit_intent:{routed}:pending_subject")
-            if explicit and pend_label is not None and decision.label != pend_label:
+            if explicit and pend_label is not None and (decision.label != pend_label or "template" in pending.missing_fields):
                 return self._resolve_and_finish(
                     decision.label, decision, analysis, masked, message, message, request_id,
                     base=context.entities if context else None,
@@ -511,6 +515,20 @@ class InputUnderstanding:
     def _resolve_and_finish(self, intent, decision, analysis, masked, semantics_text, message, request_id, *,
                             base, reuse, mode, pending_disposition, reason, forced=None, carried=(),
                             raw_decision=None, inherited_semantics=None):
+        from .operations_v3 import missing_template
+        missing = missing_template(intent, mask_message(self.index, semantics_text))
+        if missing:
+            entities = self._generic_entities(analysis, base)
+            request = ClarificationRequest(
+                request_id=request_id or _request_id(message, message, intent, ("template",)),
+                original_message=semantics_text, decision=decision, entities=entities,
+                missing_fields=("template",),
+                question=(f"That question is in domain, but the {missing} retrieval template is not "
+                          "implemented yet. Please rephrase with another statistic."))
+            return UnderstandingResult(status="clarification", reason=Reason.TEMPLATE_UNAVAILABLE,
+                decision=raw_decision or decision, effective_intent=intent, entities=entities,
+                masked_text=masked, context_mode=mode, pending_disposition=pending_disposition,
+                clarification=request, detail=f"missing_template:{missing}")
         resolution: Resolution = resolve(self.index, intent, analysis, base=base, reuse=reuse, forced=forced)
         entities, issues = resolution.entities, list(resolution.issues)
         for u in carried:  # unanswered pending ambiguity stays an ambiguity, not "missing"

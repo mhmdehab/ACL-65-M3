@@ -1,0 +1,162 @@
+{
+  "passed": false,
+  "errors": [
+    "six_wholly_new_vs_m2",
+    "all_required_retrieval_operations_implemented",
+    "all_oos_has_explicit_absence_evidence"
+  ],
+  "checks": {
+    "exact_ten_unchanged_names": {
+      "passed": true,
+      "details": null
+    },
+    "all_seven_categories": {
+      "passed": true,
+      "details": null
+    },
+    "four_different_subquestions_per_intent": {
+      "passed": true,
+      "details": null
+    },
+    "three_multihop_families": {
+      "passed": true,
+      "details": null
+    },
+    "two_multi_entity_families": {
+      "passed": true,
+      "details": null
+    },
+    "six_wholly_new_vs_m2": {
+      "passed": false,
+      "details": {
+        "count": 5,
+        "labels": [
+          "race_podium",
+          "grid_finish_gains",
+          "fastest_pit_stops",
+          "out_of_scope",
+          "podium_prediction"
+        ],
+        "interpretation": "Families with any overlap with the five actual M2 verification queries are mixed, not wholly new."
+      }
+    },
+    "balanced_training": {
+      "passed": true,
+      "details": {
+        "driver_season_summary": 12,
+        "driver_podiums": 12,
+        "constructor_performance": 12,
+        "teammate_head_to_head": 12,
+        "race_podium": 12,
+        "grid_finish_gains": 12,
+        "fastest_pit_stops": 12,
+        "season_drivers": 12,
+        "out_of_scope": 12,
+        "podium_prediction": 12
+      }
+    },
+    "subquestion_tags_match_training": {
+      "passed": true,
+      "details": null
+    },
+    "balanced_test_at_least_80_and_four_per_label": {
+      "passed": true,
+      "details": {
+        "driver_season_summary": 12,
+        "driver_podiums": 12,
+        "constructor_performance": 12,
+        "teammate_head_to_head": 12,
+        "race_podium": 12,
+        "grid_finish_gains": 12,
+        "fastest_pit_stops": 12,
+        "season_drivers": 12,
+        "out_of_scope": 12,
+        "podium_prediction": 12
+      }
+    },
+    "all_subquestions_in_both_splits": {
+      "passed": true,
+      "details": null
+    },
+    "unique_ids": {
+      "passed": true,
+      "details": null
+    },
+    "no_normalized_duplicates": {
+      "passed": true,
+      "details": null
+    },
+    "zero_train_test_overlap": {
+      "passed": true,
+      "details": []
+    },
+    "no_exact_reuse_of_legacy_examples_or_reserved_questions": {
+      "passed": true,
+      "details": []
+    },
+    "frozen_hashes_and_preserved_v1_v2": {
+      "passed": true,
+      "details": []
+    },
+    "freeze_has_change_log": {
+      "passed": true,
+      "details": null
+    },
+    "all_required_retrieval_operations_implemented": {
+      "passed": false,
+      "details": {
+        "driver_podiums": {
+          "circuit_podiums": "driver_circuit_podiums",
+          "circuit_average_finish": "driver_circuit_average_finish"
+        },
+        "constructor_performance": {
+          "constructor_reliability": "constructor_reliability"
+        },
+        "teammate_head_to_head": {
+          "teammate_points": "teammate_points"
+        },
+        "race_podium": {
+          "race_position": "race_finisher",
+          "circuit_location": "circuit_location",
+          "circuit_race_count": "circuit_race_count"
+        },
+        "grid_finish_gains": {
+          "race_pole": "qualifying_pole",
+          "season_poles": "qualifying_pole_totals",
+          "career_poles": "qualifying_pole_totals",
+          "q3_recorded": "qualifying_q3_recorded"
+        },
+        "fastest_pit_stops": {
+          "pit_average_count": "pit_average_count"
+        },
+        "season_drivers": {
+          "season_gp_leader": "season_gp_points_leader",
+          "season_team_changes": "season_team_changes",
+          "season_race_count": "season_race_count"
+        }
+      }
+    },
+    "all_oos_has_explicit_absence_evidence": {
+      "passed": false,
+      "details": null
+    },
+    "supported_facts_never_blanket_refused": {
+      "passed": true,
+      "details": null
+    },
+    "no_similarity_only_refusal": {
+      "passed": true,
+      "details": null
+    },
+    "minimum_score_and_margin": {
+      "passed": true,
+      "details": null
+    },
+    "diagnostics_cover_context_and_missing_data": {
+      "passed": true,
+      "details": null
+    }
+  },
+  "near_overlap_review": [],
+  "limitations": "Metadata checks cannot prove genuinely different semantics or independent authorship. Catalog and high-similarity pairs require review. Known M2 novelty conflict and teammate template backlog must remain visible."
+}

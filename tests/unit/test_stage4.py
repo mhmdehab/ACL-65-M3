@@ -334,7 +334,7 @@ def test_embedding_win_count_rule_avoids_unrelated_similarity_result(source_inde
     # No encoder is available: an explicit wins question must take the rule path.
     result = InputUnderstanding(source_index, classifier).understand(
         "How many wins did Hamilton have at Silverstone before 2020?")
-    assert result.effective_intent == L.DRIVER_SEASON_SUMMARY
+    assert result.effective_intent == L.DRIVER_PODIUMS
     assert result.clarification.missing_fields == ("driver",)
 
 
@@ -352,7 +352,7 @@ def test_win_count_paraphrases(source_index, question, classifier_kind):
         thresholds=Thresholds(.7, .01))
     result = InputUnderstanding(source_index, classifier).understand(question)
     assert result.status == "ready"
-    assert result.effective_intent == L.DRIVER_SEASON_SUMMARY
+    assert result.effective_intent == L.DRIVER_PODIUMS
     assert result.parameters == dict(driver_id=1, circuit_id=9, start_year=1950, end_year=2019)
     assert result.semantics.statistics == ("wins",)
 
