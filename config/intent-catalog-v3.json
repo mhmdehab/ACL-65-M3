@@ -1,0 +1,373 @@
+{
+  "version": "intent-catalog-v3",
+  "intents": {
+    "driver_season_summary": {
+      "category": "Driver performance",
+      "entities": [
+        "driver",
+        "season"
+      ],
+      "hops": 2,
+      "m2_queries": [
+        1
+      ],
+      "wholly_new_vs_m2": false,
+      "description": "A driver's season GP points, wins, podiums or recorded race entries. Single-season podium totals belong here; career/range/circuit statistics use driver_podiums.",
+      "subquestions": {
+        "season_points": {
+          "template_id": "driver_season_summary",
+          "status": "existing",
+          "graph_evidence": "Result.points"
+        },
+        "season_wins": {
+          "template_id": "driver_season_summary",
+          "status": "existing",
+          "graph_evidence": "Result.positionOrder = 1"
+        },
+        "season_podiums": {
+          "template_id": "driver_podiums",
+          "status": "adaptation_needed",
+          "graph_evidence": "Result.positionOrder in 1..3; season bounds"
+        },
+        "season_entries": {
+          "template_id": "driver_season_summary",
+          "status": "existing",
+          "graph_evidence": "distinct Result-linked Race"
+        }
+      }
+    },
+    "driver_podiums": {
+      "category": "Driver performance",
+      "entities": [
+        "driver",
+        "circuit?",
+        "year_range?"
+      ],
+      "hops": 2,
+      "m2_queries": [
+        4
+      ],
+      "wholly_new_vs_m2": false,
+      "description": "A driver's recorded career/range podiums, circuit wins or podiums, and average finish at a circuit. Circuit filters take priority over generic win/season rules.",
+      "subquestions": {
+        "career_podiums": {
+          "template_id": "driver_podiums",
+          "status": "existing",
+          "graph_evidence": "Result -> Race"
+        },
+        "range_podiums": {
+          "template_id": "driver_podiums",
+          "status": "existing",
+          "graph_evidence": "Result -> Race -> Season"
+        },
+        "circuit_wins": {
+          "template_id": "driver_statistics",
+          "status": "existing",
+          "graph_evidence": "Result -> Race -> Circuit"
+        },
+        "circuit_podiums": {
+          "template_id": "driver_circuit_podiums",
+          "status": "missing",
+          "graph_evidence": "Result -> Race -> Circuit"
+        },
+        "circuit_average_finish": {
+          "template_id": "driver_circuit_average_finish",
+          "status": "missing",
+          "graph_evidence": "Result.positionOrder and Status; M2 start exclusions"
+        }
+      }
+    },
+    "constructor_performance": {
+      "category": "Constructor performance",
+      "entities": [
+        "constructor",
+        "year_range?",
+        "circuit?"
+      ],
+      "hops": 2,
+      "m2_queries": [
+        2
+      ],
+      "wholly_new_vs_m2": false,
+      "description": "Constructor GP points, race wins, driver podium finishes or classified-entry reliability over recorded seasons/ranges. Constructor identity is an ID; renamed teams are separate.",
+      "subquestions": {
+        "constructor_points": {
+          "template_id": "constructor_performance",
+          "status": "existing",
+          "graph_evidence": "Result.points"
+        },
+        "constructor_wins": {
+          "template_id": "constructor_performance",
+          "status": "existing",
+          "graph_evidence": "distinct winning Race"
+        },
+        "constructor_podiums": {
+          "template_id": "constructor_performance",
+          "status": "existing",
+          "graph_evidence": "driver/race podium finishes"
+        },
+        "constructor_reliability": {
+          "template_id": "constructor_reliability",
+          "status": "missing",
+          "graph_evidence": "HAS_STATUS: Finished or starts with + / all Result entries"
+        }
+      }
+    },
+    "teammate_head_to_head": {
+      "category": "Head-to-head",
+      "entities": [
+        "driver_a",
+        "driver_b",
+        "constructor?",
+        "year_range?"
+      ],
+      "hops": 2,
+      "m2_queries": [
+        3
+      ],
+      "wholly_new_vs_m2": false,
+      "description": "Two drivers in shared races for the same constructor: finishing comparison, shared-race count, GP points comparison or a one-season comparison.",
+      "subquestions": {
+        "teammate_ahead": {
+          "template_id": "teammate_head_to_head",
+          "status": "existing",
+          "graph_evidence": "shared Race and Constructor, positionOrder"
+        },
+        "teammate_shared": {
+          "template_id": "teammate_head_to_head",
+          "status": "existing",
+          "graph_evidence": "distinct shared Race"
+        },
+        "teammate_points": {
+          "template_id": "teammate_points",
+          "status": "missing",
+          "graph_evidence": "Result.points restricted to shared team/race"
+        },
+        "teammate_season": {
+          "template_id": "teammate_head_to_head",
+          "status": "existing",
+          "graph_evidence": "shared Race -> Season"
+        }
+      }
+    },
+    "race_podium": {
+      "category": "Race and circuit facts",
+      "entities": [
+        "race?",
+        "circuit?",
+        "season?",
+        "position?"
+      ],
+      "hops": 2,
+      "m2_queries": [],
+      "wholly_new_vs_m2": true,
+      "description": "GP winner, full podium, finisher at position N, circuit city/country, or count of races hosted by a circuit. Circuit facts do not require a race/year.",
+      "subquestions": {
+        "race_winner": {
+          "template_id": "race_podium",
+          "status": "existing",
+          "graph_evidence": "Result.positionOrder = 1"
+        },
+        "race_podium": {
+          "template_id": "race_podium",
+          "status": "existing",
+          "graph_evidence": "Result.positionOrder in 1..3"
+        },
+        "race_position": {
+          "template_id": "race_finisher",
+          "status": "missing",
+          "graph_evidence": "Result.positionOrder; existing podium only returns P1..3"
+        },
+        "circuit_location": {
+          "template_id": "circuit_location",
+          "status": "missing",
+          "graph_evidence": "Circuit.circuit_loc/circuit_country"
+        },
+        "circuit_race_count": {
+          "template_id": "circuit_race_count",
+          "status": "missing",
+          "graph_evidence": "Race -> Circuit"
+        }
+      }
+    },
+    "grid_finish_gains": {
+      "category": "Qualifying and grid",
+      "entities": [
+        "race?",
+        "driver?",
+        "season?"
+      ],
+      "hops": 2,
+      "m2_queries": [],
+      "wholly_new_vs_m2": true,
+      "description": "Race or driver grid-to-finish gains, qualifying pole sitter, recorded season/career poles, or recorded Q3-time appearances. Qualifying P1 is not grid P1; missing Q3 time does not prove non-appearance.",
+      "subquestions": {
+        "race_gain": {
+          "template_id": "grid_finish_gains",
+          "status": "existing",
+          "graph_evidence": "Result.grid - Result.positionOrder; grid > 0"
+        },
+        "driver_gain": {
+          "template_id": "grid_finish_gains",
+          "status": "existing",
+          "graph_evidence": "driver-filtered Result"
+        },
+        "race_pole": {
+          "template_id": "qualifying_pole",
+          "status": "missing",
+          "graph_evidence": "Qualifying.position = 1; coverage 1994..2024, partial"
+        },
+        "season_poles": {
+          "template_id": "qualifying_pole_totals",
+          "status": "missing",
+          "graph_evidence": "Qualifying -> Race -> Season"
+        },
+        "career_poles": {
+          "template_id": "qualifying_pole_totals",
+          "status": "missing",
+          "graph_evidence": "recorded qualifying only, not true all-time record"
+        },
+        "q3_recorded": {
+          "template_id": "qualifying_q3_recorded",
+          "status": "missing",
+          "graph_evidence": "Qualifying.q3 IS NOT NULL, timed Q3 records only"
+        }
+      }
+    },
+    "fastest_pit_stops": {
+      "category": "Pit stops and strategy",
+      "entities": [
+        "race",
+        "driver?"
+      ],
+      "hops": 1,
+      "m2_queries": [],
+      "wholly_new_vs_m2": true,
+      "description": "Fastest or slowest recorded pit-lane stop, a driver's stop list, or average number of stops per entered driver (including zero). Not stationary wheel-change time.",
+      "subquestions": {
+        "pit_fastest": {
+          "template_id": "fastest_pit_stops",
+          "status": "existing",
+          "graph_evidence": "min PitStop.milliseconds > 0"
+        },
+        "pit_slowest": {
+          "template_id": "fastest_pit_stops",
+          "status": "existing",
+          "graph_evidence": "max over complete race stop rows"
+        },
+        "pit_driver_list": {
+          "template_id": "fastest_pit_stops",
+          "status": "existing",
+          "graph_evidence": "PitStop -> Driver and Race"
+        },
+        "pit_average_count": {
+          "template_id": "pit_average_count",
+          "status": "missing",
+          "graph_evidence": "distinct Result drivers denominator; optional PitStop count"
+        }
+      }
+    },
+    "season_drivers": {
+      "category": "Season and history",
+      "entities": [
+        "season",
+        "second_season?"
+      ],
+      "hops": 2,
+      "m2_queries": [
+        5
+      ],
+      "wholly_new_vs_m2": false,
+      "description": "Season entry list, GP-only points leader, primary-team changes between two seasons or number of races held. Official championship leader/winner cannot generally be recovered from this graph.",
+      "subquestions": {
+        "season_entry_list": {
+          "template_id": "season_drivers",
+          "status": "existing",
+          "graph_evidence": "Result -> Race -> Season"
+        },
+        "season_gp_leader": {
+          "template_id": "season_gp_points_leader",
+          "status": "missing",
+          "graph_evidence": "sum Result.points; explicitly excludes sprints/dropped-score rules"
+        },
+        "season_team_changes": {
+          "template_id": "season_team_changes",
+          "status": "missing",
+          "graph_evidence": "most entries per driver/season, tie lower constructorId; M2 #5"
+        },
+        "season_race_count": {
+          "template_id": "season_race_count",
+          "status": "missing",
+          "graph_evidence": "count distinct Race -> Season"
+        }
+      }
+    },
+    "out_of_scope": {
+      "category": "Required refusal",
+      "entities": [],
+      "hops": 0,
+      "m2_queries": [],
+      "wholly_new_vs_m2": true,
+      "description": "Explicit unavailable telemetry, tyre-compound data, business records, official championship standings or unrelated non-F1 requests. Missing entities, zero rows and low similarity require clarification, never refusal.",
+      "subquestions": {
+        "unavailable_telemetry": {
+          "template_id": null,
+          "status": "refusal",
+          "graph_evidence": "no telemetry properties"
+        },
+        "unavailable_tyres": {
+          "template_id": null,
+          "status": "refusal",
+          "graph_evidence": "no tyre/compound records"
+        },
+        "unavailable_business": {
+          "template_id": null,
+          "status": "refusal",
+          "graph_evidence": "no salary/contract records"
+        },
+        "non_f1": {
+          "template_id": null,
+          "status": "refusal",
+          "graph_evidence": "outside graph domain"
+        }
+      }
+    },
+    "podium_prediction": {
+      "category": "Required prediction",
+      "entities": [
+        "driver?",
+        "team?",
+        "circuit?",
+        "grid?"
+      ],
+      "hops": 0,
+      "m2_queries": [],
+      "wholly_new_vs_m2": true,
+      "description": "Podium probability from partial grid, team or circuit information, hypothetical scenarios, or an underspecified prediction. Route to the existing editable pre-race feature form; do not fabricate probabilities.",
+      "subquestions": {
+        "prediction_grid": {
+          "template_id": null,
+          "status": "handoff",
+          "graph_evidence": "existing M1 form"
+        },
+        "prediction_team": {
+          "template_id": null,
+          "status": "handoff",
+          "graph_evidence": "existing M1 form"
+        },
+        "prediction_circuit": {
+          "template_id": null,
+          "status": "handoff",
+          "graph_evidence": "existing M1 form"
+        },
+        "prediction_hypothetical": {
+          "template_id": null,
+          "status": "handoff",
+          "graph_evidence": "existing M1 form"
+        }
+      }
+    }
+  },
+  "reliability_definition": "Result-entry share whose Status.status is Finished or starts with +; not mechanical reliability",
+  "new_vs_m2_policy": "Wholly new families exclude every family overlapping an M2 verification query; mixed families are reported separately."
+}
