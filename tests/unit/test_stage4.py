@@ -287,6 +287,29 @@ def test_deployment_rejects_tampered_config(tmp_path):
         load_understanding(tmp_path, None)
 
 
+def test_deployment_accepts_windows_newlines_in_frozen_artifacts(tmp_path):
+    import hashlib
+    from f1_assistant.classification.deployment import load_understanding
+
+    artifact = b'{"value": 1}\n'
+    (tmp_path / "artifact.json").write_bytes(artifact.replace(b"\n", b"\r\n"))
+    frozen = {
+        "artifact_sha256": {"artifact.json": hashlib.sha256(artifact).hexdigest()},
+        "index_identity": "unused",
+    }
+    config = {
+        "frozen": frozen,
+        "frozen_sha256": hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest(),
+        "deployment": {"selected_classifier": "rules"},
+    }
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    (config_dir / "intent-classifier.json").write_text(json.dumps(config), encoding="utf-8")
+
+    assert isinstance(load_understanding(tmp_path, SimpleNamespace(identity="unused")).classifier,
+                      RuleClassifier)
+
+
 def test_win_total_preserves_scope_and_circuit_after_driver_choice(source_index):
     from f1_assistant.contracts import RetrievalResult, RetrievalScope
     from f1_assistant.llm.evidence import qa_snapshot

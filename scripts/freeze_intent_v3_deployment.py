@@ -10,6 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def artifact_sha256(path):
+    content = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-reason")
@@ -34,7 +39,7 @@ def main():
         "src/f1_assistant/classification/prompt_v3.py",
         "src/f1_assistant/retrieval/extended_templates.py", "src/f1_assistant/entities/operation_profiles.py",
         "src/f1_assistant/llm/extended_fallbacks.py", "src/f1_assistant/llm/evidence.py"]
-    frozen["artifact_sha256"] = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in names}
+    frozen["artifact_sha256"] = {name: artifact_sha256(name) for name in names}
     index = CatalogIndex(load_catalog_from_source_csv(ROOT/"Milestone 1/data"), load_alias_config(ROOT/"config/entity-aliases.json"))
     frozen["index_identity"] = index.identity
     config["frozen_sha256"] = hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()

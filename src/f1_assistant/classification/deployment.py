@@ -10,6 +10,11 @@ from .rules import RuleClassifier
 from .understanding import InputUnderstanding
 
 
+def _artifact_sha256(path):
+    content = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
+
+
 def load_understanding(project_root, index):
     """Load the measured selected classifier using an explicitly supplied catalog.
 
@@ -26,7 +31,7 @@ def load_understanding(project_root, index):
     if digest != config["frozen_sha256"]:
         raise ValueError("Frozen classifier configuration integrity failure")
     for name, expected in frozen["artifact_sha256"].items():
-        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+        if _artifact_sha256(root / name) != expected:
             raise ValueError(f"Frozen classifier artifact changed: {name}")
     if index.identity != frozen["index_identity"]:
         raise ValueError("Catalog/alias identity differs from evaluated deployment")
