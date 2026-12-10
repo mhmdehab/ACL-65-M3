@@ -1,0 +1,438 @@
+{
+  "primary_metric": "faithfulness",
+  "paired_case_ids": [
+    "benchmark-ho-oos-1",
+    "benchmark-ho-oos-2",
+    "benchmark-ho-oos-3",
+    "benchmark-ho-oos-4",
+    "constructor_performance-01.0",
+    "constructor_performance-02.0",
+    "constructor_performance-03.0",
+    "constructor_performance-04.0",
+    "driver_podiums-01.0",
+    "driver_podiums-02.0",
+    "driver_podiums-03.0",
+    "driver_podiums-04.0",
+    "driver_season_summary-01.0",
+    "driver_season_summary-02.0",
+    "driver_season_summary-03.0",
+    "driver_season_summary-04.0",
+    "edge-career-reset.0",
+    "edge-driver-followup.0",
+    "edge-explicit-intent.0",
+    "edge-missing-driver.1",
+    "edge-pronoun.0",
+    "edge-race-ambiguity.1",
+    "edge-refusal-cache.1",
+    "edge-schumacher.1",
+    "edge-slot-ambiguity.1",
+    "edge-year-followup.0",
+    "edge-zero-points.0",
+    "fastest_pit_stops-01.0",
+    "fastest_pit_stops-02.0",
+    "fastest_pit_stops-03.0",
+    "fastest_pit_stops-04.0",
+    "grid_finish_gains-01.0",
+    "grid_finish_gains-02.0",
+    "grid_finish_gains-03.0",
+    "grid_finish_gains-04.0",
+    "prediction-0-1075-1",
+    "prediction-0-1075-4",
+    "prediction-0-1075-807",
+    "prediction-0-1075-815",
+    "prediction-0-1075-832",
+    "prediction-1-1075-1",
+    "prediction-1-1075-4",
+    "prediction-1-1075-807",
+    "prediction-1-1075-815",
+    "prediction-1-1075-832",
+    "prediction-2-1075-830",
+    "race_podium-01.0",
+    "race_podium-02.0",
+    "race_podium-03.0",
+    "race_podium-04.0",
+    "season_drivers-01.0",
+    "season_drivers-02.0",
+    "season_drivers-03.0",
+    "season_drivers-04.0",
+    "teammate_head_to_head-01.0",
+    "teammate_head_to_head-02.0",
+    "teammate_head_to_head-03.0",
+    "teammate_head_to_head-04.0"
+  ],
+  "baseline_sha256": "2e7f01486d08a6ad3211359cc93e4215356d1b30a735de3a2f5a7e25d50ee53f",
+  "revised_sha256": "e10ab36254adbaeb69b72fe89b3c14e4b6bb8cd95fbb57f44af7e792ce149349",
+  "audit_script_sha256": "d36cb435ebd8cd66f28352312b3b0b5af7e57305edfee6e3a3a6f4a97fb05a0f",
+  "results": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "few_shot",
+      "compared_cases": 58,
+      "faithfulness": {
+        "n": 58,
+        "before_passed": 46,
+        "after_passed": 48,
+        "before_rate": 0.7931034482758621,
+        "after_rate": 0.8275862068965517,
+        "percentage_point_change": 3.4482758620689653,
+        "fixed": [
+          "constructor_performance-02.0",
+          "prediction-1-1075-832"
+        ],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 43,
+        "before_passed": 43,
+        "after_passed": 41,
+        "before_rate": 1.0,
+        "after_rate": 0.9534883720930233,
+        "percentage_point_change": -4.651162790697675,
+        "fixed": [],
+        "regressed": [
+          "edge-race-ambiguity.1",
+          "teammate_head_to_head-03.0"
+        ]
+      },
+      "fidelity": {
+        "n": 11,
+        "before_passed": 11,
+        "after_passed": 11,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 4,
+        "before_passed": 4,
+        "after_passed": 4,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 1060,
+        "after_mean": 1265
+      },
+      "output_tokens": {
+        "before_mean": 592.1379310344828,
+        "after_mean": 472.5689655172414
+      },
+      "latency_ms": {
+        "before_mean": 1994.9827586206711,
+        "after_mean": 3295.534482758363
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "zero_shot",
+      "compared_cases": 58,
+      "faithfulness": {
+        "n": 58,
+        "before_passed": 49,
+        "after_passed": 48,
+        "before_rate": 0.8448275862068966,
+        "after_rate": 0.8275862068965517,
+        "percentage_point_change": -1.7241379310344827,
+        "fixed": [],
+        "regressed": [
+          "prediction-1-1075-1"
+        ]
+      },
+      "correctness": {
+        "n": 43,
+        "before_passed": 43,
+        "after_passed": 43,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 11,
+        "before_passed": 11,
+        "after_passed": 11,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 4,
+        "before_passed": 4,
+        "after_passed": 4,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 930.0172413793103,
+        "after_mean": 1135.0172413793102
+      },
+      "output_tokens": {
+        "before_mean": 697.3275862068965,
+        "after_mean": 528.1034482758621
+      },
+      "latency_ms": {
+        "before_mean": 1960.2068965517713,
+        "after_mean": 3030.9999999999804
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "few_shot",
+      "compared_cases": 58,
+      "faithfulness": {
+        "n": 58,
+        "before_passed": 46,
+        "after_passed": 51,
+        "before_rate": 0.7931034482758621,
+        "after_rate": 0.8793103448275862,
+        "percentage_point_change": 8.620689655172415,
+        "fixed": [
+          "constructor_performance-01.0",
+          "prediction-0-1075-1",
+          "prediction-0-1075-4",
+          "prediction-1-1075-1",
+          "prediction-1-1075-815"
+        ],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 43,
+        "before_passed": 43,
+        "after_passed": 43,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 11,
+        "before_passed": 11,
+        "after_passed": 11,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 4,
+        "before_passed": 4,
+        "after_passed": 4,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 1060,
+        "after_mean": 1265
+      },
+      "output_tokens": {
+        "before_mean": 501.6896551724138,
+        "after_mean": 410.2931034482759
+      },
+      "latency_ms": {
+        "before_mean": 1491.5862068966096,
+        "after_mean": 1743.8965517242743
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "zero_shot",
+      "compared_cases": 58,
+      "faithfulness": {
+        "n": 58,
+        "before_passed": 48,
+        "after_passed": 49,
+        "before_rate": 0.8275862068965517,
+        "after_rate": 0.8448275862068966,
+        "percentage_point_change": 1.7241379310344827,
+        "fixed": [
+          "prediction-0-1075-4",
+          "prediction-1-1075-1"
+        ],
+        "regressed": [
+          "prediction-1-1075-807"
+        ]
+      },
+      "correctness": {
+        "n": 43,
+        "before_passed": 43,
+        "after_passed": 42,
+        "before_rate": 1.0,
+        "after_rate": 0.9767441860465116,
+        "percentage_point_change": -2.3255813953488373,
+        "fixed": [],
+        "regressed": [
+          "teammate_head_to_head-02.0"
+        ]
+      },
+      "fidelity": {
+        "n": 11,
+        "before_passed": 11,
+        "after_passed": 11,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 4,
+        "before_passed": 4,
+        "after_passed": 4,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 930.0172413793103,
+        "after_mean": 1135.0172413793102
+      },
+      "output_tokens": {
+        "before_mean": 635.0344827586207,
+        "after_mean": 541.1034482758621
+      },
+      "latency_ms": {
+        "before_mean": 1448.6206896551798,
+        "after_mean": 1174.1724137928973
+      }
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "few_shot",
+      "compared_cases": 58,
+      "faithfulness": {
+        "n": 58,
+        "before_passed": 58,
+        "after_passed": 58,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 43,
+        "before_passed": 43,
+        "after_passed": 43,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 11,
+        "before_passed": 11,
+        "after_passed": 11,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 4,
+        "before_passed": 4,
+        "after_passed": 4,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 1179.1206896551723,
+        "after_mean": 1387.1206896551723
+      },
+      "output_tokens": {
+        "before_mean": 133.8448275862069,
+        "after_mean": 122
+      },
+      "latency_ms": {
+        "before_mean": 2225.500000000011,
+        "after_mean": 3116.103448275806
+      }
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "zero_shot",
+      "compared_cases": 58,
+      "faithfulness": {
+        "n": 58,
+        "before_passed": 54,
+        "after_passed": 54,
+        "before_rate": 0.9310344827586207,
+        "after_rate": 0.9310344827586207,
+        "percentage_point_change": 0.0,
+        "fixed": [
+          "prediction-0-1075-4",
+          "prediction-1-1075-807"
+        ],
+        "regressed": [
+          "prediction-0-1075-815",
+          "prediction-1-1075-815"
+        ]
+      },
+      "correctness": {
+        "n": 43,
+        "before_passed": 43,
+        "after_passed": 43,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 11,
+        "before_passed": 11,
+        "after_passed": 11,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 4,
+        "before_passed": 4,
+        "after_passed": 4,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 1035.2586206896551,
+        "after_mean": 1243.2586206896551
+      },
+      "output_tokens": {
+        "before_mean": 359.6896551724138,
+        "after_mean": 259.6034482758621
+      },
+      "latency_ms": {
+        "before_mean": 2252.1206896551653,
+        "after_mean": 2860.2413793104743
+      }
+    }
+  ],
+  "interpretation": "Identical evidence and case subset for every model/style. Automatic numerical/name faithfulness is distinct from complete semantic grounding. Provider fallbacks are excluded."
+}

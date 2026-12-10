@@ -1,0 +1,17 @@
+{
+  "assessment_type": "Independent AI-agent ratings supplied by the user",
+  "raters": [
+    {
+      "rater": 1,
+      "source_filename": "agent-1-ratings.csv",
+      "preserved_file": "agent-1/ratings.csv",
+      "sha256": "926c90295289ef7159f75019b79033a6728f22822fdcca77a8ca64adf5778233"
+    },
+    {
+      "rater": 2,
+      "source_filename": "agent-2-ratings.csv",
+      "preserved_file": "agent-2/ratings.csv",
+      "sha256": "7339177f79bf052cc6ece0ec34ba9250b8ec4a0725d097e2959408646dfdeb71"
+    }
+  ]
+}

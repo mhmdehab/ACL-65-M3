@@ -95,13 +95,15 @@ class SnapshotRetriever:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--capture", type=Path, default=Path("evaluation/results/qa-gold-v5.json"),
+                        help="Verified gold capture to compare with current application turns")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a new output path; verification evidence is immutable")
     root = Path(__file__).resolve().parents[1]
     dataset = json.loads((root / "evaluation/datasets/qa-integration-v2.json").read_text(encoding="utf-8"))
-    capture = json.loads((root / "evaluation/results/qa-gold-v4.json").read_text(encoding="utf-8"))
+    capture = json.loads((root / args.capture).read_text(encoding="utf-8"))
     validate_capture(dataset, capture)
     validate_sources(root, capture)
     runtime = load_runtime(root)
@@ -141,6 +143,7 @@ def main():
         if runtime.get("driver"):
             runtime["driver"].close()
     report = dict(timestamp=datetime.now(timezone.utc).isoformat(),
+        gold_capture=str(args.capture),
         retrieval="live Neo4j" if args.live else "frozen query-generated snapshots",
         classifier="versioned deployed classifier", provider="missing-key deterministic fallback; zero live calls",
         cases=len(records), passed=sum(r["passed"] for r in records), results=records,

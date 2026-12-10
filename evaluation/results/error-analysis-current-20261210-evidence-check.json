@@ -1,0 +1,89 @@
+{
+  "verified_at_utc": "2026-12-10T17:44:22.338929+00:00",
+  "reuse_existing_llm_audit": true,
+  "original_audit": "evaluation/results/stage5/report-llm-v1-audit.json",
+  "original_paired_cases": 58,
+  "original_paired_responses": 348,
+  "matched_fields": {
+    "prompt": 348,
+    "evidence": 348,
+    "identity": 348,
+    "question": 348,
+    "model": 348,
+    "style": 348
+  },
+  "production_generation_sources_match": {
+    "llm/__init__.py": true,
+    "llm/evidence.py": true,
+    "llm/extended_fallbacks.py": true,
+    "llm/fallbacks.py": true,
+    "llm/generation.py": true,
+    "llm/groq_adapter.py": true,
+    "llm/prompts.py": true
+  },
+  "offline_reaudit_identical": true,
+  "fresh_graph_snapshots_match_previous": true,
+  "fresh_entity_checks": {
+    "passed": 53,
+    "total": 53,
+    "oracle_intent": true
+  },
+  "fresh_live_retrieval_checks": {
+    "passed": 24,
+    "total": 24
+  },
+  "fresh_live_application_checks": {
+    "passed": 44,
+    "total": 44,
+    "turns": 49,
+    "live_llm_calls": false
+  },
+  "supplemental_statuses": {
+    "pending": 297,
+    "generated": 49,
+    "fallback": 2
+  },
+  "supplemental_run": "evaluation/results/stage5/error-analysis-current-20261210-continued.sqlite",
+  "supplemental_use": "Illustrative examples only; do not replace the original paired model metrics or two-rater scores.",
+  "semantic_review": {
+    "reviewer": "Assistant checked saved answers against supplied evidence; not independent human ratings",
+    "examples": [
+      {
+        "response_id": "constructor_performance-01.0/few_shot/openai/gpt-oss-20b",
+        "stage": "row_misreading",
+        "explanation": "Describes Entries=38 as 38 races although Races_With_Data=19.",
+        "answer_sha256": "213b879a9df936c27c5ceb5bb11a49f67fc3042d603ee8b94497588cc9bfc0e7",
+        "evidence": {
+          "content_hash": "8f3180f0527ce36fb9a9e740886ad7867eb8ecd69aac4007fd6cd4b64649fbfb",
+          "prediction_request_id": null,
+          "retrieval_id": "constructor_performance-01.0",
+          "snapshot_id": "sha256-8f3180f0527ce36fb9a9e740886ad7867eb8ecd69aac4007fd6cd4b64649fbfb"
+        }
+      },
+      {
+        "response_id": "prediction-0-1075-832/zero_shot/openai/gpt-oss-120b",
+        "stage": "row_misreading",
+        "explanation": "Treats probability threshold 0.235 as log odds and converts it to about 56%.",
+        "answer_sha256": "240b55891551927349a2e823b673b52270c4790c8aa815cd97e1bb4208ce906f",
+        "evidence": {
+          "content_hash": "d2a9bd9558d82898431bfc9759f40e75138b81b4445664ddf027ff8d470d1a24",
+          "prediction_request_id": "prediction-0-1075-832",
+          "retrieval_id": null,
+          "snapshot_id": "sha256-d2a9bd9558d82898431bfc9759f40e75138b81b4445664ddf027ff8d470d1a24"
+        }
+      },
+      {
+        "response_id": "prediction-0-1075-832/zero_shot/openai/gpt-oss-120b",
+        "stage": "hallucination",
+        "explanation": "Claims supporting circuit history informs a driver-circuit feature, absent from all 23 scored inputs.",
+        "answer_sha256": "240b55891551927349a2e823b673b52270c4790c8aa815cd97e1bb4208ce906f",
+        "evidence": {
+          "content_hash": "d2a9bd9558d82898431bfc9759f40e75138b81b4445664ddf027ff8d470d1a24",
+          "prediction_request_id": "prediction-0-1075-832",
+          "retrieval_id": null,
+          "snapshot_id": "sha256-d2a9bd9558d82898431bfc9759f40e75138b81b4445664ddf027ff8d470d1a24"
+        }
+      }
+    ]
+  }
+}

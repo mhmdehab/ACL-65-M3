@@ -1,0 +1,371 @@
+{
+  "experiment": "faithfulness-prompt-v2",
+  "primary_metric": "faithfulness",
+  "baseline_audit": "evaluation\\results\\stage5\\report-llm-v1-audit.json",
+  "baseline_audit_sha256": "2e7f01486d08a6ad3211359cc93e4215356d1b30a735de3a2f5a7e25d50ee53f",
+  "baseline_prompt_sha256": "5e97b44f55f593334c201daa5a9a01bf45ef988fc643c97a5b89ab3ac23a1bd3",
+  "scorer": "scripts/evaluate_report_llm.py",
+  "scorer_sha256": "d36cb435ebd8cd66f28352312b3b0b5af7e57305edfee6e3a3a6f4a97fb05a0f",
+  "cases": 58,
+  "case_ids": [
+    "driver_season_summary-01.0",
+    "driver_season_summary-02.0",
+    "driver_season_summary-03.0",
+    "driver_season_summary-04.0",
+    "driver_podiums-01.0",
+    "driver_podiums-02.0",
+    "driver_podiums-03.0",
+    "driver_podiums-04.0",
+    "constructor_performance-01.0",
+    "constructor_performance-02.0",
+    "constructor_performance-03.0",
+    "constructor_performance-04.0",
+    "teammate_head_to_head-01.0",
+    "teammate_head_to_head-02.0",
+    "teammate_head_to_head-03.0",
+    "teammate_head_to_head-04.0",
+    "race_podium-01.0",
+    "race_podium-02.0",
+    "race_podium-03.0",
+    "race_podium-04.0",
+    "grid_finish_gains-01.0",
+    "grid_finish_gains-02.0",
+    "grid_finish_gains-03.0",
+    "grid_finish_gains-04.0",
+    "fastest_pit_stops-01.0",
+    "fastest_pit_stops-02.0",
+    "fastest_pit_stops-03.0",
+    "fastest_pit_stops-04.0",
+    "season_drivers-01.0",
+    "season_drivers-02.0",
+    "season_drivers-03.0",
+    "season_drivers-04.0",
+    "edge-schumacher.1",
+    "edge-missing-driver.1",
+    "edge-year-followup.0",
+    "edge-driver-followup.0",
+    "edge-pronoun.0",
+    "edge-explicit-intent.0",
+    "edge-slot-ambiguity.1",
+    "edge-refusal-cache.1",
+    "edge-zero-points.0",
+    "edge-career-reset.0",
+    "edge-race-ambiguity.1",
+    "benchmark-ho-oos-1",
+    "benchmark-ho-oos-2",
+    "benchmark-ho-oos-3",
+    "benchmark-ho-oos-4",
+    "prediction-0-1075-815",
+    "prediction-0-1075-1",
+    "prediction-0-1075-832",
+    "prediction-0-1075-4",
+    "prediction-0-1075-807",
+    "prediction-1-1075-815",
+    "prediction-1-1075-1",
+    "prediction-1-1075-832",
+    "prediction-1-1075-4",
+    "prediction-1-1075-807",
+    "prediction-2-1075-830"
+  ],
+  "models": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b"
+  ],
+  "styles": [
+    "zero_shot",
+    "few_shot"
+  ],
+  "planned_responses": 348,
+  "settings": {
+    "temperature": 0,
+    "max_completion_tokens": 4096
+  },
+  "intervention": "Add explicit grounding and concise-answer instructions. Preserve examples, evidence, models and generation settings.",
+  "analysis": "Use the same 58 cases for every completed group. If any calls fail, report exclusions and compare baseline and revised answers on the identical paired subset; do not silently compare different denominators.",
+  "semantic_review": "Separately inspect entry/race count interpretation, probability-threshold scale and attribution of graph context to scored model inputs. These checks do not change the primary automatic metric.",
+  "baseline_summary": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "few_shot",
+      "planned": 62,
+      "generated": 59,
+      "compared": 58,
+      "excluded_generated": 1,
+      "statuses": {
+        "generated": 59,
+        "fallback": 3
+      },
+      "correctness": {
+        "passed": 43,
+        "n": 43,
+        "rate": 1
+      },
+      "faithfulness": {
+        "passed": 46,
+        "n": 58,
+        "rate": 0.7931034482758621
+      },
+      "fidelity": {
+        "passed": 11,
+        "n": 11,
+        "rate": 1
+      },
+      "refusal": {
+        "passed": 4,
+        "n": 4,
+        "rate": 1
+      },
+      "latency_ms": {
+        "mean": 1994.9827586206711,
+        "n": 58,
+        "missing": 0
+      },
+      "input_tokens": {
+        "mean": 1060,
+        "n": 58,
+        "missing": 0
+      },
+      "output_tokens": {
+        "mean": 592.1379310344828,
+        "n": 58,
+        "missing": 0
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "zero_shot",
+      "planned": 62,
+      "generated": 60,
+      "compared": 58,
+      "excluded_generated": 2,
+      "statuses": {
+        "generated": 60,
+        "fallback": 2
+      },
+      "correctness": {
+        "passed": 43,
+        "n": 43,
+        "rate": 1
+      },
+      "faithfulness": {
+        "passed": 49,
+        "n": 58,
+        "rate": 0.8448275862068966
+      },
+      "fidelity": {
+        "passed": 11,
+        "n": 11,
+        "rate": 1
+      },
+      "refusal": {
+        "passed": 4,
+        "n": 4,
+        "rate": 1
+      },
+      "latency_ms": {
+        "mean": 1960.2068965517713,
+        "n": 58,
+        "missing": 0
+      },
+      "input_tokens": {
+        "mean": 930.0172413793103,
+        "n": 58,
+        "missing": 0
+      },
+      "output_tokens": {
+        "mean": 697.3275862068965,
+        "n": 58,
+        "missing": 0
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "few_shot",
+      "planned": 62,
+      "generated": 58,
+      "compared": 58,
+      "excluded_generated": 0,
+      "statuses": {
+        "generated": 58,
+        "fallback": 4
+      },
+      "correctness": {
+        "passed": 43,
+        "n": 43,
+        "rate": 1
+      },
+      "faithfulness": {
+        "passed": 46,
+        "n": 58,
+        "rate": 0.7931034482758621
+      },
+      "fidelity": {
+        "passed": 11,
+        "n": 11,
+        "rate": 1
+      },
+      "refusal": {
+        "passed": 4,
+        "n": 4,
+        "rate": 1
+      },
+      "latency_ms": {
+        "mean": 1491.5862068966096,
+        "n": 58,
+        "missing": 0
+      },
+      "input_tokens": {
+        "mean": 1060,
+        "n": 58,
+        "missing": 0
+      },
+      "output_tokens": {
+        "mean": 501.6896551724138,
+        "n": 58,
+        "missing": 0
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "zero_shot",
+      "planned": 62,
+      "generated": 59,
+      "compared": 58,
+      "excluded_generated": 1,
+      "statuses": {
+        "generated": 59,
+        "fallback": 3
+      },
+      "correctness": {
+        "passed": 43,
+        "n": 43,
+        "rate": 1
+      },
+      "faithfulness": {
+        "passed": 48,
+        "n": 58,
+        "rate": 0.8275862068965517
+      },
+      "fidelity": {
+        "passed": 11,
+        "n": 11,
+        "rate": 1
+      },
+      "refusal": {
+        "passed": 4,
+        "n": 4,
+        "rate": 1
+      },
+      "latency_ms": {
+        "mean": 1448.6206896551798,
+        "n": 58,
+        "missing": 0
+      },
+      "input_tokens": {
+        "mean": 930.0172413793103,
+        "n": 58,
+        "missing": 0
+      },
+      "output_tokens": {
+        "mean": 635.0344827586207,
+        "n": 58,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "few_shot",
+      "planned": 62,
+      "generated": 58,
+      "compared": 58,
+      "excluded_generated": 0,
+      "statuses": {
+        "generated": 58,
+        "fallback": 4
+      },
+      "correctness": {
+        "passed": 43,
+        "n": 43,
+        "rate": 1
+      },
+      "faithfulness": {
+        "passed": 58,
+        "n": 58,
+        "rate": 1
+      },
+      "fidelity": {
+        "passed": 11,
+        "n": 11,
+        "rate": 1
+      },
+      "refusal": {
+        "passed": 4,
+        "n": 4,
+        "rate": 1
+      },
+      "latency_ms": {
+        "mean": 2225.500000000011,
+        "n": 58,
+        "missing": 0
+      },
+      "input_tokens": {
+        "mean": 1179.1206896551723,
+        "n": 58,
+        "missing": 0
+      },
+      "output_tokens": {
+        "mean": 133.8448275862069,
+        "n": 58,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "zero_shot",
+      "planned": 62,
+      "generated": 60,
+      "compared": 58,
+      "excluded_generated": 2,
+      "statuses": {
+        "generated": 60,
+        "fallback": 2
+      },
+      "correctness": {
+        "passed": 43,
+        "n": 43,
+        "rate": 1
+      },
+      "faithfulness": {
+        "passed": 54,
+        "n": 58,
+        "rate": 0.9310344827586207
+      },
+      "fidelity": {
+        "passed": 11,
+        "n": 11,
+        "rate": 1
+      },
+      "refusal": {
+        "passed": 4,
+        "n": 4,
+        "rate": 1
+      },
+      "latency_ms": {
+        "mean": 2252.1206896551653,
+        "n": 58,
+        "missing": 0
+      },
+      "input_tokens": {
+        "mean": 1035.2586206896551,
+        "n": 58,
+        "missing": 0
+      },
+      "output_tokens": {
+        "mean": 359.6896551724138,
+        "n": 58,
+        "missing": 0
+      }
+    }
+  ]
+}

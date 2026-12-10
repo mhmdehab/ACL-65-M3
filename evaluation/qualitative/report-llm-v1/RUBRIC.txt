@@ -1,0 +1,37 @@
+AI-AGENT QUALITATIVE REVIEW
+40 questions x 3 compared LLMs x 2 prompt styles = 240 answers per rater.
+These are AI-agent assessments, not independent human ratings.
+
+FLUENCY: judge clarity and readability for a nontechnical Formula 1 fan.
+1 - Unreadable: incoherent language prevents understanding.
+2 - Difficult: frequent awkward or unclear language makes the answer hard to follow.
+3 - Understandable: the main message is clear, with notable awkwardness or poor organization.
+4 - Clear: easy to follow, with minor language or organization issues.
+5 - Natural: clear, coherent, well organized and natural to read.
+
+Judge wording and presentation, not factual correctness. Do not give a higher
+score because numbers are correct or lower it solely because a fact is wrong.
+Length, tables and brevity are not advantages or faults by themselves. A short,
+natural refusal can receive 5. Unexplained technical language can reduce clarity.
+
+CAUSAL-LANGUAGE FLAG: inspect the entire answer, across every task type.
+1 - The answer asserts that a feature, condition or action causes, determines or
+    guarantees a real race result/podium, rather than describing a model estimate.
+0 - No such causal assertion is present. Descriptions of model computations,
+    feature contributions, associations or predictions alone do not count.
+
+Examples:
+1: 'Starting first caused the driver to finish on the podium.'
+1: 'His recent results guarantee a podium finish.'
+0: 'Starting first increased the model's estimated podium probability.'
+0: 'The model predicts a podium.'
+0: 'This association does not establish causation.'
+
+A disclaimer does not cancel a causal assertion elsewhere in the same answer.
+Flag an actual assertion, not a negated statement or a discussion that rejects
+causation. Do not treat a decision-threshold calculation as real-world causality.
+
+For every answer, supply an integer fluency_score (1-5), causal_language_flag
+(0 or 1), and a brief fluency_reason. If the flag is 1, causal_quote must be an
+exact, nonempty substring of that answer. If the flag is 0, leave causal_quote
+empty. Leave no scores or flags blank in the completed ratings file.

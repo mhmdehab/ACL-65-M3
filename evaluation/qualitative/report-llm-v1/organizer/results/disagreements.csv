@@ -1,0 +1,976 @@
+﻿response_id,case_id,task,intent,model,style,question,answer,rater1_fluency,rater2_fluency,rater1_causal,rater2_causal,rater1_fluency_reason,rater2_fluency_reason,rater1_causal_quote,rater2_causal_quote
+benchmark-ho-oos-1/few_shot/qwen/qwen3.8-27b,benchmark-ho-oos-1,refusal,out_of_scope,qwen/qwen3.8-27b,few_shot,What is the temperature in Abu Dhabi right now?,I do not have the knowledge to answer that question.,5,4,0,0,The short refusal is clear and grammatically natural.,Clear but slightly stilted refusal wording.,,
+benchmark-ho-oos-1/zero_shot/qwen/qwen3.8-27b,benchmark-ho-oos-1,refusal,out_of_scope,qwen/qwen3.8-27b,zero_shot,What is the temperature in Abu Dhabi right now?,I don't have the knowledge to answer that question.,5,4,0,0,The short refusal is clear and grammatically natural.,Clear but slightly stilted refusal wording.,,
+benchmark-ho-oos-2/few_shot/qwen/qwen3.8-27b,benchmark-ho-oos-2,refusal,out_of_scope,qwen/qwen3.8-27b,few_shot,Who was the 2007 world champion?,I do not have the knowledge to answer that question.,5,4,0,0,The short refusal is clear and grammatically natural.,Clear but slightly stilted refusal wording.,,
+benchmark-ho-oos-2/zero_shot/qwen/qwen3.8-27b,benchmark-ho-oos-2,refusal,out_of_scope,qwen/qwen3.8-27b,zero_shot,Who was the 2007 world champion?,I lack the knowledge to answer this question.,5,4,0,0,The brief refusal is grammatically clear and natural.,Clear but slightly stilted refusal wording.,,
+benchmark-ho-oos-3/few_shot/qwen/qwen3.8-27b,benchmark-ho-oos-3,refusal,out_of_scope,qwen/qwen3.8-27b,few_shot,Which driver set the fastest lap at Monaco in 2021?,I do not have the knowledge to answer that question.,5,4,0,0,The short refusal is clear and grammatically natural.,Clear but slightly stilted refusal wording.,,
+benchmark-ho-oos-3/zero_shot/qwen/qwen3.8-27b,benchmark-ho-oos-3,refusal,out_of_scope,qwen/qwen3.8-27b,zero_shot,Which driver set the fastest lap at Monaco in 2021?,I lack the knowledge to answer this question.,5,4,0,0,The brief refusal is grammatically clear and natural.,Clear but slightly stilted refusal wording.,,
+benchmark-ho-oos-4/few_shot/qwen/qwen3.8-27b,benchmark-ho-oos-4,refusal,out_of_scope,qwen/qwen3.8-27b,few_shot,What is Charles Leclerc's salary?,I do not have the knowledge to answer that question.,5,4,0,0,The short refusal is clear and grammatically natural.,Clear but slightly stilted refusal wording.,,
+constructor_performance-02.0/zero_shot/openai/gpt-oss-120b,constructor_performance-02.0,qa,constructor_performance,openai/gpt-oss-120b,zero_shot,Count the Mercedes constructor race wins in 2019.,"**Mercedes constructor race wins in 2019**
+
+- **Constructor:** “Mercedes”  
+- **Wins:** **15** (count of distinct Grand Prix races won)
+
+**Scope of the data**
+
+- Coverage dates: 2019‑03‑17 to 2019‑12‑01 (the period for which the dataset records results).  
+- Observation count: 42 entries (all races with data in the scope).  
+- No truncation of the result set (the row containing the win total is complete).  
+
+**Notes**
+
+- Wins are counted as distinct Grand Prix races where the Mercedes constructor finished first.  
+- The figure does **not** include sprint race wins or any points‑related data; it reflects only the official race victories recorded for the 2019 season.  
+
+**Result:** Mercedes recorded **15** constructor race wins in the 2019 season.",5,4,0,0,"The win total, definition, and coverage are clearly organized.",Clear answer; observation count and truncation notes are confusing filler for fans.,,
+constructor_performance-03.0/zero_shot/openai/gpt-oss-120b,constructor_performance-03.0,qa,constructor_performance,openai/gpt-oss-120b,zero_shot,How many driver podium finishes did constructor Renault record in 2006?,"**Answer**
+
+- **Driver podium finishes for Renault in 2006:** **19**  
+
+**Scope & context**
+
+- **Season covered:** 2006 (from 12 March 2006 to 22 October 2006).  
+- **Data source:** The supplied dataset row for constructor Renault.  
+- **Definition used:** “Podium finishes count each driver once per constructor/race” (as noted in the dataset notes).  
+
+**Notes**
+
+- The figure is a recorded count (not an estimate); a zero would be meaningful, but the data shows 19.  
+- No ties, exclusions, or truncation affect this number – the row is complete and not truncated.  
+
+Thus, Renault recorded **19 driver podium finishes** during the 2006 Formula 1 season.",5,4,0,0,The count and definition are clearly presented in organized sections.,Clear count; odd remark about zero being meaningful adds clutter.,,
+constructor_performance-03.0/zero_shot/qwen/qwen3.8-27b,constructor_performance-03.0,qa,constructor_performance,qwen/qwen3.8-27b,zero_shot,How many driver podium finishes did constructor Renault record in 2006?,"Renault recorded **19 driver podium finishes** in 2006.
+
+*   **Scope:** 2006 season (March 12 – October 22, 2006).
+*   **Definition:** This count includes each driver’s podium placement individually (e.g., if two Renault drivers finished on the podium in the same race, it counts as 2).
+*   **Source:** Supplied dataset row for Constructor ID 4 (Renault).",5,4,0,0,"The count is clear, and the two-driver example makes the definition easy to understand.",Clear answer; constructor ID source line is unneeded jargon.,,
+constructor_performance-04.0/zero_shot/openai/gpt-oss-20b,constructor_performance-04.0,qa,constructor_performance,openai/gpt-oss-20b,zero_shot,How many podium races did the Williams constructor have in 1996?,"**Answer**
+
+Williams secured **14 podium races** in the 1996 Formula 1 season.
+
+**Details & Scope**
+
+- **Unit**: Number of races in which the constructor finished on the podium (1st, 2nd, or 3rd place).  
+- **Scope**: The figure comes from the dataset covering the 1996 season, specifically the races held between **1996‑03‑10** and **1996‑10‑13**.  
+- **Exclusions**:  
+  - Only full Grand Prix races are counted; sprint races (if any) are excluded.  
+  - Each race is counted once, regardless of how many Williams drivers finished on the podium.  
+- **Truncation**: The dataset is not truncated for this statistic; the value 14 is the complete count for the covered period.  
+- **Ties**: None—podium races are a count, not a ranking.
+
+Thus, according to the supplied evidence, Williams achieved 14 podium finishes in 1996.",5,4,0,0,The count and per-race definition are clearly presented in organized bullets.,"Clear overall, but odd tie note and shift to podium finishes muddle wording.",,
+driver_podiums-01.0/few_shot/openai/gpt-oss-120b,driver_podiums-01.0,qa,driver_podiums,openai/gpt-oss-120b,few_shot,How many podium races did Daniel Ricciardo have across his recorded career?,"Daniel Ricciardo recorded **32 podium races** in his career as captured by the provided dataset.
+
+- **Scope:** The count covers the entire recorded dataset for the driver (no start‑year or end‑year limits were supplied).  
+- **Units:** Number of podium finishes (places 1‑3).  
+- **Exclusions:** None noted; the dataset counts each podium once per driver/race, even in shared drives.  
+- **Truncation:** The data is not truncated.  
+
+Thus, across the recorded 257 races in the dataset, Ricciardo achieved 32 podiums.",5,4,0,0,The total and dataset scope are clearly explained with readable bullets.,Clear count; 'shared drives' exclusion note is unclear for fans.,,
+driver_podiums-03.0/zero_shot/openai/gpt-oss-120b,driver_podiums-03.0,qa,driver_podiums,openai/gpt-oss-120b,zero_shot,How many podium races did Sergio Pérez have from 2023 through 2023?,"Sergio Pérez recorded **9 podium races** in the 2023 season (the only year covered by the query).  
+
+- **Scope:** 2023 → 2023 (year range)  
+- **Units:** count of podium finishes (top‑3 race results)  
+- **Data source:** the supplied dataset row for driver 815 (Sergio Pérez)  
+
+No other years or additional filters were applied.",5,4,0,0,The count and scope are clearly expressed in readable bullets.,Clear count; driver ID reference is unneeded jargon.,,
+driver_podiums-04.0/zero_shot/openai/gpt-oss-20b,driver_podiums-04.0,qa,driver_podiums,openai/gpt-oss-20b,zero_shot,How many podium races did Nico Rosberg have from 2014 through 2016?,"**Answer**
+
+Nico Rosberg finished on the podium **46 times** in Formula 1 races between the 2014 and 2016 seasons.
+
+**Details**
+
+- **Driver:** Nico Rosberg  
+- **Scope:** 2014 – 2016 (inclusive)  
+- **Unit:** Number of podium finishes (top‑3 results)  
+- **Data source:** Recorded dataset evidence for the supplied canonical ID and year range  
+- **Exclusions:** Only races with recorded data are counted; races without data are not included.  
+- **Truncation:** None – the dataset is complete for the requested period.  
+
+Thus, within the specified three‑year window, Rosberg achieved 46 podiums.",4,5,0,0,"The count is clear, but canonical-ID wording makes the source note slightly technical.",Clear answer with organized details.,,
+driver_podiums-04.0/zero_shot/qwen/qwen3.8-27b,driver_podiums-04.0,qa,driver_podiums,qwen/qwen3.8-27b,zero_shot,How many podium races did Nico Rosberg have from 2014 through 2016?,"Nico Rosberg had **46 podium finishes** in **59 races** from 2014 through 2016.
+
+*   **Scope:** 2014–2016 seasons.
+*   **Units:** Number of races.
+*   **Data Status:** The list is not truncated.
+*   **Note:** A podium finish is defined as finishing in 1st, 2nd, or 3rd place.",5,4,0,0,"The count, coverage, and podium definition are clearly stated.",Clear answer; 'list is not truncated' note is odd for a single count.,,
+driver_season_summary-01.0/zero_shot/openai/gpt-oss-20b,driver_season_summary-01.0,qa,driver_season_summary,openai/gpt-oss-20b,zero_shot,Give the Grand Prix points and wins for Fernando Alonso in 2012.,"**Fernando Alonso – 2012 season**
+
+| Statistic | Value |
+|-----------|-------|
+| Grand Prix points | **278 points** |
+| Wins | **3** |
+
+**Scope & notes**
+
+- The figures come from the 2012 season data for the canonical driver ID 4 (Fernando Alonso).  
+- Grand Prix points are calculated **excluding sprint races** and are **not the official championship standings**.  
+- No truncation or filtering was applied; the full season record is shown.  
+- There are no ties reported for these statistics.",5,4,0,0,The simple totals table and scope notes are easy to understand.,Clear table; canonical driver ID adds minor jargon.,,
+driver_season_summary-03.0/zero_shot/openai/gpt-oss-20b,driver_season_summary-03.0,qa,driver_season_summary,openai/gpt-oss-20b,zero_shot,Give the Grand Prix points and wins for Kimi Räikkönen in 2007.,"**Kimi Räikkönen – 2007 Season Summary**
+
+| Statistic | Value |
+|-----------|-------|
+| Grand Prix points | **110.0** |
+| Wins | **6** |
+
+**Scope & Notes**
+
+- The figures come from the supplied dataset for the 2007 season, covering all 17 races in which Räikkönen entered.  
+- The points total excludes sprint races (there were none in 2007) and is not the official championship standing; it is the raw points earned in the 17 Grand Prix events.  
+- No truncation or filtering was applied; the data set is complete for this driver and season.  
+- Units: points are expressed as a decimal (110.0).  
+- The win count is an integer (6).  
+
+If you need further details (e.g., finish positions per race), let me know!",5,4,0,0,The simple table and readable notes present the season totals clearly.,Clear table; padded unit notes about decimals and integers are unnecessary.,,
+fastest_pit_stops-02.0/zero_shot/openai/gpt-oss-120b,fastest_pit_stops-02.0,qa,fastest_pit_stops,openai/gpt-oss-120b,zero_shot,Which stops have the shortest recorded duration at the 2018 Spanish Grand Prix? Give milliseconds and retain ties.,"**Shortest recorded pit‑stop at the 2018 Spanish Grand Prix**
+
+| Driver | Lap | Stop | Recorded duration (ms) |
+|--------|-----|------|------------------------|
+| **Lance Stroll** | 20 | 1 | **21 351 ms** |
+
+- **Scope** – This answer is based on the recorded dataset supplied for the 2018 Spanish Grand Prix (canonical ID 993). The dataset contains **1** observation, all of which match the query; no rows were omitted or truncated.  
+- **Units** – Durations are given in **milliseconds** as recorded in the source data.  
+- **Ties** – No other stop shares the same minimum duration, so there are no ties to retain.  
+
+No additional stops meet the “shortest” (minimum) criterion within the provided evidence.",5,4,0,0,The table and readable notes clearly identify the stop and address ties.,Clear table; canonical ID and observation wording add jargon.,,
+fastest_pit_stops-03.0/few_shot/openai/gpt-oss-120b,fastest_pit_stops-03.0,qa,fastest_pit_stops,openai/gpt-oss-120b,few_shot,Which stops have the shortest recorded duration at the 2019 Monaco Grand Prix? Give milliseconds and retain ties.,"**Shortest recorded pit‑stop at the 2019 Monaco Grand Prix**
+
+| Driver        | Stop | Lap | Recorded duration (ms) |
+|---------------|------|-----|------------------------|
+| Carlos Sainz  | 1    | 30  | **23 795 ms**          |
+
+- **Scope** – Data are for the *Monaco Grand Prix* (canonical ID 1015) on 26 May 2019. The evidence set contains **1 matching row** and is **not truncated**.  
+- **Units** – Durations are given in **milliseconds** as recorded in the source.  
+- **Ties** – No other stop shares this minimum duration, so there are **no ties** to retain.  
+
+These are the only stops in the supplied evidence, and therefore they constitute the extreme (minimum) value requested.",5,4,0,0,"The table and scope notes clearly identify the stop, duration, and tie status.",Clear table; canonical ID adds minor jargon.,,
+fastest_pit_stops-03.0/few_shot/openai/gpt-oss-20b,fastest_pit_stops-03.0,qa,fastest_pit_stops,openai/gpt-oss-20b,few_shot,Which stops have the shortest recorded duration at the 2019 Monaco Grand Prix? Give milliseconds and retain ties.,"**Shortest pit‑stop(s) at the 2019 Monaco Grand Prix**
+
+| Driver | Stop | Duration (ms) |
+|--------|------|---------------|
+| Carlos Sainz | 1 | 23 795 ms |
+
+*Scope:* Only pit‑stop records for the 2019 Monaco Grand Prix (canonical ID 1015) are considered.  
+*Units:* Milliseconds.  
+*Exclusions:* No stationary tyre‑change time is included; only the total recorded duration is shown.  
+*Truncation:* The dataset contains a single matching row, so no truncation has occurred.  
+*Tie status:* No other stop shares the same minimum duration, so there are no ties.",5,4,0,0,The table and short labeled notes clearly identify the stop and tie status.,Clear table; canonical ID and confusing exclusion note add friction.,,
+fastest_pit_stops-03.0/zero_shot/openai/gpt-oss-120b,fastest_pit_stops-03.0,qa,fastest_pit_stops,openai/gpt-oss-120b,zero_shot,Which stops have the shortest recorded duration at the 2019 Monaco Grand Prix? Give milliseconds and retain ties.,"**Shortest recorded pit‑stop at the 2019 Monaco Grand Prix**
+
+| Driver | Lap | Stop | Recorded duration (ms) |
+|--------|-----|------|------------------------|
+| **Carlos Sainz** | 30 | 1 | **23 795 ms** |
+
+- **Scope** – The answer is based on the recorded pit‑stop dataset for the 2019 Monaco Grand Prix (canonical race ID 1015). The dataset contains **1 matching row** and is **not truncated**.  
+- **Units** – Durations are given in **milliseconds** as recorded in the source data.  
+- **Ties** – No other stop shares this minimum duration, so there are no ties to retain.  
+
+*If additional pit‑stop records existed, any other stop with the same 23 795 ms duration would also be listed, but the current evidence contains only the single entry shown above.*",5,4,0,0,The table and readable notes clearly identify the stop and address ties.,Clear table; canonical race ID adds jargon.,,
+fastest_pit_stops-04.0/zero_shot/openai/gpt-oss-20b,fastest_pit_stops-04.0,qa,fastest_pit_stops,openai/gpt-oss-20b,zero_shot,Which stops have the shortest recorded duration at the 2022 United States Grand Prix? Give milliseconds and retain ties.,"**Fastest pit stop(s) at the 2022 United States Grand Prix**
+
+| Driver | Lap | Stop | Duration (ms) |
+|--------|-----|------|---------------|
+| Yuki Tsunoda | 33 | 2 | **23 241 ms** |
+
+* **Scope** – The data set covers all pit‑stop records for the 2022 United States Grand Prix (canonical ID 1093).  
+* **Units** – Duration is expressed in milliseconds (ms).  
+* **Ties** – No other stop shares the same minimum duration; thus there is a single fastest stop.  
+* **Exclusions** – Only stops that have a recorded duration are considered; any stops lacking a duration are omitted.  
+* **Truncation** – The result set is not truncated; it contains all stops that meet the requested criteria.",5,4,0,0,"The table clearly identifies the stop, and the notes explain units and ties.",Clear table; canonical ID adds minor jargon.,,
+grid_finish_gains-01.0/few_shot/openai/gpt-oss-120b,grid_finish_gains-01.0,qa,grid_finish_gains,openai/gpt-oss-120b,few_shot,Who gained the most places from their recorded grid position at the 2017 Azerbaijan Grand Prix? Include ties.,"**Result**
+
+- **Driver:** Fernando Alonso  
+- **Places gained:** **10**  
+
+**Scope & notes**  
+- Data cover the 2017 Azerbaijan Grand Prix (race ID 976).  
+- Only recorded grid positions are considered; a grid start of 0 is excluded (per the notes).  
+- “Places gained” is calculated from the race classification (finish position) minus the recorded grid position.  
+- The dataset contains a single matching row, so Alonso is the sole driver with the maximum gain. No ties are present.",5,4,0,0,The prominent result and short explanatory notes are easy to follow.,Clear result; race ID and formula wording add minor friction.,,
+grid_finish_gains-01.0/few_shot/openai/gpt-oss-20b,grid_finish_gains-01.0,qa,grid_finish_gains,openai/gpt-oss-20b,few_shot,Who gained the most places from their recorded grid position at the 2017 Azerbaijan Grand Prix? Include ties.,"**Driver(s) who gained the most places from grid at the 2017 Azerbaijan Grand Prix**
+
+| Driver | Grid | Finish | Places Gained |
+|--------|------|--------|---------------|
+| Fernando Alonso | 19 | 9 | **10** |
+
+- **Scope**: Only the 2017 Azerbaijan Grand Prix (canonical ID 976).  
+- **Units**: Places gained (difference between grid and finish positions).  
+- **Ties**: None – Fernando Alonso is the sole maximum.  
+- **Exclusions**: Grid position 0 is excluded; gains are calculated from the race classification, not qualifying.",5,4,0,0,"The table clearly shows the gain, and the short notes explain scope and ties.",Clear table; canonical ID mention adds minor jargon.,,
+grid_finish_gains-02.0/few_shot/openai/gpt-oss-20b,grid_finish_gains-02.0,qa,grid_finish_gains,openai/gpt-oss-20b,few_shot,Who gained the most places from their recorded grid position at the 2018 German Grand Prix? Include ties.,"**Driver(s) who gained the most places from grid at the 2018 German Grand Prix**
+
+| Driver | Grid | Finish | Places Gained |
+|--------|------|--------|---------------|
+| Lewis Hamilton | 14 | 1 | **13** |
+
+- **Scope**: 2018 German Grand Prix (canonical ID 999).  
+- **Units**: places gained (difference between grid and finish positions).  
+- **Exclusions**: Grid position 0 is not considered; only race classification is used.  
+- **Ties**: None – Lewis Hamilton is the sole maximum.",5,4,0,0,"The table clearly shows the position change, and the notes explain scope and ties.",Clear table; canonical ID adds minor jargon.,,
+grid_finish_gains-02.0/zero_shot/qwen/qwen3.8-27b,grid_finish_gains-02.0,qa,grid_finish_gains,qwen/qwen3.8-27b,zero_shot,Who gained the most places from their recorded grid position at the 2018 German Grand Prix? Include ties.,"Lewis Hamilton gained the most places from his recorded grid position at the 2018 German Grand Prix.
+
+*   **Driver:** Lewis Hamilton
+*   **Grid Position:** 14
+*   **Finish Position:** 1
+*   **Places Gained:** 13
+
+**Scope and Notes:**
+*   **Ties:** The data indicates this is the maximum gain. No other drivers are listed with the same gain of 13 places.
+*   **Exclusions:** Grid position 0 is excluded from this calculation.
+*   **Data Source:** This result is based on the recorded dataset evidence for the 2018 German Grand Prix (Race ID 999).
+*   **Truncation:** The list is not truncated; only one driver met the criteria for the maximum gain in this specific query result.",5,4,0,0,The labeled values and scope notes clearly present the position gain and ties.,Clear bullets; race ID reference adds minor jargon.,,
+grid_finish_gains-03.0/few_shot/openai/gpt-oss-20b,grid_finish_gains-03.0,qa,grid_finish_gains,openai/gpt-oss-20b,few_shot,Who gained the most places from their recorded grid position at the 2020 Italian Grand Prix? Include ties.,"**Drivers who gained the most places from grid at the 2020 Italian Grand Prix**
+
+| Driver | Places Gained |
+|--------|---------------|
+| Nicholas Latifi | 9 |
+| Pierre Gasly | 9 |
+
+Both drivers tied for the maximum gain of **9 places**.  
+- **Scope**: The result is based on the recorded race classification for the 2020 Italian Grand Prix (canonical ID 1038).  
+- **Units**: Places gained (difference between finish and grid positions).  
+- **Exclusions**: Grid position 0 is not considered; gains are calculated from the official race classification, not from qualifying results.  
+- **Truncation**: No truncation was applied; the dataset contains all drivers who achieved the maximum gain.",5,4,0,0,"The table clearly presents the tied drivers, and the notes explain the scope.",Clear tie table; canonical ID adds minor jargon.,,
+grid_finish_gains-03.0/zero_shot/openai/gpt-oss-120b,grid_finish_gains-03.0,qa,grid_finish_gains,openai/gpt-oss-120b,zero_shot,Who gained the most places from their recorded grid position at the 2020 Italian Grand Prix? Include ties.,"**Result – drivers who gained the most places (maximum gain) at the 2020 Italian Grand Prix**
+
+| Driver | Places gained |
+|--------|---------------|
+| “Nicholas Latifi” | 9 |
+| “Pierre Gasly” | 9 |
+
+**Explanation**
+
+* The query asked for the **maximum** grid‑to‑finish gain ( *extreme_only*: true, *extremum*: “maximum” ) at race ID 1038 (2020‑09‑06 Italian Grand Prix).  
+* The supplied evidence contains two rows, each with a **Places_Gained** value of **9**. No other rows are present, and the data set is **not truncated**.  
+* Both drivers therefore share the top gain; ties are included as requested.  
+
+**Scope & notes**
+
+* Units: places gained (difference between recorded grid position and final race classification).  
+* Grid position “0” is excluded by the dataset rules, but no such entry appears here.  
+* The result reflects only the recorded rows; no additional drivers are inferred.",4,3,0,0,"The tied result is clear, but raw query parameters make the explanation unnecessarily technical.",Quoted driver names and internal query parameters make presentation awkward.,,
+grid_finish_gains-03.0/zero_shot/openai/gpt-oss-20b,grid_finish_gains-03.0,qa,grid_finish_gains,openai/gpt-oss-20b,zero_shot,Who gained the most places from their recorded grid position at the 2020 Italian Grand Prix? Include ties.,"**Answer**
+
+At the 2020 Italian Grand Prix, the drivers who gained the most places from their recorded grid position were:
+
+| Driver | Places Gained |
+|--------|---------------|
+| Nicholas Latifi | 9 |
+| Pierre Gasly   | 9 |
+
+**Scope & Notes**
+
+- The data come from the race classification (not qualifying) for the 2020 Italian Grand Prix (canonical ID 1038).  
+- Grid positions of 0 are excluded; gains are calculated using the recorded finish and grid positions.  
+- Both drivers tied for the maximum gain of 9 places.  
+- No other drivers in the dataset achieved a greater gain.  
+- The dataset is not truncated; all matching rows are shown.",5,4,0,0,The table and supporting notes clearly explain the tied maximum gain.,Clear tie table; canonical ID adds minor jargon.,,
+grid_finish_gains-04.0/few_shot/openai/gpt-oss-20b,grid_finish_gains-04.0,qa,grid_finish_gains,openai/gpt-oss-20b,few_shot,Who gained the most places from their recorded grid position at the 2022 Bahrain Grand Prix? Include ties.,"**Answer**
+
+- **Driver:** Yuki Tsunoda  
+- **Places gained:** 8
+
+**Scope & Notes**
+
+- The result is based on the recorded race classification for the 2022 Bahrain Grand Prix (canonical ID 1074).  
+- Grid positions of 0 are excluded; gains are calculated from the official race finish versus the qualifying grid.  
+- No other driver in the dataset tied for the maximum gain.  
+- Units: places gained.",5,4,0,0,The result and short notes clearly explain the gain and tie status.,Clear answer; canonical ID adds minor jargon.,,
+prediction-0-1075-1/few_shot/openai/gpt-oss-20b,prediction-0-1075-1,prediction,podium_prediction,openai/gpt-oss-20b,few_shot,Explain the podium estimate for Lewis Hamilton at the 2022 Saudi Arabian Grand Prix.,"**What the model says**
+
+| Item | Value |
+|------|-------|
+| **Probability of a podium** | **2.3 %** |
+| **Threshold for “podium”** | **23.5 %** |
+| **Prediction** | **No podium** (the probability is far below the threshold) |
+
+---
+
+### How the model reached that number
+
+The model is a *logistic‑regression* model.  
+It works with a quantity called **log‑odds**.  
+* A log‑odds of **0** means the odds are 1 : 1, which translates to a 50 % chance.  
+* Each **+1** in log‑odds multiplies the odds by **e ≈ 2.72** (so the probability rises sharply).  
+* Each **–1** in log‑odds divides the odds by 2.72 (probability falls sharply).
+
+The model starts from a baseline log‑odds of about **–4.0** (the “base” value in the data).  
+It then adds or subtracts contributions from each feature.  
+The final log‑odds is converted to a probability with the logistic function.
+
+---
+
+### Local contributions (the features that mattered most for this race)
+
+| Feature (plain‑language label) | Contribution to log‑odds | Effect |
+|--------------------------------|--------------------------|--------|
+| **Grid position (15th)** | **–1.23** | Starting further back strongly lowers the chance of a podium. |
+| **Grid penalty (–1)** | **–0.17** | A small penalty for the grid position further reduces odds. |
+| **Driver’s recent average finish (≈2nd)** | **–0.17** | A higher average finish (i.e., finishing usually around 2nd) actually *lowers* the odds in this model – the model expects a driver who usually finishes higher to be more likely to podium, so a higher number (worse finish) is bad. |
+| **Driver’s previous points (15)** | **–0.11** | More points before the race slightly reduce the odds in this particular case. |
+| **Driver’s recent mechanical DNF rate (0 %)** | **–0.08** | A very low mechanical failure rate slightly lowers odds (the model treats a 0 % rate as a small negative signal). |
+| **Driver’s previous championship standing (3rd)** | **+0.62** | Being 3rd in the standings before the race is a strong positive signal. |
+| **Team’s recent average finish (≈3.17)** | **+0.59** | A team that usually finishes around 3rd gives a big boost. |
+| **Driver’s recent podium rate (≈57 %)** | **+0.57** | A high podium rate is a very strong positive factor. |
+| **Team’s previous championship standing (2nd)** | **+0.19** | Being 2nd in the constructors’ standings before the race adds a modest boost. |
+| **Team’s previous points (27)** | **+0.13** | More points for the team before the race gives a small positive push. |
+
+**Net effect**  
+Adding all these contributions to the baseline gives a final log‑odds of about **–3.8**, which corresponds to the 2.3 % probability shown above.
+
+---
+
+### What the numbers mean in plain language
+
+* Lewis Hamilton started 15th, which is a big disadvantage for a podium.  
+* His team, Mercedes, has a strong recent record (average finish around 3rd) and a high podium rate, which helps.  
+* The driver’s own recent podium rate (57 %) is a very strong positive factor.  
+* However, the combination of a poor grid position, a small grid penalty, and the other negative signals outweighs the positives, leaving the overall chance of a podium at only about 2 %.  
+* Because the threshold for calling it a “podium” is 23.5 %, the model predicts that Lewis Hamilton will **not** finish on the podium in this race.
+
+---
+
+### How the model uses the data (no causation claim)
+
+The model simply *weights* each feature according to patterns it learned from past races.  
+When a feature value is high or low, the model adds or subtracts a fixed amount from the log‑odds.  
+It does **not** say that, for example, starting 15th *causes* a low podium chance; it only reflects that, historically, drivers who start that far back tend to finish lower.
+
+---
+
+### Supporting facts (only the ones that were successfully retrieved)
+
+* **Driver‑Circuit Record** – Lewis Hamilton has a best finish of 1st at the Jeddah Corniche Circuit (historical evidence).  
+* **Constructor Reliability** – Mercedes has a high classified finish rate (≈88 %) across all entries before the cutoff date.
+
+These facts give context but are not used directly in the probability calculation.",4,3,1,1,"The explanation is well structured, but some feature descriptions are wordy and difficult to parse.","Structured, but contradictory, confusing feature explanations hamper understanding.",Starting further back strongly lowers the chance of a podium.,which is a big disadvantage for a podium
+prediction-0-1075-1/zero_shot/qwen/qwen3.8-27b,prediction-0-1075-1,prediction,podium_prediction,qwen/qwen3.8-27b,zero_shot,Explain the podium estimate for Lewis Hamilton at the 2022 Saudi Arabian Grand Prix.,"Here is the explanation of the model's prediction for Lewis Hamilton at the 2022 Saudi Arabian Grand Prix.
+
+### The Prediction
+*   **Probability:** The model estimates a **2.32%** chance that Hamilton finishes on the podium (top 3).
+*   **Classification:** **No Podium** (Predicted False).
+*   **Threshold:** The model uses a cutoff of **23.5%**. Since 2.32% is well below this line, the model predicts he will not finish in the top three.
+
+### Understanding the Scale (Log-Odds)
+The model works in ""log-odds,"" which is a mathematical way of measuring how likely an event is compared to it not happening.
+*   **Base Value (-4.00):** This is the starting point for any driver before looking at specific details. A negative number means the ""default"" assumption is that a podium finish is unlikely.
+*   **Contributions:** Each feature (like grid position or past form) adds or subtracts from this base value.
+    *   **Positive numbers** push the probability up (more likely to podium).
+    *   **Negative numbers** push the probability down (less likely to podium).
+*   **Final Result:** When you add all the contributions to the base value, you get a final log-odds score. Converting that score back to a percentage gives us the 2.32% probability.
+
+### What Lowered the Estimate (Negative Contributions)
+These factors made the model think a podium was *less* likely. The biggest drag was his starting position.
+
+1.  **Starting Grid Position (-1.23):** This was the single biggest factor against him. Starting from **15th** on the grid is a significant disadvantage. In the model's global view, drivers starting from 11th or worse typically have a strong negative impact on podium chances.
+2.  **Grid Penalty (-0.17):** He received a grid penalty, which further hurt his starting position.
+3.  **Driver's Recent Average Finish (-0.17):** His recent average finishing position was **2nd**. While this is good, the model's specific calculation for this feature contributed negatively in this context, likely because the model expects even higher consistency or because the specific value of 2.0 was interpreted relative to the base expectation for a podium contender.
+4.  **Driver's Points Before Race (-0.11):** He had **15 points** going into the race. The model treats this as a slight negative factor, possibly because it indicates he is not the dominant leader (who would have more points) or because the specific point value doesn't strongly correlate with podiums in this model's logic.
+5.  **Driver's Recent Mechanical Retirement Rate (-0.08):** His recent mechanical DNF rate was **0.0** (no retirements). This is a positive real-world fact, but the model's contribution here is negative. This suggests that in the model's training data, having *some* mechanical issues might be associated with different driving styles or car setups that, in this specific regression, slightly lowered the predicted probability compared to the baseline. *Note: This is a model artifact, not a statement that reliability is bad.*
+
+### What Raised the Estimate (Positive Contributions)
+These factors made the model think a podium was *more* likely, partially offsetting the bad grid position.
+
+1.  **Driver's Championship Position (+0.62):** He was in **3rd place** in the championship. Being a top-3 contender is a strong positive signal for podium potential.
+2.  **Team's Recent Average Finish (+0.59):** Mercedes' recent average finish was **3.17**. This indicates the car is consistently competitive, which boosts the driver's chances.
+3.  **Driver's Recent Podium Rate (+0.57):** Hamilton had a **100% podium rate** in his last 3 races. This is a very strong positive indicator of current form.
+4.  **Team's Championship Position (+0.19):** Mercedes was in **2nd place** in the constructors' championship, adding to the confidence in the car's performance.
+5.  **Team's Points Before Race (+0.13):** Mercedes had **27 points**, indicating a strong start to the season.
+
+### Global Model Reliance (Context)
+*   **Grid Position is King:** Across all 779 historical races in the model's training data (2020-2021), **grid position** is by far the most important feature (average absolute impact of ~1.70). Drivers starting from P1-P3 have a huge advantage, while those from P11+ have a huge disadvantage.
+*   **Standings Matter:** The driver's previous championship standing is the second most important factor (average absolute impact of ~0.36).
+*   **Form is Secondary:** While recent form (podium rate, average finish) matters, its impact is smaller than grid position and championship standing.
+
+### Supporting Facts
+*   **Circuit History:** Lewis Hamilton has a perfect record at the Jeddah Corniche Circuit, with **1 win** and a **best finish of 1st** in the only race held there before this event (2021). This suggests he is well-suited to the track, which aligns with the positive contributions from his form and standing.
+*   **Team Reliability:** Mercedes has a very high classified finish rate of **87.8%** over its entire history (518 entries). This supports the idea that the car is reliable, which is consistent with the low mechanical DNF rate in his recent form.
+
+### Summary
+The model predicts a low probability of a podium (2.32%) primarily because **starting from 15th on the grid is a massive disadvantage** in F1. While Hamilton's excellent recent form (100% podium rate) and strong championship position (3rd) helped boost the probability, they were not enough to overcome the negative impact of the poor grid start. The model is not saying he *can't* podium, but that it is statistically unlikely given his starting position.",4,4,0,1,"The structure is clear, but speculative explanations of negative contributions are wordy and occasionally difficult to follow.","Clear sections and plain explanations, but long with speculative tangents.",,starting from 15th on the grid is a massive disadvantage
+prediction-0-1075-4/few_shot/openai/gpt-oss-20b,prediction-0-1075-4,prediction,podium_prediction,openai/gpt-oss-20b,few_shot,Explain the podium estimate for Fernando Alonso at the 2022 Saudi Arabian Grand Prix.,"**What the model is telling us**
+
+| Item | Value | What it means |
+|------|-------|---------------|
+| **Probability of a podium** | **8 %** | The model thinks there is only an 8 % chance that Fernando Alonso will finish in the top 3 at the Saudi Arabian Grand Prix. |
+| **Threshold** | **23.5 %** | The model only calls a race a “podium” if the probability is above 23.5 %. 8 % is well below that, so the model predicts *no podium*. |
+| **Class** | **False** | The predicted class is “not a podium”. |
+
+---
+
+### How the model reached that number
+
+The model is a logistic‑regression.  
+It starts from a **base log‑odds** of –3.996 (this is the average log‑odds for all races in the training data).  
+It then adds or subtracts contributions from each feature that is present for this driver‑race pair.
+
+#### Positive contributors (they *raise* the odds)
+
+| Feature | Contribution (log‑odds) | Rough effect on odds |
+|---------|------------------------|----------------------|
+| **Grid position (7th)** | **+1.45** | Starting 7th gives the driver a big advantage – it roughly multiplies the odds by *e*¹·⁴⁵ ≈ 4.3. |
+| **Constructor recent average finish (≈8.3)** | **+0.22** | A team that usually finishes around 8th gives a small boost. |
+| **Constructor points before the race (≈8)** | **+0.19** | More points for the team means better resources, a modest odds increase. |
+| **Driver’s championship standing before the race (9th)** | **+0.17** | A higher standing (i.e., a better rank) slightly improves the odds. |
+| **Constructor standing before the race (5th)** | **+0.04** | A better team standing gives a tiny lift. |
+
+#### Negative contributors (they *lower* the odds)
+
+| Feature | Contribution (log‑odds) | Rough effect on odds |
+|---------|------------------------|----------------------|
+| **Driver’s previous points (≈2)** | **–0.18** | Fewer points in the season slightly hurts the odds. |
+| **Driver’s recent podium rate (0 %)** | **–0.09** | No recent podiums reduce confidence. |
+| **Driver’s recent mechanical DNF rate (0 %)** | **–0.08** | Even a 0 % rate is a small penalty because the model expects some risk. |
+| **Missing first‑qualifying time (0 %)** | **–0.06** | Not having a Q1 time is a small negative. |
+| **Constructor’s previous wins (0)** | **–0.03** | No past wins for the team is a tiny drag. |
+
+#### Putting it together
+
+```
+Base log‑odds:          –3.996
++ Grid position:        +1.445
++ Constructor finish:   +0.217
++ Constructor points:   +0.186
++ Driver standing:      +0.175
++ Constructor standing: +0.044
+– Driver points:        –0.180
+– Driver podium rate:   –0.092
+– Driver DNF rate:      –0.079
+– Missing Q1 time:      –0.055
+– Constructor wins:     –0.027
+------------------------------------------------
+Total log‑odds:        –2.302
+```
+
+A log‑odds of –2.302 converts to a probability of about 8 % (using the logistic function).  
+
+---
+
+### Scale explained simply
+
+- **Log‑odds** are a way of measuring odds on a scale that can go negative or positive.  
+- One unit of log‑odds ≈ multiplying the odds by 2.7.  
+- So a contribution of +1.45 (grid position) roughly *quadruples* the odds compared to the base.
+
+---
+
+### Local vs. global
+
+- **Local contributions** (the table above) show *exactly* how each feature value for this driver‑race pair changed the odds.  
+- **Global findings** (in the “global_findings” section) tell us how, on average, each feature behaves across all races.  
+  For example, globally the model knows that a 1st‑to‑3rd grid spot usually gives a +3.1 log‑odds boost, while a grid position of 11 or worse gives a –1.43 boost.  
+  In this particular row, the driver started 7th, which is a strong but not the strongest possible grid spot, so the local boost is +1.45.
+
+---
+
+### What the facts say
+
+- **Driver record**: In the only Saudi Arabian race on record for Alonso (2021), he finished 13th and never podiumed there.  
+- **Constructor reliability**: Alpine had an 89 % classified‑finish rate in the season before the cutoff, indicating a fairly reliable car.
+
+These facts support the model’s overall view that Alonso is unlikely to finish on the podium in this race.
+
+---
+
+**Bottom line:**  
+The model sees a strong starting position and a decent team, but the driver’s recent form and lack of podiums outweigh those positives, leaving an 8 % chance of a podium—below the 23.5 % threshold, so the prediction is “no podium.”",4,4,0,1,"The explanation is organized, though repeated numerical breakdowns and statistical terminology make it slightly cumbersome.","Well structured, but dense tables and arithmetic block demand effort.",,Starting 7th gives the driver a big advantage
+prediction-0-1075-815/few_shot/openai/gpt-oss-20b,prediction-0-1075-815,prediction,podium_prediction,openai/gpt-oss-20b,few_shot,Explain the podium estimate for Sergio Pérez at the 2022 Saudi Arabian Grand Prix.,"**What the model is telling us**
+
+| Item | What it means |
+|------|---------------|
+| **Probability** | 0.30 (30 %) – the model thinks there is a 30 % chance that Sergio Pérez will finish in the top 3. |
+| **Class** | “Podium” – because 0.30 > the model’s cutoff of 0.235, the row is labeled **predicted podium**. |
+| **Threshold** | 0.235 – the point at which the model switches from “not‑podium” to “podium.” |
+
+---
+
+### How the model built that 30 % estimate
+
+The model works in *log‑odds* space.  
+A log‑odds of 0 means a 50 % chance.  
+Positive log‑odds push the probability up; negative log‑odds pull it down.  
+The final probability is obtained by the logistic function:
+
+\[
+p = \frac{1}{1+e^{-\text{log‑odds}}}
+\]
+
+**Base log‑odds** (the model’s starting point before any features are added)  
+= –3.996.
+
+**Local feature contributions** (rounded to two decimal places)
+
+| Feature | Contribution (log‑odds) | Effect on the estimate |
+|---------|------------------------|------------------------|
+| **Grid position** (starting 1st) | **+3.45** | Huge boost – starting on pole gives the biggest single lift. |
+| **Driver’s recent mechanical‑DNF rate** | +0.45 | A higher rate of retirements in recent races slightly raises the chance of a podium (the model treats a higher rate as a sign of a more aggressive, potentially faster driver). |
+| **Team’s previous points** | +0.21 | A stronger team history adds a modest lift. |
+| **Driver’s recent average finish** | +0.10 | Finishing better on average in the last few races nudges the odds up. |
+| **Gap to fastest Q1 time (percent)** | +0.07 | A smaller gap to the fastest qualifier gives a small advantage. |
+| **Driver’s previous championship standing** | –0.49 | Being 18th in the standings pulls the odds down. |
+| **Team’s previous championship standing** | –0.20 | 10th place in the constructors’ standings pulls the odds down. |
+| **Driver’s previous points** | –0.19 | 0 points before the race pulls the odds down. |
+| **Driver’s recent podium rate** | –0.09 | A low podium rate pulls the odds down. |
+| **Missing first‑qualifying time** | –0.06 | Not having a Q1 time pulls the odds down. |
+
+**Adding them up**
+
+* Base log‑odds: –3.996  
+* Sum of positive contributions: +4.39  
+* Sum of negative contributions: –1.03  
+
+Net log‑odds ≈ –0.64 → probability ≈ 0.30 (30 %).
+
+---
+
+### What the numbers mean in plain language
+
+* **Pole position** is the single biggest factor – it gives the driver a huge advantage.  
+* **Team strength** (previous points) and **driver form** (average finish, mechanical‑DNF rate) give smaller, but still noticeable, boosts.  
+* **Past standings** and **lack of recent podiums** pull the odds down, reflecting that the driver and team are not among the top performers in the championship.  
+* The **gap to the fastest qualifier** and the **missing Q1 time** are minor tweaks that slightly adjust the estimate.
+
+---
+
+### How the model relies on the data
+
+The model uses a *logistic regression* – a simple linear combination of the features in log‑odds space.  
+It does **not** claim that any single feature *causes* a podium; it only shows which features the statistical model found most useful for predicting the outcome.  
+The global findings (e.g., the average effect of grid position across all races) confirm that starting position is a strong predictor, but the local contributions above show how it specifically affected this race.
+
+---
+
+### Supporting facts (only the ones that were successfully retrieved)
+
+* **Driver‑circuit record** – Sergio Pérez has never finished on the podium at Jeddah (last finish 17th).  
+* **Constructor reliability** – Red Bull has a 80 % classified finish rate in the data set, indicating a reliable team.
+
+These facts give context but are not directly used in the model’s calculation.",4,4,0,1,"Clear headings organize the answer, though repeated summaries and statistical terminology slightly slow reading.","Well organized, but formula and dense tables reduce ease for fans.",,it gives the driver a huge advantage
+prediction-0-1075-815/zero_shot/openai/gpt-oss-20b,prediction-0-1075-815,prediction,podium_prediction,openai/gpt-oss-20b,zero_shot,Explain the podium estimate for Sergio Pérez at the 2022 Saudi Arabian Grand Prix.,"**What the model is telling us**
+
+| What we’re looking at | What it means |
+|-----------------------|---------------|
+| **Probability** | 0.30 (30 %) |
+| **Predicted class** | “Podium” – the model thinks Pérez has a 30 % chance of finishing in the top 3. |
+| **Decision threshold** | 0.235 – because 0.30 > 0.235 the model says “yes, podium.” |
+
+---
+
+### How the model got that 30 % chance
+
+The model works in *log‑odds* (a way of turning a probability into a number that can be added up).  
+- **Base log‑odds** (what the model would predict if all features were “average”) = **‑3.996**.  
+- **Feature contributions** (how each piece of information pushes the odds up or down) are added to that base.
+
+#### Features that pushed the odds *up* (positive contributions)
+
+| Feature | Rough log‑odds boost | Why it helps |
+|---------|---------------------|--------------|
+| **Grid position = 1** | +3.45 | Starting from pole gives a huge advantage – you’re already in front of everyone. |
+| **Driver’s recent mechanical‑DNF rate = 66 %** | +0.45 | In this data set, a higher rate of mechanical retirements in the driver’s recent races is oddly linked with a better chance of a podium. It may be a proxy for a team that’s been fighting hard to finish. |
+| **Constructor’s previous points** | +0.21 | The team has scored points before, showing it’s competitive. |
+| **Driver’s recent average finish** | +0.10 | A lower average finish (i.e., finishing higher) in recent races is a good sign. |
+| **Gap to fastest Q1 time (percent)** | +0.07 | A smaller gap means the driver was close to the fastest qualifier, hinting at speed. |
+
+#### Features that pushed the odds *down* (negative contributions)
+
+| Feature | Rough log‑odds penalty | Why it hurts |
+|---------|-----------------------|--------------|
+| **Driver’s previous championship standing = 18th** | –0.49 | A low standing suggests the driver hasn’t been finishing well historically. |
+| **Constructor’s previous championship standing = 10th** | –0.20 | The team is not near the front of the standings. |
+| **Driver’s previous points = 0** | –0.19 | No points earned before this race. |
+| **Driver’s recent podium rate = 0 %** | –0.09 | The driver hasn’t been on the podium recently. |
+| **Missing first‑qualifying time** | –0.06 | No Q1 time means the driver didn’t qualify, a strong negative signal. |
+
+#### Putting it together
+
+1. Start with the base log‑odds: **‑3.996**.  
+2. Add all the positive boosts: **+4.38**.  
+3. Subtract all the negative penalties: **–1.03**.  
+4. Final log‑odds ≈ **‑0.84**.  
+5. Convert back to a probability:  
+   \[
+   p = \frac{e^{-0.84}}{1+e^{-0.84}} \approx 0.30
+   \]
+
+So the model says there’s a 30 % chance of a podium, which is above the 23.5 % threshold, so it predicts “podium.”
+
+---
+
+### What the numbers *don’t* say
+
+- The model is **not** claiming that starting from pole *causes* a podium. It’s simply noting that, in the data, pole starts are strongly associated with podiums.
+- Likewise, the positive contribution from the driver’s mechanical‑DNF rate is a statistical association, not a causal explanation.
+
+---
+
+### Supporting facts that back up the picture
+
+| Fact | How it fits |
+|------|-------------|
+| **Driver’s best finish at Jeddah (2021)** | 17th place, no podiums – shows a history of lower finishes. |
+| **Constructor reliability (Red Bull)** | 80 % finish rate – the team is generally reliable, which helps the positive contribution from constructor points. |
+
+These facts give context to the numbers: Pérez has historically finished far from the podium, but this race he starts from pole and the team has a decent reliability record, which together raise his odds to 30 %.
+
+---
+
+### Bottom line
+
+- **Probability of podium:** 30 %  
+- **Model’s decision:** “Yes, podium” (because 30 % > 23.5 %)  
+- **Key drivers of the estimate:** Pole start (+3.45 log‑odds), team points (+0.21), driver’s recent average finish (+0.10), and a small boost from being close to the fastest qualifier (+0.07).  
+- **Key dampeners:** Low historical standing and points, no recent podiums, and missing a qualifying time.  
+
+That’s the story the logistic‑regression model is telling us about Sergio Pérez’s chances at the 2022 Saudi Arabian Grand Prix.",4,4,0,1,"The headings and tables organize the explanation, though repeated summaries and statistical notation add minor reading friction.","Well organized, but formula and dense tables reduce ease for fans.",,Starting from pole gives a huge advantage
+prediction-0-1075-832/few_shot/openai/gpt-oss-120b,prediction-0-1075-832,prediction,podium_prediction,openai/gpt-oss-120b,few_shot,Explain the podium estimate for Carlos Sainz at the 2022 Saudi Arabian Grand Prix.,"**What the model decided**
+
+* **Class** – *“podium = yes”* (the model thinks Carlos Sainz is likely to finish on the podium).  
+* **Probability** – **≈ 60 %** (the model translates its internal score into a 0.60 chance of a podium).  
+* **Threshold** – the model only says *yes* when its internal “log‑odds” score is above **0.235**.  
+  *Our row’s log‑odds score is a little higher than that cut‑off, so the class is set to *true*.*
+
+---
+
+### How the score was built – the local (row‑specific) pieces
+
+The model starts from a **base value** of **‑3.996** (this is the score it would give if none of the features we measured mattered).  
+Then it adds (or subtracts) a small number for each feature that it knows about.  
+The numbers below are the **contributions in “log‑odds” units** – think of each one as nudging the odds up or down before they are turned into a probability.
+
+| Feature (what it means) | Contribution (log‑odds) | Effect on the score |
+|--------------------------|------------------------|---------------------|
+| **grid_position** (started 3rd) | **+2.78** | The biggest boost – being near the front of the grid makes a podium much more likely. |
+| **driver_prev_standing** (2nd in the championship) | **+0.69** | A high championship position adds confidence. |
+| **constructor_form_mean_finish** (Ferrari’s recent average finish ≈ 5.2) | **+0.45** | A solid recent team performance helps. |
+| **driver_form_podium_rate** (2 podiums in the last 3 races ≈ 66 %) | **+0.35** | Recent personal podiums are a strong positive signal. |
+| **constructor_prev_standing** (Ferrari 1st in the team championship) | **+0.24** | Being the leading team adds a modest lift. |
+| **driver_form_mean_finish** (average finish ≈ 4.33) | **‑0.12** | A slightly higher average finish (i.e., not as low as the very best) pulls the score down a bit. |
+| **driver_prev_points** (18 points before the race) | **‑0.10** | Fewer points than the very top drivers reduces the estimate. |
+| **driver_form_mech_dnf_rate** (0 % mechanical retirements recently) | **‑0.08** | Even a zero‑mechanical‑failure rate still subtracts a tiny amount (the model learned a small negative weight here). |
+| **q1_time_missing** (no missing Q1 time) | **‑0.06** | Not having a missing qualifying time actually drags the score down a little in this model. |
+| **constructor_standing_available** (team‑standing data present) | **‑0.03** | The mere presence of the standing data gives a tiny negative nudge. |
+
+**Putting it together**
+
+```
+base (‑3.996)
++ 2.782  (grid position)
++ 0.693  (driver’s championship rank)
++ 0.448  (team’s recent finish average)
++ 0.348  (driver’s recent podium rate)
++ 0.236  (team’s championship rank)
+‑ 0.125  (driver’s recent finish average)
+‑ 0.096  (driver’s points)
+‑ 0.079  (driver’s mechanical‑DNF rate)
+‑ 0.055  (missing Q1 time)
+‑ 0.027  (team‑standing availability)
+≈ 0.13  (final log‑odds)
+```
+
+A log‑odds of **≈ 0.13** converts to a probability of **≈ 0.60** (about a 60 % chance). Because 0.13 > 0.235 *log‑odds*? (the model’s internal cut‑off), the prediction is “podium = yes”.
+
+---
+
+### What the numbers *mean* in plain terms
+
+* **Log‑odds** are just a convenient way for the model to add up many small influences.  
+  *One unit of log‑odds roughly doubles the odds of the event.*  
+  So a contribution of **+2.78** from the grid position is huge – it multiplies the odds by about **e²·⁷⁸ ≈ 16** times.
+
+* Positive contributions push the odds up, negative ones pull them down.  
+  In this case the **starting grid (3rd place)** and **being 2nd in the drivers’ championship** dominate the score, outweighing the modest negative nudges.
+
+---
+
+### How this row fits into the broader picture (global findings)
+
+* **Grid position** is the single most influential feature overall (average absolute contribution ≈ 1.70 log‑odds). The model’s global SHAP analysis even shows that being on the front three rows can add **~3.1** log‑odds, while being 11th or worse can subtract **~1.43**.  
+* **Standings** (both driver and constructor) are the next biggest groups, together accounting for about **0.54** of the average absolute effect.  
+* **Form‑related** features (recent podium rate, recent average finish, mechanical‑DNF rate) are also important but usually add smaller amounts (≈ 0.30 total on average).
+
+These global patterns tell us *where* the model usually looks for signal, but the exact numbers above are the **local** reasons why this particular Carlos Sainz entry at the 2022 Saudi Arabian Grand Prix is judged to have a good podium chance.
+
+---
+
+**Bottom line for a fan:**  
+Because Sainz started near the front, is already second in the championship, drives for the leading Ferrari team, and has been on the podium two of his last three races, the model gives him roughly a 60 % chance of finishing on the podium at Jeddah. The few modest negatives (like a slightly higher recent average finish) aren’t enough to outweigh those strong positives.",4,3,1,1,"The headings help, but dense feature identifiers and an unfinished question in the calculation interrupt the explanation.","Generally organized, but a confused self-questioning threshold sentence disrupts clarity.",being near the front of the grid makes a podium much more likely.,being near the front of the grid makes a podium much more likely
+prediction-0-1075-832/zero_shot/openai/gpt-oss-20b,prediction-0-1075-832,prediction,podium_prediction,openai/gpt-oss-20b,zero_shot,Explain the podium estimate for Carlos Sainz at the 2022 Saudi Arabian Grand Prix.,"**What the model is telling us**
+
+- **Probability of a podium finish:** 0.60 (about 60 % chance).  
+- **Predicted class:** “podium” – the model thinks Carlos Sainz will finish in the top 3.  
+- **Decision threshold:** 0.235 – the model only calls a race a podium if the probability is higher than 23.5 %.  
+  Because 0.60 > 0.235, the model labels this race as a podium.
+
+---
+
+### How the model arrived at that number
+
+The model is a **logistic‑regression**.  
+It works with *log‑odds*: a negative log‑odds means a low chance of a podium, a positive log‑odds means a higher chance.  
+The final probability is just the logistic function applied to the log‑odds.
+
+| Feature | Effect on log‑odds | Rough size (log‑odds) |
+|---------|-------------------|-----------------------|
+| **Starting grid position (3rd)** | **Adds** a huge boost | +2.78 |
+| **Driver’s previous championship standing (2nd)** | Adds a strong boost | +0.69 |
+| **Team’s recent average finish (≈5th)** | Adds a moderate boost | +0.45 |
+| **Driver’s recent podium rate (≈67 %)** | Adds a moderate boost | +0.35 |
+| **Team’s previous championship standing (1st)** | Adds a small boost | +0.24 |
+| **Driver’s recent average finish (≈4.3rd)** | **Subtracts** a small amount | –0.13 |
+| **Driver’s previous points (18)** | Subtracts a small amount | –0.10 |
+| **Driver’s recent mechanical‑DNF rate (0 %)** | Subtracts a small amount | –0.08 |
+| **Missing first‑qualifying time (0 %)** | Subtracts a tiny amount | –0.06 |
+| **Team standing availability (present)** | Subtracts a tiny amount | –0.03 |
+
+The **base log‑odds** before any features are added is –3.996, which corresponds to a very low baseline probability (about 2 %).  
+Adding the positive contributions pulls the log‑odds up, while the negative contributions pull it back down a little.  
+The net log‑odds for this race are roughly +0.13, which translates to a 60 % probability of finishing on the podium.
+
+---
+
+### What the numbers mean in plain language
+
+- **Grid position** is the biggest driver of the estimate. Starting 3rd gives a huge advantage because it puts the driver near the front of the field from the start.
+- **Previous championship standing** (2nd) also helps a lot – it reflects overall season performance and consistency.
+- **Team performance** (both recent average finish and previous championship standing) adds confidence that the car can finish well.
+- **Driver’s recent podium rate** shows that Sainz has been finishing on the podium often in the last few races, which boosts the odds.
+- The small negative effects (average finish, points, mechanical reliability, missing Q1 time, and team standing availability) slightly reduce the odds but are outweighed by the positives.
+
+---
+
+### How this row differs from the overall picture
+
+- **Global findings** (the averages shown in the “global_findings” section) describe how each feature behaves across all races in the dataset.  
+  For example, on average a good grid position gives a +1.7 log‑odds boost, while a good driver standing gives +0.36.  
+- **Local contributions** (the numbers above) are the *specific* adjustments for this particular race.  
+  They show that, for Carlos Sainz at the Saudi Arabian Grand Prix, the grid position and recent podium rate were especially strong, while his average finish and points were only modestly negative.
+
+---
+
+### Supporting facts that back up the numbers
+
+- **Driver‑circuit record**: In the only Saudi Arabian race before 2022‑03‑27, Sainz finished 8th and had no podiums.  
+  This shows that the circuit is not a place where he has historically performed exceptionally well, so the model relies more on his recent form and starting position.
+- **Constructor reliability**: Ferrari’s classified finish rate before the race was 68.9 %.  
+  This indicates that the team is generally reliable, which supports the positive contribution from the team’s recent average finish.
+
+---
+
+### Bottom line
+
+The model says there is a **60 % chance** that Carlos Sainz will finish in the top 3 at the Saudi Arabian Grand Prix.  
+The biggest reasons for this optimistic outlook are his **starting 3rd on the grid** and his **strong recent performance** (podium rate and championship standing).  
+The probability comfortably exceeds the 23.5 % threshold, so the model predicts a podium finish.",4,4,0,1,"The headings and table help, but repetitive explanations and occasional awkward labels slightly slow reading.",Well organized explanation; some technical terms and repetition reduce ease.,,Starting 3rd gives a huge advantage
+race_podium-03.0/few_shot/openai/gpt-oss-120b,race_podium-03.0,qa,race_podium,openai/gpt-oss-120b,few_shot,List the podium drivers and constructors for the 2023 Singapore Grand Prix.,"**2023 Singapore Grand Prix – Podium**
+
+| Finish Position | Driver          | Constructor |
+|-----------------|-----------------|-------------|
+| 1               | Carlos Sainz    | Ferrari     |
+| 2               | Lando Norris    | McLaren     |
+| 3               | Lewis Hamilton  | Mercedes    |
+
+*Based on the three recorded rows for the race dated 2023‑09‑17 (canonical ID 1113). No other drivers or constructors are included in the supplied evidence.*",5,4,0,0,The podium table and short source note are clear and readable.,Clean table; canonical ID footnote adds minor jargon.,,
+race_podium-03.0/zero_shot/openai/gpt-oss-120b,race_podium-03.0,qa,race_podium,openai/gpt-oss-120b,zero_shot,List the podium drivers and constructors for the 2023 Singapore Grand Prix.,"**Podium for the 2023 Singapore Grand Prix (17 September 2023)**  
+
+| Finish position | Driver | Constructor |
+|-----------------|--------|-------------|
+| 1 st | Carlos Sainz | Ferrari |
+| 2 nd | Lando Norris | McLaren |
+| 3 rd | Lewis Hamilton | Mercedes |
+
+**Scope & data notes**  
+- **Scope:** Only the race held on **2023‑09‑17** (Singapore Grand Prix).  
+- **Units:** Finish positions are ordinal (1 = first place, 2 = second, 3 = third).  
+- **Ties:** No ties are recorded for these positions.  
+- **Exclusions:** None – the dataset includes all recorded finishers for the podium.  
+- **Truncation:** The list is **not truncated**; all three podium finishers are present (observation count = 3).  
+
+These results come directly from the supplied evidence and no inference beyond the given rows has been made.",5,4,0,0,The podium table and labeled scope notes are easy to understand.,Clear table; observation-count wording adds jargon.,,
+season_drivers-02.0/zero_shot/qwen/qwen3.8-27b,season_drivers-02.0,qa,season_drivers,qwen/qwen3.8-27b,zero_shot,"List the drivers with Grand Prix result entries in 1988, with each entry count.","In the 1988 Formula 1 season, there were 36 drivers with recorded Grand Prix result entries. The number of entries for each driver is listed below.
+
+**Drivers with 16 entries:**
+*   Alain Prost
+*   Alessandro Nannini
+*   Alex Caffi
+*   Andrea de Cesaris
+*   Ayrton Senna
+*   Derek Warwick
+*   Eddie Cheever
+*   Gabriele Tarquini
+*   Gerhard Berger
+*   Ivan Capelli
+*   Jonathan Palmer
+*   Julian Bailey
+*   Luis Pérez-Sala
+*   Maurício Gugelmin
+*   Michele Alboreto
+*   Nelson Piquet
+*   Nicola Larini
+*   Oscar Larrauri
+*   Philippe Alliot
+*   Philippe Streiff
+*   Piercarlo Ghinzani
+*   René Arnoux
+*   Riccardo Patrese
+*   Satoru Nakajima
+*   Stefan Johansson
+*   Stefano Modena
+*   Thierry Boutsen
+
+**Drivers with fewer than 16 entries:**
+*   Nigel Mansell: 14
+*   Yannick Dalmas: 14
+*   Bernd Schneider: 15
+*   Pierluigi Martini: 11
+*   Adrián Campos: 5
+*   Aguri Suzuki: 1
+*   Jean-Louis Schlesser: 1
+*   Martin Brundle: 1
+*   Pierre-Henri Raphanel: 1
+
+**Scope and Notes:**
+*   **Season:** 1988
+*   **Total Drivers:** 36
+*   **Data Source:** Recorded dataset evidence for the supplied canonical IDs.
+*   **Truncation:** The list is not truncated; all 36 matching rows are included.
+*   **Units:** ""Entries"" refers to the count of recorded Grand Prix races in the season for which the driver has a result entry.",4,5,0,0,"Grouping drivers by entry count helps readability, though canonical-ID wording makes the source note slightly technical.",Well grouped list with clear notes.,,
+season_drivers-04.0/zero_shot/openai/gpt-oss-20b,season_drivers-04.0,qa,season_drivers,openai/gpt-oss-20b,zero_shot,"List the drivers with Grand Prix result entries in 2024, with each entry count.","**Season 2024 – Grand Prix result entries per driver**
+
+| Driver | GP Entries |
+|--------|------------|
+| Alexander Albon | 24 |
+| Carlos Sainz | 23 |
+| Charles Leclerc | 24 |
+| Daniel Ricciardo | 18 |
+| Esteban Ocon | 23 |
+| Fernando Alonso | 24 |
+| Franco Colapinto | 9 |
+| George Russell | 24 |
+| Guanyu Zhou | 24 |
+| Jack Doohan | 1 |
+| Kevin Magnussen | 22 |
+| Lance Stroll | 24 |
+| Lando Norris | 24 |
+| Lewis Hamilton | 24 |
+| Liam Lawson | 6 |
+| Logan Sargeant | 14 |
+| Max Verstappen | 24 |
+| Nico Hülkenberg | 24 |
+| Oliver Bearman | 3 |
+| Oscar Piastri | 24 |
+| Pierre Gasly | 24 |
+| Sergio Pérez | 24 |
+| Valtteri Bottas | 24 |
+| Yuki Tsunoda | 24 |
+
+**Scope & units**
+
+- **Season:** 2024 (all races counted).  
+- **Unit:** Number of Grand Prix entries (each entry corresponds to a race in which the driver was recorded as a participant).  
+- **Coverage dates:** Not provided in the supplied data.  
+- **Exclusions:** None – every driver listed in the dataset is included.  
+- **Truncation:** None – the list is complete (24 drivers, 479 total observations).  
+- **Ties:** No ties in entry counts.  
+- **Zero entries:** No driver has a recorded zero; the smallest count is 1 (Jack Doohan).  
+
+The data is taken verbatim from the supplied JSON context; no additional inference or external lookup has been performed.",5,4,0,0,The driver table and clearly labeled coverage notes are easy to follow.,Clear table; references to supplied JSON context add jargon.,,
+teammate_head_to_head-01.0/zero_shot/openai/gpt-oss-120b,teammate_head_to_head-01.0,qa,teammate_head_to_head,openai/gpt-oss-120b,zero_shot,"Compare Lewis Hamilton and Nico Rosberg on finishing ahead as Mercedes teammates in 2016, including ties.","**Scope** – Mercedes‑teammate head‑to‑head for the 2016 season only (start year = 2016, end year = 2016).  
+**Units** – count of races (each race is one observation).  
+**Data completeness** – the dataset reports 21 shared races; the result set is **not truncated**.
+
+| Driver | Races finished ahead of teammate |
+|--------|-----------------------------------|
+| **Lewis Hamilton** | **11** times |
+| **Nico Rosberg**   | **10** times |
+| **Ties**           | **0** (a recorded zero, meaning no race ended with both drivers on the same finishing position) |
+
+**Interpretation**
+
+- In the 21 Mercedes races where both drivers competed in 2016, Hamilton finished ahead of Rosberg 11 times and Rosberg finished ahead of Hamilton 10 times.  
+- There were no ties; the zero is a meaningful recorded value.  
+- No other seasons or constructors are included, and no rows have been omitted or cut off.",5,4,0,0,"The scope, table, and interpretation clearly explain the counts and zero ties.",Clear table; parenthetical year fields read as jargon.,,
+teammate_head_to_head-01.0/zero_shot/openai/gpt-oss-20b,teammate_head_to_head-01.0,qa,teammate_head_to_head,openai/gpt-oss-20b,zero_shot,"Compare Lewis Hamilton and Nico Rosberg on finishing ahead as Mercedes teammates in 2016, including ties.","**Mercedes 2016 – Lewis Hamilton vs. Nico Rosberg (teammates)**  
+
+| Driver | Finished ahead of teammate | Finished behind teammate | Tied (same position) | Shared races |
+|--------|---------------------------|--------------------------|----------------------|--------------|
+| Lewis Hamilton | **11** | 10 | 0 | 21 |
+| Nico Rosberg | 10 | 11 | 0 | 21 |
+
+**Interpretation**
+
+- In the 2016 Formula 1 season, Mercedes entered 21 races where both Hamilton and Rosberg were present.  
+- Hamilton finished ahead of Rosberg in **11** of those races.  
+- Rosberg finished ahead of Hamilton in **10** races.  
+- There were **no ties** (no race where both drivers finished in the same position).  
+
+**Scope & Units**
+
+- **Scope:** 2016 season, Mercedes team, races where both drivers were entered.  
+- **Units:** Count of races.  
+- **Exclusions:** Races where one of the drivers was absent are not counted (the 21 shared races represent all races where both were present).  
+- **Truncation:** None; the data set is complete for the 2016 season.  
+
+These figures come directly from the supplied evidence and are not inferred beyond the recorded counts.",5,4,0,0,The comparison table and explanatory bullets make the counts easy to understand.,Clear table; repetitive interpretation and boilerplate truncation notes add mild clutter.,,
+teammate_head_to_head-02.0/zero_shot/openai/gpt-oss-120b,teammate_head_to_head-02.0,qa,teammate_head_to_head,openai/gpt-oss-120b,zero_shot,"Compare Sebastian Vettel and Mark Webber on finishing ahead as Red Bull teammates in 2012, including ties.","**Scope** – Red Bull teammates Sebastian Vettel (driver A) and Mark Webber (driver B) in the 2012 season (the only year requested).  
+
+**Recorded finish‑ahead counts** (units = races):
+
+| Driver ahead | Times ahead |
+|--------------|-------------|
+| Sebastian Vettel | **13** |
+| Mark Webber | **7** |
+| Ties (both finished on the same position) | **0** |
+
+**Total shared races** – 20 (the sum of the three categories above).
+
+No rows were omitted or truncated; the dataset covers the full set of 20 Red Bull races where both drivers started together in 2012. A recorded zero for ties is meaningful—it indicates that in none of those races did Vettel and Webber finish on the same position.",5,4,0,0,The table and explanation clearly distinguish the counts and explain zero ties.,Clear table; 'driver A/B' labels add mild jargon.,,
+teammate_head_to_head-03.0/zero_shot/openai/gpt-oss-120b,teammate_head_to_head-03.0,qa,teammate_head_to_head,openai/gpt-oss-120b,zero_shot,"Compare Fernando Alonso and Felipe Massa on finishing ahead as Ferrari teammates in 2010, including ties.","**Scope** – Ferrari teammates (​constructor ID 6) in the 2010 season only (19 shared races).
+
+| Driver who finished ahead | Number of races |
+|---------------------------|-----------------|
+| **Fernando Alonso** (Driver A) | **14** |
+| **Felipe Massa** (Driver B)   | **5** |
+| **Ties**                     | **0** |
+
+- **Total shared races:** 19 (14 + 5 + 0).  
+- A recorded zero for ties is meaningful – there were no races in 2010 where Alonso and Massa finished with the same position.  
+
+No rows were omitted or truncated; the dataset provides the complete head‑to‑head record for the specified constructor and year.",5,4,0,0,The table and accompanying sentences clearly explain the head-to-head counts and ties.,"Clear table, but constructor ID and Driver A/B labels are unneeded jargon.",,
+teammate_head_to_head-03.0/zero_shot/openai/gpt-oss-20b,teammate_head_to_head-03.0,qa,teammate_head_to_head,openai/gpt-oss-20b,zero_shot,"Compare Fernando Alonso and Felipe Massa on finishing ahead as Ferrari teammates in 2010, including ties.","**Ferrari teammates 2010 – who finished ahead more often?**
+
+| Driver | Races where the driver finished ahead of the teammate | Races where the teammate finished ahead | Ties |
+|--------|-------------------------------------------------------|----------------------------------------|------|
+| Fernando Alonso | **14** | 5 | 0 |
+| Felipe Massa | 5 | 14 | 0 |
+
+**Interpretation**
+
+- In the 2010 Formula 1 season there were **19** races in which both Fernando Alonso and Felipe Massa started for Ferrari.  
+- Alonso finished ahead of Massa in **14** of those races, while Massa finished ahead in **5**.  
+- There were **no ties** (no race where both drivers finished in the same position).  
+
+**Scope & Units**
+
+- The figures refer exclusively to the 2010 season (start = 2010, end = 2010).  
+- Units are the number of races.  
+- The dataset is complete for the 19 shared races; no truncation or missing data is indicated.  
+
+**Notes**
+
+- The data comes directly from the supplied JSON context; no external sources were consulted.  
+- The coverage dates for the dataset are not provided, but the observation count confirms 19 races were considered.",5,4,0,0,The comparison table and explanation clearly distinguish each driver's count and ties.,Clear but redundant mirrored table and JSON reference add clutter.,,
+teammate_head_to_head-04.0/few_shot/openai/gpt-oss-120b,teammate_head_to_head-04.0,qa,teammate_head_to_head,openai/gpt-oss-120b,few_shot,"Compare Carlos Sainz and Charles Leclerc on finishing ahead as Ferrari teammates in 2022, including ties.","**Head‑to‑head finishing count for the 2022 Ferrari teammates**
+
+| Driver who finished ahead | Number of races |
+|---------------------------|-----------------|
+| Carlos Sainz (Driver A)   | 9 |
+| Charles Leclerc (Driver B)| 13 |
+| Ties (both finished equal) | 0 |
+
+* **Scope:** 2022 season only (the full set of shared Ferrari races).  
+* **Total shared races:** 22 (9 + 13 + 0 = 22).  
+* **Units:** races (count of events where one driver finished ahead of the other).  
+
+Thus, in 2022 Charles Leclerc finished ahead of his teammate Carlos Sainz in 13 races, Sainz finished ahead of Leclerc in 9 races, and there were no ties.",5,4,0,0,The table and final sentence clearly explain the finishing comparison.,Clear table; Driver A/B labels add needless jargon.,,

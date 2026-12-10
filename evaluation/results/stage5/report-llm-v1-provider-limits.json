@@ -1,0 +1,12 @@
+{
+  "source": "Sanitized HTTP 429 responses observed during the live report benchmark",
+  "observed_on": "2026-12-10",
+  "limits": [
+    {"model": "openai/gpt-oss-20b", "scope": "tokens per day (TPD)", "limit": 200000},
+    {"model": "openai/gpt-oss-120b", "scope": "tokens per day (TPD)", "limit": 200000},
+    {"model": "qwen/qwen3.8-27b", "scope": "output tokens per minute (OTPM)", "limit": 1000},
+    {"model": "openai/gpt-oss-120b", "scope": "tokens per minute (TPM)", "limit": 8000},
+    {"model": "qwen/qwen3.8-27b", "scope": "tokens per minute (TPM)", "limit": 8000}
+  ],
+  "interpretation": "These limits were observed for this configured account and run; they are not universal provider limits. Frozen prompts and generation settings were retained. Final quota failures are excluded from paired quality and timing comparisons and retained in run completion accounting."
+}

@@ -1,0 +1,26 @@
+{
+  "reviewer": "Assistant evidence adjudication; not independent human ratings; faithfulness unchanged",
+  "entries": [
+    {
+      "response_id": "prediction-1-1075-815/zero_shot/openai/gpt-oss-20b",
+      "metric": "fidelity",
+      "passed": true,
+      "answer_sha256": "5811bb063dbc958702dbdfb282557f8d8580fda1c0b6444d59f1007743397b24",
+      "note": "Driver’s standing before the race (18th) is explicitly listed as a negative contribution of -0.28. It is the supplied driver_prev_standing contribution -0.2780762130826498. The strongest positive grid position is also named with the correct sign."
+    },
+    {
+      "response_id": "prediction-1-1075-1/zero_shot/openai/gpt-oss-20b",
+      "metric": "fidelity",
+      "passed": true,
+      "answer_sha256": "ed267404e4ecf87ef48f552b3e2c40acd666467444baf08233e852731b470b2d",
+      "note": "Driver’s current championship position (3rd) is explicitly listed with +1.03. In this pre-race row it refers to the supplied driver_prev_standing value and contribution +1.0265631624165625. The strongest negative starting-grid contribution is also named correctly."
+    },
+    {
+      "response_id": "prediction-2-1075-830/zero_shot/openai/gpt-oss-20b",
+      "metric": "fidelity",
+      "passed": true,
+      "answer_sha256": "da5959b6360176a9a23b8816846d33579edd4a95eaa0403e8496dd426b522dfd",
+      "note": "Constructor’s recent mechanical-DNF rate is explicitly listed at -0.45 and described as lowering the odds. This is the supplied constructor_form_mech_dnf_rate contribution -0.44501670467866405. The strongest positive grid contribution is also named correctly."
+    }
+  ]
+}

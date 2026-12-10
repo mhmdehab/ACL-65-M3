@@ -1,0 +1,361 @@
+{
+  "primary_metric": "faithfulness",
+  "paired_case_ids": [
+    "driver_podiums-01.0",
+    "driver_podiums-02.0",
+    "driver_podiums-03.0",
+    "driver_podiums-04.0",
+    "driver_season_summary-01.0",
+    "driver_season_summary-02.0",
+    "driver_season_summary-03.0",
+    "driver_season_summary-04.0"
+  ],
+  "baseline_sha256": "2e7f01486d08a6ad3211359cc93e4215356d1b30a735de3a2f5a7e25d50ee53f",
+  "revised_sha256": "b1355050c128920ee601e577020368005dfba81e76f135f5fca817916f596065",
+  "audit_script_sha256": "d36cb435ebd8cd66f28352312b3b0b5af7e57305edfee6e3a3a6f4a97fb05a0f",
+  "results": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "few_shot",
+      "compared_cases": 8,
+      "faithfulness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 572.375,
+        "after_mean": 777.375
+      },
+      "output_tokens": {
+        "before_mean": 235.375,
+        "after_mean": 185.125
+      },
+      "latency_ms": {
+        "before_mean": 742.2500000000127,
+        "after_mean": 978.6250000001928
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "style": "zero_shot",
+      "compared_cases": 8,
+      "faithfulness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 448.375,
+        "after_mean": 653.375
+      },
+      "output_tokens": {
+        "before_mean": 328.25,
+        "after_mean": 236.25
+      },
+      "latency_ms": {
+        "before_mean": 959.1249999999718,
+        "after_mean": 1033.249999999498
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "few_shot",
+      "compared_cases": 8,
+      "faithfulness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 572.375,
+        "after_mean": 777.375
+      },
+      "output_tokens": {
+        "before_mean": 200.25,
+        "after_mean": 173.625
+      },
+      "latency_ms": {
+        "before_mean": 539.1250000002401,
+        "after_mean": 1333.875000000262
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "style": "zero_shot",
+      "compared_cases": 8,
+      "faithfulness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 448.375,
+        "after_mean": 653.375
+      },
+      "output_tokens": {
+        "before_mean": 459.875,
+        "after_mean": 216.75
+      },
+      "latency_ms": {
+        "before_mean": 865.3750000001992,
+        "after_mean": 650.6249999993088
+      }
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "few_shot",
+      "compared_cases": 8,
+      "faithfulness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 549,
+        "after_mean": 757
+      },
+      "output_tokens": {
+        "before_mean": 38.625,
+        "after_mean": 35.125
+      },
+      "latency_ms": {
+        "before_mean": 703.125,
+        "after_mean": 359.24999999997453
+      }
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "style": "zero_shot",
+      "compared_cases": 8,
+      "faithfulness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "correctness": {
+        "n": 8,
+        "before_passed": 8,
+        "after_passed": 8,
+        "before_rate": 1.0,
+        "after_rate": 1.0,
+        "percentage_point_change": 0.0,
+        "fixed": [],
+        "regressed": []
+      },
+      "fidelity": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "refusal": {
+        "n": 0,
+        "before_passed": 0,
+        "after_passed": 0,
+        "before_rate": null,
+        "after_rate": null,
+        "percentage_point_change": null,
+        "fixed": [],
+        "regressed": []
+      },
+      "input_tokens": {
+        "before_mean": 411,
+        "after_mean": 619
+      },
+      "output_tokens": {
+        "before_mean": 104.75,
+        "after_mean": 80.375
+      },
+      "latency_ms": {
+        "before_mean": 531.0000000001764,
+        "after_mean": 752.1249999999782
+      }
+    }
+  ],
+  "interpretation": "Identical evidence and case subset for every model/style. Automatic numerical/name faithfulness is distinct from complete semantic grounding. Provider fallbacks are excluded."
+}

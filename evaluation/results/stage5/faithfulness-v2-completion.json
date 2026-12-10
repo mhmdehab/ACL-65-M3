@@ -1,0 +1,23 @@
+{
+  "completed_responses": 348,
+  "paired_cases": 58,
+  "baseline_faithfulness": {
+    "passed": 301,
+    "n": 348,
+    "rate": 0.8649425287356322
+  },
+  "revised_faithfulness": {
+    "passed": 308,
+    "n": 348,
+    "rate": 0.8850574712643678
+  },
+  "percentage_point_change": 2.0114942528735633,
+  "faithfulness_fixed": 11,
+  "faithfulness_regressed": 4,
+  "remaining_failure_tasks": {
+    "prediction": 40
+  },
+  "report_prefix_sha256": "43a91214e4de685efd3d446a92ecbf2d3f1a7ee78d1b0260e7103c2a465bbe1e",
+  "baseline_fidelity_review_count": 3,
+  "provider_retry_history_preserved": true
+}

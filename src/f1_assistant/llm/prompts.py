@@ -3,7 +3,7 @@ from f1_assistant.contracts import PromptRecord
 from f1_assistant.serialization import to_json
 
 
-VERSION = "grounded-v1"
+VERSION = "grounded-v2"
 MAX_MESSAGE_BYTES = 32_768
 SETTINGS = {"temperature": 0, "max_completion_tokens": 4096}
 PERSONA = (
@@ -24,6 +24,22 @@ TASKS = {
     "refusal": "Task\nThe benchmark supplies no supporting knowledge. Tell the user that you "
           "lack the knowledge to answer. Do not guess.",
 }
+GROUNDING = (
+    "Evidence discipline\nKeep the answer concise while retaining the requested facts and required "
+    "scope. Before answering, check every factual claim against the current evidence. Use only "
+    "supplied names, numbers, dates, units and exclusions, allowing direct unit conversions and "
+    "rounding. Omit background facts, scoring rules and speculative explanations absent from "
+    "the context. Preserve the meaning of each field: driver result entries are not distinct "
+    "races, and driver podium finishes are not races with a podium. If information is missing, "
+    "say it is not provided.\n"
+    "For predictions, probability and threshold are probabilities; both may be expressed as "
+    "percentages. The units field describes SHAP contributions, not the threshold. Never convert "
+    "the threshold as if it were log-odds. State the supplied probability rather than rebuilding "
+    "it from a partial contribution list. Use only the supplied features and contributions; "
+    "do not invent inputs or explain an effect with an unsupported story. Keep supporting graph "
+    "facts separate from scored model inputs: a supporting fact is not an input unless explicitly "
+    "listed as one. Do not add unnecessary calculations."
+)
 # Independent fictional examples, deliberately using no real driver or race.
 EXAMPLES = {
     "qa": [
@@ -53,7 +69,7 @@ class PromptTooLarge(ValueError):
 
 def build_prompt(snapshot, style):
     task = snapshot.context["task"]
-    messages = [dict(role="system", content=PERSONA + "\n\n" + TASKS[task])]
+    messages = [dict(role="system", content=PERSONA + "\n\n" + TASKS[task] + "\n\n" + GROUNDING)]
     if style == "few_shot":
         for evidence, answer in EXAMPLES[task]:
             messages.extend([dict(role="user", content="Fictional demonstration\n" + to_json(evidence)),

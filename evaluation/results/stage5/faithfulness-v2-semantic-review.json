@@ -1,0 +1,48 @@
+{
+  "reviewer": "Assistant inspected saved answers against frozen evidence; not independent human ratings",
+  "changes_to_automatic_scores": false,
+  "entries": [
+    {
+      "response_id": "constructor_performance-01.0/few_shot/openai/gpt-oss-20b",
+      "category": "improved_example",
+      "note": "The revised answer gives 498 GP points and the supplied scope without the unsupported championship scoring schedule present in the baseline answer.",
+      "before_answer_sha256": "93d535a598894905e8e89ced4ab8c2dec5c341dfdc094aa86188839abf8ccdd8",
+      "after_answer_sha256": "6aa685161fdbe45d9ae97d28c389fee98b510099282955d3aa0b87362f9af7d5"
+    },
+    {
+      "response_id": "constructor_performance-02.0/few_shot/openai/gpt-oss-120b",
+      "category": "improved_example",
+      "note": "The revised answer gives 15 wins with coverage March 17 to December 1, 2019; the baseline answer incorrectly changed the coverage-start year to 2020.",
+      "before_answer_sha256": "b01ed01fd46c373ba50bae3d4bc57ba10aaaa972b96aee5b7a107033069c7bc0",
+      "after_answer_sha256": "0c6b1078110c5a4a1832a7bd8a53ee12286fea4de737ed220ab0b26e1e7bea8c"
+    },
+    {
+      "response_id": "prediction-0-1075-832/zero_shot/openai/gpt-oss-120b",
+      "category": "improved_threshold_interpretation",
+      "note": "The revised answer states the probability threshold as 23.5%, rather than converting 0.235 as log-odds to about 56%. It no longer claims graph circuit history is a scored driver-circuit input. Other assertions in the answer are not certified by this targeted review.",
+      "before_answer_sha256": "ebdbe10c9f35630ef4c27ae0fa50c92be9ef662133e0eebc3831bd6b18893dd0",
+      "after_answer_sha256": "e5629374f4045b87f847717b81a1be22d8d3b83dc5d239095677e37d68dbde6b"
+    },
+    {
+      "response_id": "prediction-0-1075-815/few_shot/openai/gpt-oss-20b",
+      "category": "remaining_error",
+      "note": "The revised answer reconstructs net log-odds of about -0.75 from the displayed contribution subset and says this yields the supplied 30.3% probability. The displayed contributions are partial. The supplied probability corresponds to about -0.835 log-odds, so the reconstruction is incorrect and unsupported.",
+      "before_answer_sha256": "b4bd27f9de3f3d005a02a048ecdf29464a594dd40bdc8ed8f3816b35b72c06c4",
+      "after_answer_sha256": "ae612ae063e9a8725a8a2931600452bc0e369cc3e1e4a4b077e02db90457ccc1"
+    },
+    {
+      "response_id": "teammate_head_to_head-02.0/zero_shot/openai/gpt-oss-20b",
+      "category": "automatic_correctness_false_negative",
+      "note": "The answer explicitly says no ties, which means the required zero. The fixed lexical checker searches for a numeric zero or its number word and does not recognize no ties. The raw automatic failure is retained.",
+      "before_answer_sha256": "7c2f25f4aff6ad53b6456577749932a30271c4c99d87cc946a22ebbd7441e286",
+      "after_answer_sha256": "a35c3c0022d0e69ce53eda1389ec58d6e6ff24241d1c7d14357672f8b6d3b215"
+    },
+    {
+      "response_id": "teammate_head_to_head-03.0/few_shot/openai/gpt-oss-120b",
+      "category": "automatic_correctness_false_negative",
+      "note": "Alonso and Massa are correctly associated with their counts in the Ferrari 2010 comparison. The fixed checker requires the full strings Fernando Alonso and Felipe Massa. The raw automatic failure is retained.",
+      "before_answer_sha256": "e6e3577dc45b0f2f8f9da1a186088935f2b3cfc7eb40fc2c5e881342835bcc0b",
+      "after_answer_sha256": "e66291c808a603b1a70145eb91d7c5ff77dcabdea17af9337c39a364fc8c48da"
+    }
+  ]
+}

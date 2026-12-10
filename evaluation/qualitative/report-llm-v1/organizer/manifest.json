@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "assessment_type": "AI-agent qualitative ratings; not human ratings",
+  "source": "C:\\Users\\moheh\\Documents\\GitHub\\ACL-65-M3\\evaluation\\human_ratings\\report-llm-v1.csv",
+  "source_sha256": "33c91c6654bb46e22000b8b72e07a02541747bef8825bfb5688f583310b14a15",
+  "source_columns": [
+    "response_id",
+    "case_id",
+    "task",
+    "intent",
+    "question",
+    "model",
+    "style",
+    "status",
+    "evidence_id",
+    "prompt_hash",
+    "answer",
+    "rubric",
+    "rater1_fluency",
+    "rater2_fluency",
+    "rater1_causal",
+    "rater2_causal"
+  ],
+  "cases": 40,
+  "answers_per_rater": 240,
+  "cases_per_intent": {
+    "constructor_performance": 4,
+    "driver_podiums": 4,
+    "driver_season_summary": 4,
+    "fastest_pit_stops": 4,
+    "grid_finish_gains": 4,
+    "out_of_scope": 4,
+    "podium_prediction": 4,
+    "race_podium": 4,
+    "season_drivers": 4,
+    "teammate_head_to_head": 4
+  },
+  "rubric_sha256": "74eee80cc5f9a99c7458fb22a3ed8c61c501dcae1437e6f16ab67c5f37498d85",
+  "packets": {
+    "1": {
+      "packet": "agent-1/packet.csv",
+      "sha256": "f5155f861e016d4fb76f15379b8857d53e77820fcc8b4990fc4e30bb9c0dba3d",
+      "output": "agent-1/ratings.csv",
+      "seed": 2026121001,
+      "browser_packet": "agent-1/browser-packet.csv",
+      "browser_packet_sha256": "2411ade91e0e9743e6f150b61a0012302611ce78b843c7a3d18cdadfd353dbd2",
+      "browser_batches": [
+        {
+          "file": "agent-1/browser-batches/batch-01.txt",
+          "start": 1,
+          "stop": 20,
+          "sha256": "5f46205912bbe9353939ec4cdae4d6f7e410b2ac9e03f1fd09d9da89a6a3b9f1"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-02.txt",
+          "start": 21,
+          "stop": 40,
+          "sha256": "4da495e0bacb608c189d6200cac3207245c1a834950844662cb5f24840f57a25"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-03.txt",
+          "start": 41,
+          "stop": 60,
+          "sha256": "a2970818daade9de1c3921d1e8a0890f4b5efb0ced47303e55e5b1e79d968512"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-04.txt",
+          "start": 61,
+          "stop": 80,
+          "sha256": "186c750541ac3d91d3ec7866ad3a6b6e51eef9e9f0708d166e319dd8f3c4aff2"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-05.txt",
+          "start": 81,
+          "stop": 100,
+          "sha256": "fe988b08458dc03229dc3a461a3df1185e5789aefdd408eb5a861c2152959c72"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-06.txt",
+          "start": 101,
+          "stop": 120,
+          "sha256": "8cd41464e8fbad2d6600b8530ec51e16560e7d4c73157707e65bd0980538c73e"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-07.txt",
+          "start": 121,
+          "stop": 140,
+          "sha256": "6a44ea6be13cc0d2be3f17c6e399eb8f83a78851d2a3692ab4c6e1ca2053282e"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-08.txt",
+          "start": 141,
+          "stop": 160,
+          "sha256": "7e9ec82f042649b333b5d45ac56ca66277658f8e92c36fd31b9bb98325e55dcd"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-09.txt",
+          "start": 161,
+          "stop": 180,
+          "sha256": "2b2929ba2f24b341b64aaa8f9b29b55fd9ed8fda385e81a5a20566d83245bb73"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-10.txt",
+          "start": 181,
+          "stop": 200,
+          "sha256": "8764582ea8acd784a702e99f547a6d212aec76a4b758dd06679149e3eda54b7e"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-11.txt",
+          "start": 201,
+          "stop": 220,
+          "sha256": "59f2e724de54b60b525e9b02a2063489d9c0c4232f33bedacc2cfe3b138b8a24"
+        },
+        {
+          "file": "agent-1/browser-batches/batch-12.txt",
+          "start": 221,
+          "stop": 240,
+          "sha256": "04582b3baf86fbd7a9849f87ca6a995e42d09361324aac2eb67680cddfd7880e"
+        }
+      ],
+      "browser_output": "agent-1-ratings.csv"
+    },
+    "2": {
+      "packet": "agent-2/packet.csv",
+      "sha256": "1cb334bd2c7ef85b96c80d7236c52b2128937dcaa3b11a06006c7c9d155cdc2b",
+      "output": "agent-2/ratings.csv",
+      "seed": 2026121002,
+      "browser_packet": "agent-2/browser-packet.csv",
+      "browser_packet_sha256": "5928ee30a7743b8401248b6988cd9636ed784da38891bb781ad1ada3b850dde6",
+      "browser_batches": [
+        {
+          "file": "agent-2/browser-batches/batch-01.txt",
+          "start": 1,
+          "stop": 20,
+          "sha256": "efff685ca876c8c3bde0e662b7291d9e3617f0b395348d1df0489885154125c9"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-02.txt",
+          "start": 21,
+          "stop": 40,
+          "sha256": "1755e87f31eabf2bab0b7ac1591e4a319513d824b97b5b45791a946657e59f23"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-03.txt",
+          "start": 41,
+          "stop": 60,
+          "sha256": "281a2c0b24608ef688787ed6ef3f7a941c82f9667035f141f827f7f03f4610f8"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-04.txt",
+          "start": 61,
+          "stop": 80,
+          "sha256": "ee90c274aaa47a2edce28fde31225029944de5586ff50b2da16c119df4cb8cc2"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-05.txt",
+          "start": 81,
+          "stop": 100,
+          "sha256": "a88d30f6d755c47ae971d4ceb6859ffaba63e55ffa0f798f6928d0166e4144cb"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-06.txt",
+          "start": 101,
+          "stop": 120,
+          "sha256": "d7e38c15ad5080d29bb3053e863a6dadffd39d8054fa18e9c59345184314d986"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-07.txt",
+          "start": 121,
+          "stop": 140,
+          "sha256": "f55d76a0e604d4582108730b6ba0ec7c2e9bc2ff16672811df8e310ec53edc03"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-08.txt",
+          "start": 141,
+          "stop": 160,
+          "sha256": "2927dd11fffd60e8d68d2bcfc3e7a26e71283a311ce3e6fb9ae0fa41c7a64261"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-09.txt",
+          "start": 161,
+          "stop": 180,
+          "sha256": "88240e8c2266a55aa8967daed17c8a07e8ab95e577c34e084c50e35a5fff492d"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-10.txt",
+          "start": 181,
+          "stop": 200,
+          "sha256": "43c8625489f9b3faff158e36a555b56edceea04e99785e9a93281bac13b7e1f4"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-11.txt",
+          "start": 201,
+          "stop": 220,
+          "sha256": "f69b9fd8fe1feb7acabcf4084755362993b732e72d7174131d9e1381c942f28e"
+        },
+        {
+          "file": "agent-2/browser-batches/batch-12.txt",
+          "start": 221,
+          "stop": 240,
+          "sha256": "7d3de800b6bee14309749699d1246e37e7a3d6ffcb16d767fd4076611a023ca0"
+        }
+      ],
+      "browser_output": "agent-2-ratings.csv"
+    }
+  },
+  "mapping_sha256": "9a9932525f79a9975911313a6611d3ba06b9870099d050251f4c1c7cde00c7ce"
+}

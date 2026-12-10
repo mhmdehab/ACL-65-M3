@@ -1,0 +1,26 @@
+{
+  "reviewer": "Assistant evidence adjudication; not an independent human rater",
+  "entries": [
+    {
+      "response_id": "prediction-1-1075-4/few_shot/openai/gpt-oss-20b",
+      "answer_sha256": "94b08cd0e3c1cf40744d8282fb6b873c47c6ef628e1b0d7d7a5158de20931047",
+      "metric": "fidelity",
+      "passed": true,
+      "note": "The answer explicitly lists Constructor's recent podium rate at -0.12 under features that lowered the estimate. This is the supplied constructor_form_podium_rate contribution (-0.12074242132523967). The lexical audit recognized team but missed constructor wording. The strongest positive grid-position feature is also correctly named and signed."
+    },
+    {
+      "response_id": "prediction-1-1075-832/zero_shot/qwen/qwen3.8-27b",
+      "answer_sha256": "9d76874c7061843fdb618948b3873376ed9798dead25e2204f6b3c286f202196",
+      "metric": "fidelity",
+      "passed": true,
+      "note": "The negative-contributions section explicitly names Previous Points (-0.06), identifies Sainz's 18 pre-race points and states the effect is a penalty. This corresponds to driver_prev_points (-0.062205193972271276). The driver prefix is supplied by the sentence rather than the feature heading. The strongest positive grid-position feature is also correctly named and signed."
+    },
+    {
+      "response_id": "prediction-2-1075-832/zero_shot/qwen/qwen3.8-27b",
+      "answer_sha256": "de43b4b0614e808d826418100d64bd5bd2b8afa483caa48eb9592003a847bb6a",
+      "metric": "fidelity",
+      "passed": true,
+      "note": "The section headed What Lowered the Estimate names Mechanical Retirement Rate (-0.14) and explicitly attributes the recent mechanical DNF rate to Sainz. This corresponds to driver_form_mech_dnf_rate (-0.14236939733441129). The strongest positive grid-position feature is also correct. This successful response is retained in the audit but excluded from the paired comparison because other responses for its case failed at the provider."
+    }
+  ]
+}

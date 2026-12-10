@@ -1,0 +1,12 @@
+{
+  "planned_responses": 348,
+  "prompt_version": "grounded-v2",
+  "same_questions": true,
+  "same_evidence": true,
+  "same_examples": true,
+  "same_models": true,
+  "same_generation_settings": true,
+  "only_system_instructions_changed": true,
+  "scorer_unchanged": true,
+  "prompt_sha256": "8cec298315f63cf8a034c08e28cfb4f8acd0a6f0c476c8319a6e246be202437a"
+}

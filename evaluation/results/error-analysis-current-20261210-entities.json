@@ -1,0 +1,1607 @@
+{
+  "suite_id": "entity-component-v2",
+  "total": 53,
+  "passed": 53,
+  "failed": 0,
+  "by_category": {
+    "normalization": {
+      "total": 4,
+      "passed": 4
+    },
+    "race": {
+      "total": 7,
+      "passed": 7
+    },
+    "driver": {
+      "total": 5,
+      "passed": 5
+    },
+    "context": {
+      "total": 13,
+      "passed": 13
+    },
+    "scope": {
+      "total": 9,
+      "passed": 9
+    },
+    "binding": {
+      "total": 7,
+      "passed": 7
+    },
+    "clarification": {
+      "total": 6,
+      "passed": 6
+    },
+    "prediction": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "norm-accentless",
+      "category": "normalization",
+      "message": "How many points did Kimi Raikkonen score in 2007?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 8,
+          "season": 2007
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "norm-compact-alias",
+      "category": "normalization",
+      "message": "Points for redbull in 2012",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "constructor_performance",
+        "parameters": {
+          "constructor_id": 9,
+          "start_year": 2012,
+          "end_year": 2012,
+          "circuit_id": null
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "norm-hyphen-alias",
+      "category": "normalization",
+      "message": "Mercedes-AMG points in 2015",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "constructor_performance",
+        "parameters": {
+          "constructor_id": 131,
+          "start_year": 2015,
+          "end_year": 2015,
+          "circuit_id": null
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "norm-distinct-lotus",
+      "category": "normalization",
+      "message": "Lotus points in 2012",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_identity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "constructor"
+        ],
+        "candidate_ids": [
+          32,
+          205,
+          208
+        ],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "norm-longest-match",
+      "category": "race",
+      "message": "Who was on the podium at the Red Bull Ring in 2019?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "race_podium",
+        "parameters": {
+          "race_id": 1018
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "alias-city",
+      "category": "race",
+      "message": "Pit stops at COTA in 2019",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "fastest_pit_stops",
+        "parameters": {
+          "race_id": 1028,
+          "driver_id": null,
+          "extreme_only": false
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": false,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "driver-ambiguous-surname",
+      "category": "driver",
+      "message": "How many podiums did Verstappen get in 2022?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_identity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "driver"
+        ],
+        "candidate_ids": [
+          50,
+          830
+        ],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "podiums"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "driver-unknown",
+      "category": "driver",
+      "message": "How many points did Zorblax Quentin score in 2021?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "unknown_entity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "entity"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "driver-pair-order",
+      "category": "driver",
+      "message": "Compare Jenson Button and Rubens Barrichello at Brawn in 2009",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "teammate_head_to_head",
+        "parameters": {
+          "driver_a_id": 18,
+          "driver_b_id": 22,
+          "constructor_id": 23,
+          "start_year": 2009,
+          "end_year": 2009
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "driver-pair-reversed",
+      "category": "driver",
+      "message": "Compare Rubens Barrichello and Jenson Button",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "teammate_head_to_head",
+        "parameters": {
+          "driver_a_id": 22,
+          "driver_b_id": 18,
+          "constructor_id": null,
+          "start_year": null,
+          "end_year": null
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "driver-pair-same",
+      "category": "driver",
+      "message": "Compare Lewis Hamilton with Lewis Hamilton",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "invalid_parameters",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "parameters"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "race-unique-name",
+      "category": "race",
+      "message": "Podium at the 2020 Styrian Grand Prix",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "race_podium",
+        "parameters": {
+          "race_id": 1032
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "race-circuit-two-races",
+      "category": "race",
+      "message": "Podium at the Red Bull Ring in 2020",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_identity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "race"
+        ],
+        "candidate_ids": [
+          1031,
+          1032
+        ],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "race-silverstone-2020",
+      "category": "race",
+      "message": "Places gained at Silverstone in 2020",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_identity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "race"
+        ],
+        "candidate_ids": [
+          1034,
+          1035
+        ],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": false,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "race-missing-year",
+      "category": "race",
+      "message": "Podium of the Italian Grand Prix",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "missing_scope",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "season"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "race-cancelled",
+      "category": "race",
+      "message": "Podium at Monaco in 2020",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "no_matching_race",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "race"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "race-year-change",
+      "category": "context",
+      "message": "And in 2021?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "context_followup",
+        "template_id": "race_podium",
+        "parameters": {
+          "race_id": 1061
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "race-year-change-no-race",
+      "category": "context",
+      "message": "And 2019?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "no_matching_race",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "race"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-range",
+      "category": "scope",
+      "message": "Podiums for Alain Prost from 1985 to 1989",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_podiums",
+        "parameters": {
+          "driver_id": 117,
+          "start_year": 1985,
+          "end_year": 1989
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-reversed",
+      "category": "scope",
+      "message": "Podiums for Alain Prost from 1989 to 1985",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "conflicting_scope",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "scope"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-career",
+      "category": "scope",
+      "message": "Career podiums of Niki Lauda",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_podiums",
+        "parameters": {
+          "driver_id": 182,
+          "start_year": null,
+          "end_year": null
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-career-supported",
+      "category": "scope",
+      "message": "Career points of Niki Lauda",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_statistics",
+        "parameters": {
+          "driver_id": 182,
+          "start_year": null,
+          "end_year": null,
+          "circuit_id": null
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-range-supported",
+      "category": "scope",
+      "message": "Points for Ayrton Senna from 1988 to 1990",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_statistics",
+        "parameters": {
+          "driver_id": 102,
+          "start_year": 1988,
+          "end_year": 1990,
+          "circuit_id": null
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-single-year-range",
+      "category": "scope",
+      "message": "Points for Ayrton Senna from 1990 to 1990",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 102,
+          "season": 1990
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-open-since",
+      "category": "scope",
+      "message": "Podiums for Lewis Hamilton since 2020",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_podiums",
+        "parameters": {
+          "driver_id": 1,
+          "start_year": 2020,
+          "end_year": 2024
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-two-years",
+      "category": "scope",
+      "message": "Points for Ayrton Senna in 1988 and 1989",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "conflicting_scope",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "scope"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "scope-relative",
+      "category": "scope",
+      "message": "Points for Ayrton Senna last season",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "missing_scope",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "scope"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "extreme-fastest",
+      "category": "binding",
+      "message": "Fastest pit stop at the 2018 Italian Grand Prix",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "fastest_pit_stops",
+        "parameters": {
+          "race_id": 1002,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": true,
+          "extremum": "minimum",
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "extreme-list",
+      "category": "binding",
+      "message": "List pit stops at the 2018 Italian Grand Prix",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "fastest_pit_stops",
+        "parameters": {
+          "race_id": 1002,
+          "driver_id": null,
+          "extreme_only": false
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": false,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "extreme-gain-max",
+      "category": "binding",
+      "message": "Who gained the most places at the 2015 British Grand Prix?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "grid_finish_gains",
+        "parameters": {
+          "race_id": 934,
+          "driver_id": null,
+          "extreme_only": true
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": true,
+          "extremum": "maximum",
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "extreme-gain-min",
+      "category": "binding",
+      "message": "Who lost the most places at the 2015 British Grand Prix?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "grid_finish_gains",
+        "parameters": {
+          "race_id": 934,
+          "driver_id": null,
+          "extreme_only": false
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": false,
+          "extremum": "minimum",
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "driver-filter",
+      "category": "binding",
+      "message": "How many places did Felipe Massa gain at the 2008 Hungarian Grand Prix?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "grid_finish_gains",
+        "parameters": {
+          "race_id": 28,
+          "driver_id": 13,
+          "extreme_only": false
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": false,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "winner-semantics",
+      "category": "binding",
+      "message": "Who won the 2008 Hungarian Grand Prix?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "race_podium",
+        "parameters": {
+          "race_id": 28
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": [
+            1
+          ]
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "stats-semantics",
+      "category": "binding",
+      "message": "How many wins did Nigel Mansell take in 1992?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 95,
+          "season": 1992
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "wins"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-year-only",
+      "category": "context",
+      "message": "What about 1991?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "context_followup",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 102,
+          "season": 1991
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points",
+            "wins"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-driver-only",
+      "category": "context",
+      "message": "And Nigel Mansell?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "context_followup",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 95,
+          "season": 1986
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points",
+            "wins"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-pronoun-new-intent",
+      "category": "context",
+      "message": "How many podiums did he have in 1987?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_podiums",
+        "parameters": {
+          "driver_id": 117,
+          "start_year": 1987,
+          "end_year": 1987
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "podiums"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-pronoun-two-drivers",
+      "category": "context",
+      "message": "How many points did he score in 2010?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_identity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "driver"
+        ],
+        "candidate_ids": [
+          1,
+          18
+        ],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-no-context-fragment",
+      "category": "context",
+      "message": "And 2014?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "no_intent_evidence",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "intent"
+        ],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-intent-change-season",
+      "category": "context",
+      "message": "Which drivers raced that year?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "season_drivers",
+        "parameters": {
+          "season": 1986
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-pair-replacement-ambiguous",
+      "category": "context",
+      "message": "What about Sergio Pérez?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_slot",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "driver_a"
+        ],
+        "candidate_ids": [
+          815
+        ],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-pair-replacement-explicit",
+      "category": "context",
+      "message": "Use Sergio Pérez instead of Jenson Button",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "teammate_head_to_head",
+        "parameters": {
+          "driver_a_id": 1,
+          "driver_b_id": 815,
+          "constructor_id": 1,
+          "start_year": 2010,
+          "end_year": 2012
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-career-reset",
+      "category": "context",
+      "message": "How many podiums across his whole career?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "explicit_intent",
+        "template_id": "driver_podiums",
+        "parameters": {
+          "driver_id": 117,
+          "start_year": null,
+          "end_year": null
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-ambiguous-beats-cache",
+      "category": "context",
+      "message": "What about Rosberg?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_identity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "driver"
+        ],
+        "candidate_ids": [
+          3,
+          177
+        ],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [
+            "points",
+            "wins"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "ctx-refusal-preserves",
+      "category": "context",
+      "message": "What's the weather in Monza tomorrow?",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "refused",
+        "reason": "non_f1_request",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "preserved",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "pend-forename",
+      "category": "clarification",
+      "message": "Keke",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "pending_completion",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 177,
+          "season": 1985
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "completed",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "pend-race-name",
+      "category": "clarification",
+      "message": "The Styrian Grand Prix",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "pending_completion",
+        "template_id": "fastest_pit_stops",
+        "parameters": {
+          "race_id": 1032,
+          "driver_id": null,
+          "extreme_only": false
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "completed",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": false,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "pend-ordinal",
+      "category": "clarification",
+      "message": "the second one",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "pending_completion",
+        "template_id": "race_podium",
+        "parameters": {
+          "race_id": 1035
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "completed",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": [
+            2
+          ]
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "pend-missing-driver",
+      "category": "clarification",
+      "message": "Fernando Alonso",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "pending_completion",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 4,
+          "season": 2005
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "completed",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "pend-unanswered-stays-ambiguous",
+      "category": "clarification",
+      "message": "not sure",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "clarification",
+        "reason": "ambiguous_identity",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [
+          "driver"
+        ],
+        "candidate_ids": [
+          3,
+          177
+        ],
+        "pending_disposition": "still_pending",
+        "semantics": {
+          "statistics": [
+            "points"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "pend-semantics-carry",
+      "category": "clarification",
+      "message": "Nico",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "ready",
+        "reason": "pending_completion",
+        "template_id": "driver_season_summary",
+        "parameters": {
+          "driver_id": 3,
+          "season": 2016
+        },
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "completed",
+        "semantics": {
+          "statistics": [
+            "wins"
+          ],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": null
+      }
+    },
+    {
+      "id": "pred-handoff",
+      "category": "prediction",
+      "message": "Predict Lando Norris at the 2024 Miami Grand Prix starting from P5",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "prediction_handoff",
+        "reason": "explicit_intent",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": 846,
+        "prediction_race": 1126,
+        "prediction_features": {
+          "grid_position": 5.0
+        }
+      }
+    },
+    {
+      "id": "pred-partial",
+      "category": "prediction",
+      "message": "Predict a podium for someone starting 3rd with a 2 place grid penalty",
+      "passed": true,
+      "mismatch": {},
+      "observed": {
+        "status": "prediction_handoff",
+        "reason": "explicit_intent",
+        "template_id": null,
+        "parameters": null,
+        "missing_fields": [],
+        "candidate_ids": [],
+        "pending_disposition": "none",
+        "semantics": {
+          "statistics": [],
+          "extreme_only": null,
+          "extremum": null,
+          "finish_positions": []
+        },
+        "prediction_driver": null,
+        "prediction_race": null,
+        "prediction_features": {
+          "grid_position": 3.0,
+          "grid_penalty": 2.0
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "created_utc": "2026-12-10T17:34:35.767850+00:00",
+    "suite_sha256": "a7794a05808834f4fe41cfa2a42aeb463ebcc7c7966e8113a04b24c85c849c8f",
+    "catalog": "1e4679d36b204b0c4a2fab1e48e5b868194885c3f321c6377ac8519ce3fb4238",
+    "note": "Component suite (entities/scopes/context/binding) with an oracle intent; not end-to-end QA accuracy."
+  }
+}

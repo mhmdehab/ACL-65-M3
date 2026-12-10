@@ -23,6 +23,7 @@ def main():
     prepare = sub.add_parser("prepare", help="Freeze generation inputs and completed prediction forms")
     prepare.add_argument("output", type=Path)
     prepare.add_argument("--with-graph-support", action="store_true", help="Query strict pre-race Neo4j support")
+    prepare.add_argument("--capture", type=Path, help="Verified gold capture for the QA generation inputs")
     layout = sub.add_parser("plan-run", help="Initialize all cells for a new run offline")
     layout.add_argument("dataset", type=Path)
     layout.add_argument("run_file", type=Path)
@@ -61,7 +62,7 @@ def main():
                 driver = stack.enter_context(GraphDatabase.driver(settings.uri, auth=(settings.username, settings.password),
                     connection_timeout=5, max_transaction_retry_time=0))
                 support = PredictionSupportRetriever(driver, database=settings.database)
-            cases = graph_cases(ROOT) + prediction_cases(ROOT, support)
+            cases = graph_cases(ROOT, capture_path=args.capture) + prediction_cases(ROOT, support)
             write_cases(args.output, cases, support_mode="requested" if support else "omitted_offline")
         print(f"Prepared {len(cases)} items, including {sum(c.qualitative for c in cases)} qualitative cases.")
         return 0
